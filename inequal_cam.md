@@ -1,0 +1,194 @@
+ram. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1577.)
+(EngineCore_DP0 pid=40637)   object_tensor = torch.frombuffer(pickle.dumps(metadata), dtype=torch.uint8)
+(EngineCore_DP0 pid=40637) send_attn_output dst is 0
+(EngineCore_DP0 pid=40637) send_attn_output metadata success
+(EngineCore_DP0 pid=40637) send_attn_output dst is 1
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714] EngineCore failed to start.
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714] Traceback (most recent call last):
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 705, in run_engine_core
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     engine_core = EngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 504, in __init__
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     super().__init__(vllm_config, executor_class, log_stats,
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 97, in __init__
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     self._initialize_kv_caches(vllm_config)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 195, in _initialize_kv_caches
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     self.model_executor.determine_available_memory())
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/executor/abstract.py", line 85, in determine_available_memory
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     return self.collective_rpc("determine_available_memory")
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/executor/uniproc_executor.py", line 83, in collective_rpc
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     return [run_method(self.driver_worker, method, args, kwargs)]
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/utils/__init__.py", line 3121, in run_method
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/worker_v1.py", line 280, in determine_available_memory
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     self.model_runner.profile_run()
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2723, in profile_run
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     hidden_states = self._dummy_run(self.max_num_tokens,
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2687, in _dummy_run
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     hidden_states = self._generate_dummy_run_hidden_states(
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2450, in _generate_dummy_run_hidden_states
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     hidden_states = self.model(input_ids=input_ids,
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     return self._call_impl(*args, **kwargs)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     return forward_call(*args, **kwargs)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1230, in forward
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     hidden_states = self.model(input_ids, positions, intermediate_tensors,
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/compilation/decorators.py", line 225, in __call__
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     return self.forward(*args, **kwargs)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1076, in forward
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     hidden_states, residual = self.forward_m2n(hidden_states, residual, positions, afd_metadata)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1033, in forward_m2n
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     output_list = afd_connector.send_attn_output(current_hidden, topk_weights, topk_ids, metadata)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/distributed/CAMAFDConnector.py", line 145, in send_attn_output
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     torch.distributed.send(size_tensor,
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/usr/local/lib/python3.11/site-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/usr/local/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py", line 2433, in send
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     _check_not_self_rank(group, group_dst, "destination")
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]   File "/usr/local/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py", line 1165, in _check_not_self_rank
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714]     raise ValueError(
+(EngineCore_DP0 pid=40637) ERROR 12-25 16:53:14 [core.py:714] ValueError: Invalid destination rank: destination rank should not be the same as the rank of the current process.
+(EngineCore_DP0 pid=40637) Process EngineCore_DP0:
+(EngineCore_DP0 pid=40637) Traceback (most recent call last):
+(EngineCore_DP0 pid=40637)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP0 pid=40637)     self.run()
+(EngineCore_DP0 pid=40637)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+(EngineCore_DP0 pid=40637)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 718, in run_engine_core
+(EngineCore_DP0 pid=40637)     raise e
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 705, in run_engine_core
+(EngineCore_DP0 pid=40637)     engine_core = EngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=40637)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 504, in __init__
+(EngineCore_DP0 pid=40637)     super().__init__(vllm_config, executor_class, log_stats,
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 97, in __init__
+(EngineCore_DP0 pid=40637)     self._initialize_kv_caches(vllm_config)
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 195, in _initialize_kv_caches
+(EngineCore_DP0 pid=40637)     self.model_executor.determine_available_memory())
+(EngineCore_DP0 pid=40637)     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/executor/abstract.py", line 85, in determine_available_memory
+(EngineCore_DP0 pid=40637)     return self.collective_rpc("determine_available_memory")
+(EngineCore_DP0 pid=40637)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/executor/uniproc_executor.py", line 83, in collective_rpc
+(EngineCore_DP0 pid=40637)     return [run_method(self.driver_worker, method, args, kwargs)]
+(EngineCore_DP0 pid=40637)             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/utils/__init__.py", line 3121, in run_method
+(EngineCore_DP0 pid=40637)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=40637)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/worker_v1.py", line 280, in determine_available_memory
+(EngineCore_DP0 pid=40637)     self.model_runner.profile_run()
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2723, in profile_run
+(EngineCore_DP0 pid=40637)     hidden_states = self._dummy_run(self.max_num_tokens,
+(EngineCore_DP0 pid=40637)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+(EngineCore_DP0 pid=40637)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=40637)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2687, in _dummy_run
+(EngineCore_DP0 pid=40637)     hidden_states = self._generate_dummy_run_hidden_states(
+(EngineCore_DP0 pid=40637)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2450, in _generate_dummy_run_hidden_states
+(EngineCore_DP0 pid=40637)     hidden_states = self.model(input_ids=input_ids,
+(EngineCore_DP0 pid=40637)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+(EngineCore_DP0 pid=40637)     return self._call_impl(*args, **kwargs)
+(EngineCore_DP0 pid=40637)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+(EngineCore_DP0 pid=40637)     return forward_call(*args, **kwargs)
+(EngineCore_DP0 pid=40637)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1230, in forward
+(EngineCore_DP0 pid=40637)     hidden_states = self.model(input_ids, positions, intermediate_tensors,
+(EngineCore_DP0 pid=40637)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/compilation/decorators.py", line 225, in __call__
+(EngineCore_DP0 pid=40637)     return self.forward(*args, **kwargs)
+(EngineCore_DP0 pid=40637)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1076, in forward
+(EngineCore_DP0 pid=40637)     hidden_states, residual = self.forward_m2n(hidden_states, residual, positions, afd_metadata)
+(EngineCore_DP0 pid=40637)                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1033, in forward_m2n
+(EngineCore_DP0 pid=40637)     output_list = afd_connector.send_attn_output(current_hidden, topk_weights, topk_ids, metadata)
+(EngineCore_DP0 pid=40637)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/distributed/CAMAFDConnector.py", line 145, in send_attn_output
+(EngineCore_DP0 pid=40637)     torch.distributed.send(size_tensor,
+(EngineCore_DP0 pid=40637)   File "/usr/local/lib/python3.11/site-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+(EngineCore_DP0 pid=40637)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=40637)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=40637)   File "/usr/local/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py", line 2433, in send
+(EngineCore_DP0 pid=40637)     _check_not_self_rank(group, group_dst, "destination")
+(EngineCore_DP0 pid=40637)   File "/usr/local/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py", line 1165, in _check_not_self_rank
+(EngineCore_DP0 pid=40637)     raise ValueError(
+(EngineCore_DP0 pid=40637) ValueError: Invalid destination rank: destination rank should not be the same as the rank of the current process.
+(APIServer pid=40499) Traceback (most recent call last):
+(APIServer pid=40499)   File "/usr/local/bin/vllm", line 7, in <module>
+(APIServer pid=40499)     sys.exit(main())
+(APIServer pid=40499)              ^^^^^^
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/entrypoints/cli/main.py", line 56, in main
+(APIServer pid=40499)     args.dispatch_function(args)
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/entrypoints/cli/serve.py", line 57, in cmd
+(APIServer pid=40499)     uvloop.run(run_server(args))
+(APIServer pid=40499)   File "/usr/local/lib/python3.11/site-packages/uvloop/__init__.py", line 92, in run
+(APIServer pid=40499)     return runner.run(wrapper())
+(APIServer pid=40499)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=40499)   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+(APIServer pid=40499)     return self._loop.run_until_complete(task)
+(APIServer pid=40499)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=40499)   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=40499)   File "/usr/local/lib/python3.11/site-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=40499)     return await main
+(APIServer pid=40499)            ^^^^^^^^^^
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/entrypoints/openai/api_server.py", line 1884, in run_server
+(APIServer pid=40499)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/entrypoints/openai/api_server.py", line 1902, in run_server_worker
+(APIServer pid=40499)     async with build_async_engine_client(
+(APIServer pid=40499)   File "/usr/local/lib/python3.11/contextlib.py", line 210, in __aenter__
+(APIServer pid=40499)     return await anext(self.gen)
+(APIServer pid=40499)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/entrypoints/openai/api_server.py", line 180, in build_async_engine_client
+(APIServer pid=40499)     async with build_async_engine_client_from_engine_args(
+(APIServer pid=40499)   File "/usr/local/lib/python3.11/contextlib.py", line 210, in __aenter__
+(APIServer pid=40499)     return await anext(self.gen)
+(APIServer pid=40499)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/entrypoints/openai/api_server.py", line 225, in build_async_engine_client_from_engine_args
+(APIServer pid=40499)     async_llm = AsyncLLM.from_vllm_config(
+(APIServer pid=40499)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/utils/__init__.py", line 1571, in inner
+(APIServer pid=40499)     return fn(*args, **kwargs)
+(APIServer pid=40499)            ^^^^^^^^^^^^^^^^^^^
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/async_llm.py", line 207, in from_vllm_config
+(APIServer pid=40499)     return cls(
+(APIServer pid=40499)            ^^^^
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/async_llm.py", line 134, in __init__
+(APIServer pid=40499)     self.engine_core = EngineCoreClient.make_async_mp_client(
+(APIServer pid=40499)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core_client.py", line 102, in make_async_mp_client
+(APIServer pid=40499)     return AsyncMPClient(*client_args)
+(APIServer pid=40499)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core_client.py", line 769, in __init__
+(APIServer pid=40499)     super().__init__(
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core_client.py", line 448, in __init__
+(APIServer pid=40499)     with launch_core_engines(vllm_config, executor_class,
+(APIServer pid=40499)   File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+(APIServer pid=40499)     next(self.gen)
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/utils.py", line 732, in launch_core_engines
+(APIServer pid=40499)     wait_for_engine_startup(
+(APIServer pid=40499)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/utils.py", line 787, in wait_for_engine_startup
+(APIServer pid=40499)     raise RuntimeError("Engine core initialization failed. "
+(APIServer pid=40499) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+(APIServer pid=40499) [ERROR] 2025-12-25-16:53:19 (PID:40499, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
