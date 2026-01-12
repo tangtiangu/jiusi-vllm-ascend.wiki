@@ -1,75 +1,69 @@
-A侧日志：
-ata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcbdfc2810>, afd_tokens_lens=[20], num_of_stages=1) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:21 start_loc:[0] start_idx:0 end_idx:20 stage_idx:0
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:22 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcbdfc2810>, afd_tokens_lens=[20], num_of_stages=1) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:22 start_loc:[0] start_idx:0 end_idx:20 stage_idx:0
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:23 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcbdfc2810>, afd_tokens_lens=[20], num_of_stages=1) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:23 start_loc:[0] start_idx:0 end_idx:20 stage_idx:0
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:24 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcbdfc2810>, afd_tokens_lens=[20], num_of_stages=1) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:24 start_loc:[0] start_idx:0 end_idx:20 stage_idx:0
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:25 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcbdfc2810>, afd_tokens_lens=[20], num_of_stages=1) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:25 start_loc:[0] start_idx:0 end_idx:20 stage_idx:0
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:26 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcbdfc2810>, afd_tokens_lens=[20], num_of_stages=1) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:26 start_loc:[0] start_idx:0 end_idx:20 stage_idx:0
-2 magic 0 batchSize 20 topk 8 expertRankSize 2 attentionRankSize 2 sharedExpertNum 0 totalExpertNum 64             loadBalancingRankNum 1 loadBalancingThreshold 0 aivAlgNum 48
-(EngineCore_DP0 pid=291977) self.attn_dummy_run_call_cnt is 0
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [model_runner_v1.py:2720] finish dummy run
-(EngineCore_DP0 pid=291977) INFO 01-09 16:15:39 [model_runner_v1.py:2748] hidden_states before synchronize shape is torch.Size([20, 2048])
-
-
-F侧日志：
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 11,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 12,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 13,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 14,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 15,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 16,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 17,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 18,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-pk 8 expertRankSize 2 attentionRankSize 2 sharedExpertNum 0 totalExpertNum 64        
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 20,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 21,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 22,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 23,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 24,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 25,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-(Worker_TP1_EP1 pid=292446) cam recv_attn_output success ,layer id is 26,ubatch_idx is 0
-(Worker_TP1_EP1 pid=292446) INFO 01-09 16:15:39 [deepseek_v2.py:314] ttg afd_forward use afd_connector compute_moe
-
-A侧启动命令：
-ASCEND_RT_VISIBLE_DEVICES=4,5 vllm serve /home/t00791201/DeepSeek-V2-Lite \
-	--data-parallel-size 2 \
-    --enable_expert_parallel \
-    --max_num_batched_tokens 20 \
-    --max_num_seqs 20 \
-	--port 8009 \
-    --enforce-eager \
-    --max-model-len 4096 \
-    --afd-config '{"afd_connector":"camm2nconnector", "afd_role": "attention", "num_afd_stages":"1","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29555"}' |& tee /home/t00791201/log/attn_eager_cam_2.log
-
-F侧启动命令：
-$ FFN
-ASCEND_RT_VISIBLE_DEVICES=6,7 python -m vllm.entrypoints.afd_ffn_server /home/t00791201/DeepSeek-V2-Lite \
-	--tensor-parallel-size 2 \
-    --enable_expert_parallel \
-    --max_num_batched_tokens 20 \
-    --max_num_seqs 20 \
-    --max-model-len 4096 \
-    --enforce-eager \
-    --afd-config '{"afd_connector":"camm2nconnector", "num_afd_stages":"1", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29555"}' |& tee /home/t00791201/log/ffn_eager_cam_2.log
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:41 [model_runner_v1.py:2566] dummy_run, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP0 pid=298390) /home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py:299: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1577.)
+(EngineCore_DP0 pid=298390)   object_tensor = torch.frombuffer(pickle.dumps(data), dtype=torch.uint8)
+(EngineCore_DP1 pid=298391) INFO 01-12 11:26:41 [dp_utils.py:149] jcz _synchronize_dp_ranks should_ubatch:True num_tokens_after_padding:tensor([20, 20], dtype=torch.int32)
+(EngineCore_DP1 pid=298391) INFO 01-12 11:26:41 [model_runner_v1.py:2566] dummy_run, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP1 pid=298391) /home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py:299: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1577.)
+(EngineCore_DP1 pid=298391)   object_tensor = torch.frombuffer(pickle.dumps(data), dtype=torch.uint8)
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:48 [model_runner_v1.py:2585] yxj dummy_run, max_query_len: 20
+(EngineCore_DP0 pid=298390) WARNING 01-12 11:26:48 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+(EngineCore_DP0 pid=298390) yxj num_tokens is 10,num_tokens_across_dp is tensor([10, 10], dtype=torch.int32)
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:48 [model_runner_v1.py:2460] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP1 pid=298391) INFO 01-12 11:26:48 [model_runner_v1.py:2585] yxj dummy_run, max_query_len: 20
+(EngineCore_DP1 pid=298391) WARNING 01-12 11:26:48 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+(EngineCore_DP1 pid=298391) yxj num_tokens is 10,num_tokens_across_dp is tensor([10, 10], dtype=torch.int32)
+(EngineCore_DP1 pid=298391) INFO 01-12 11:26:48 [model_runner_v1.py:2460] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:49 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:1 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcd09d48d0>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:49 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:1 start_loc:[0, 10] start_idx:0 end_idx:10 stage_idx:0
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:49 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:1 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=1, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcd09d48d0>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:49 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:1 start_loc:[0, 10] start_idx:10 end_idx:20 stage_idx:1
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:49 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:2 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcd09d48d0>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:49 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:2 start_loc:[0, 10] start_idx:0 end_idx:10 stage_idx:0
+(EngineCore_DP0 pid=298390) Exception in thread Thread-2 (_ubatch_thread):
+[ERROR] CAM A2E1 opkernel rank = 2 dynamicQuant 0 magic 0 batchSize 10 topk 8 expertRankSize 2 attentionRankSize 2 sharedExpertNum 0 totalExpertNum 64             loadBalancingRankNum 1 loadBalancingThreshold 0 aivAlgNum 48 ubSize 196352
+[ERROR] CAM A2E1 opkernel rank = 2 dynamicQuant 0 magic 0 batchSize 10 topk 8 expertRankSize 2 attentionRankSize 2 sharedExpertNum 0 totalExpertNum 64             loadBalancingRankNum 1 loadBalancingThreshold 0 aivAlgNum 48 ubSize 196352
+(EngineCore_DP0 pid=298390) Traceback (most recent call last):
+(EngineCore_DP0 pid=298390)   File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:49 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:2 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=1, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcd09d48d0>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
+(EngineCore_DP0 pid=298390) INFO 01-12 11:26:49 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:2 start_loc:[0, 10] start_idx:10 end_idx:20 stage_idx:1
+(EngineCore_DP0 pid=298390) Exception in thread Thread-3 (_ubatch_thread):
+(EngineCore_DP0 pid=298390) Traceback (most recent call last):
+(EngineCore_DP0 pid=298390)   File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+(EngineCore_DP0 pid=298390)     self.run()
+(EngineCore_DP0 pid=298390)   File "/usr/local/lib/python3.11/threading.py", line 982, in run
+(EngineCore_DP0 pid=298390)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=298390)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+(EngineCore_DP0 pid=298390)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=298390)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=298390)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/npu_ubatch_wrapper.py", line 230, in _ubatch_thread
+(EngineCore_DP0 pid=298390)     self.run()
+(EngineCore_DP0 pid=298390)   File "/usr/local/lib/python3.11/threading.py", line 982, in run
+(EngineCore_DP0 pid=298390)     model_output = model(
+(EngineCore_DP0 pid=298390)                    ^^^^^^
+(EngineCore_DP0 pid=298390)   File "/home/z30071871/t00791201/sources/vllm/vllm/compilation/decorators.py", line 225, in __call__
+(EngineCore_DP0 pid=298390)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=298390)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+(EngineCore_DP0 pid=298390)     return self.forward(*args, **kwargs)
+(EngineCore_DP0 pid=298390)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=298390)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1099, in forward
+(EngineCore_DP0 pid=298390)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=298390)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=298390)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/npu_ubatch_wrapper.py", line 230, in _ubatch_thread
+(EngineCore_DP0 pid=298390)     model_output = model(
+(EngineCore_DP0 pid=298390)                    ^^^^^^
+(EngineCore_DP0 pid=298390)   File "/home/z30071871/t00791201/sources/vllm/vllm/compilation/decorators.py", line 225, in __call__
+(EngineCore_DP0 pid=298390)     return self.forward(*args, **kwargs)
+(EngineCore_DP0 pid=298390)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=298390)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1099, in forward
+(EngineCore_DP0 pid=298390)     hidden_states, residual = self.forward_m2n(hidden_states, residual, positions, afd_metadata)
+(EngineCore_DP0 pid=298390)                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=298390)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1026, in forward_m2n
+(EngineCore_DP0 pid=298390)     work.wait()
+(EngineCore_DP0 pid=298390)     ^^^^^^^^^
+(EngineCore_DP0 pid=298390) AttributeError: 'Tensor' object has no attribute 'wait'
+(EngineCore_DP0 pid=298390)     hidden_states, residual = self.forward_m2n(hidden_states, residual, positions, afd_metadata)
+(EngineCore_DP0 pid=298390)                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=298390)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1026, in forward_m2n
+(EngineCore_DP0 pid=298390)     work.wait()
+(EngineCore_DP0 pid=298390)     ^^^^^^^^^
+(EngineCore_DP0 pid=298390) AttributeError: 'Tensor' object has no attribute 'wait'
