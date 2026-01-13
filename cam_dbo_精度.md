@@ -1,103 +1,80 @@
-EngineCore_DP0 pid=305049) INFO 01-12 14:43:17 [model_runner_v1.py:2460] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP1 pid=305050) yxj num_tokens is 10,num_tokens_across_dp is tensor([10, 10], dtype=torch.int32)
-(EngineCore_DP1 pid=305050) INFO 01-12 14:43:17 [model_runner_v1.py:2460] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP0 pid=305049) INFO 01-12 14:43:18 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:1 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcb9c23210>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
-(EngineCore_DP0 pid=305049) INFO 01-12 14:43:18 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:1 start_loc:[0, 10] start_idx:0 end_idx:10 stage_idx:0
-(EngineCore_DP1 pid=305050) INFO 01-12 14:43:18 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:1 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcd1c20110>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
-(EngineCore_DP1 pid=305050) INFO 01-12 14:43:18 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:1 start_loc:[0, 10] start_idx:0 end_idx:10 stage_idx:0
-(EngineCore_DP0 pid=305049) INFO 01-12 14:43:18 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:1 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=1, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcb9c23210>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
-(EngineCore_DP0 pid=305049) INFO 01-12 14:43:18 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:1 start_loc:[0, 10] start_idx:10 end_idx:20 stage_idx:1
-(EngineCore_DP0 pid=305049) INFO 01-12 14:43:18 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:2 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcb9c23210>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
-(EngineCore_DP0 pid=305049) INFO 01-12 14:43:18 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:2 start_loc:[0, 10] start_idx:0 end_idx:10 stage_idx:0
-(EngineCore_DP1 pid=305050) INFO 01-12 14:43:18 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:1 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=1, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcd1c20110>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
-(EngineCore_DP1 pid=305050) INFO 01-12 14:43:18 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:1 start_loc:[0, 10] start_idx:10 end_idx:20 stage_idx:1
-(EngineCore_DP1 pid=305050) INFO 01-12 14:43:18 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:2 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcd1c20110>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
-(EngineCore_DP1 pid=305050) INFO 01-12 14:43:18 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:2 start_loc:[0, 10] start_idx:0 end_idx:10 stage_idx:0
-(EngineCore_DP1 pid=305050) Exception in thread Thread-2 (_ubatch_thread):
-(EngineCore_DP1 pid=305050) INFO 01-12 14:43:18 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:2 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=1, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcd1c20110>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
-[ERROR] CAM A2E1 opkernel rank = 3 dynamicQuant 0 magic 0 batchSize 10 topk 8 expertRankSize 2 attentionRankSize 2 sharedExpertNum 0 totalExpertNum 64             loadBalancingRankNum 1 loadBalancingThreshold 0 aivAlgNum 48 ubSize 196352
-[ERROR] CAM A2E1 opkernel rank = 3 dynamicQuant 0 magic 0 batchSize 10 topk 8 expertRankSize 2 attentionRankSize 2 sharedExpertNum 0 totalExpertNum 64             loadBalancingRankNum 1 loadBalancingThreshold 0 aivAlgNum 48 ubSize 196352
-(EngineCore_DP1 pid=305050) Traceback (most recent call last):
-(EngineCore_DP1 pid=305050)   File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
-(EngineCore_DP1 pid=305050) INFO 01-12 14:43:18 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:2 start_loc:[0, 10] start_idx:10 end_idx:20 stage_idx:1
-(EngineCore_DP1 pid=305050)     self.run()
-(EngineCore_DP1 pid=305050)   File "/usr/local/lib/python3.11/threading.py", line 982, in run
-(EngineCore_DP1 pid=305050)     self._target(*self._args, **self._kwargs)
-(EngineCore_DP1 pid=305050)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
-(EngineCore_DP1 pid=305050)     return func(*args, **kwargs)
-(EngineCore_DP1 pid=305050)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=305050)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/npu_ubatch_wrapper.py", line 230, in _ubatch_thread
-(EngineCore_DP1 pid=305050)     model_output = model(
-(EngineCore_DP1 pid=305050)                    ^^^^^^
-(EngineCore_DP1 pid=305050)   File "/home/z30071871/t00791201/sources/vllm/vllm/compilation/decorators.py", line 225, in __call__
-(EngineCore_DP1 pid=305050)     return self.forward(*args, **kwargs)
-(EngineCore_DP1 pid=305050)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=305050)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1099, in forward
-(EngineCore_DP1 pid=305050)     hidden_states, residual = self.forward_m2n(hidden_states, residual, positions, afd_metadata)
-(EngineCore_DP1 pid=305050)                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=305050)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1031, in forward_m2n
-(EngineCore_DP1 pid=305050)     recv_hidden_states = afd_connector.recv_ffn_output(
-(EngineCore_DP1 pid=305050)                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=305050)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 224, in recv_ffn_output
-(EngineCore_DP1 pid=305050)     return torch.ops.vllm.cam_recv_ffn_output(hidden_states,
-(EngineCore_DP1 pid=305050)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=305050)   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 1158, in __call__
-(EngineCore_DP1 pid=305050)     return self._op(*args, **(kwargs or {}))
-(EngineCore_DP1 pid=305050)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=305050)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 420, in cam_recv_ffn_output_impl
-(EngineCore_DP1 pid=305050)     output2 = torch_npu.cam_e2a(expandXOut = hidden_states, simulateExpertIds = handle[0],
-(EngineCore_DP1 pid=305050)               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=305050)   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 1158, in __call__
-(EngineCore_DP1 pid=305050)     return self._op(*args, **(kwargs or {}))
-(EngineCore_DP1 pid=305050)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=305050) RuntimeError: cam_e2a:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:84 NPU function error: call aclnnE2a failed, error code is 161002
-(EngineCore_DP1 pid=305050) [ERROR] 2026-01-12-14:43:18 (PID:305050, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
-(EngineCore_DP1 pid=305050) EZ1001: [PID: 305050] 2026-01-12-14:43:18.598.705 Io input dtype or format not support, get io input info is expandXOut(DT_BFLOAT16, ND) simulateExpertIds(DT_BFLOAT16, ND) simulateExpertScales(DT_BFLOAT16, ND) expandIdx(DT_BFLOAT16, ND) epRecvCounts(DT_BFLOAT16, ND) commArgs(DT_FLOAT16, ND) attenBatchSize(DT_BFLOAT16, ND) out(DT_BFLOAT16, ND) but support list is:
-(EngineCore_DP1 pid=305050)         TraceBack (most recent call last):
-(EngineCore_DP1 pid=305050)         SupportInfo[0] expandXOut(DT_FLOAT16, ND) simulateExpertIds(DT_INT32, ND) simulateExpertScales(DT_FLOAT, ND) expandIdx(DT_INT32, ND) epRecvCounts(DT_INT32, ND) commArgs(DT_FLOAT16, ND) attenBatchSize(DT_INT32, ND) out(DT_FLOAT16, ND) 
-(EngineCore_DP1 pid=305050)         SupportInfo[1] expandXOut(DT_BFLOAT16, ND) simulateExpertIds(DT_INT32, ND) simulateExpertScales(DT_FLOAT, ND) expandIdx(DT_INT32, ND) epRecvCounts(DT_INT32, ND) commArgs(DT_FLOAT16, ND) attenBatchSize(DT_INT32, ND) out(DT_BFLOAT16, ND) 
-(EngineCore_DP1 pid=305050)         SupportInfo[2] expandXOut(DT_FLOAT, ND) simulateExpertIds(DT_INT32, ND) simulateExpertScales(DT_FLOAT, ND) expandIdx(DT_INT32, ND) epRecvCounts(DT_INT32, ND) commArgs(DT_FLOAT16, ND) attenBatchSize(DT_INT32, ND) out(DT_FLOAT, ND) 
-(EngineCore_DP1 pid=305050)         SupportInfo[3] expandXOut(DT_INT8, ND) simulateExpertIds(DT_INT32, ND) simulateExpertScales(DT_FLOAT, ND) expandIdx(DT_INT32, ND) epRecvCounts(DT_INT32, ND) commArgs(DT_FLOAT16, ND) attenBatchSize(DT_INT32, ND) out(DT_FLOAT16, ND) 
-(EngineCore_DP1 pid=305050)         Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
-(EngineCore_DP1 pid=305050)         Check NnopbaseExecutorMatchCache(executor) failed
-(EngineCore_DP1 pid=305050)         Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
-(EngineCore_DP1 pid=305050) 
-(EngineCore_DP0 pid=305049) Exception in thread Thread-2 (_ubatch_thread):
-(EngineCore_DP0 pid=305049) INFO 01-12 14:43:18 [deepseek_v2.py:1018] jcz deepseekv2 layer_idx:2 metadata:AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=1, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0xfffcb9c23210>, afd_tokens_lens=[10, 10], num_of_stages=2) hidden_states:torch.Size([10, 2048])
-[ERROR] CAM A2E1 opkernel rank = 2 dynamicQuant 0 magic 0 batchSize 10 topk 8 expertRankSize 2 attentionRankSize 2 sharedExpertNum 0 totalExpertNum 64             loadBalancingRankNum 1 loadBalancingThreshold 0 aivAlgNum 48 ubSize 196352
-[ERROR] CAM A2E1 opkernel rank = 2 dynamicQuant 0 magic 0 batchSize 10 topk 8 expertRankSize 2 attentionRankSize 2 sharedExpertNum 0 totalExpertNum 64             loadBalancingRankNum 1 loadBalancingThreshold 0 aivAlgNum 48 ubSize 196352
-(EngineCore_DP0 pid=305049) Traceback (most recent call last):
-(EngineCore_DP0 pid=305049)   File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
-(EngineCore_DP0 pid=305049) INFO 01-12 14:43:18 [deepseek_v2.py:1020] jcz deepseekv2 layer_idx:2 start_loc:[0, 10] start_idx:10 end_idx:20 stage_idx:1
-(EngineCore_DP0 pid=305049)     self.run()
-(EngineCore_DP0 pid=305049)   File "/usr/local/lib/python3.11/threading.py", line 982, in run
-(EngineCore_DP0 pid=305049)     self._target(*self._args, **self._kwargs)
-(EngineCore_DP0 pid=305049)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
-(EngineCore_DP0 pid=305049)     return func(*args, **kwargs)
-(EngineCore_DP0 pid=305049)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=305049)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/npu_ubatch_wrapper.py", line 230, in _ubatch_thread
-(EngineCore_DP0 pid=305049)     model_output = model(
-(EngineCore_DP0 pid=305049)                    ^^^^^^
-(EngineCore_DP0 pid=305049)   File "/home/z30071871/t00791201/sources/vllm/vllm/compilation/decorators.py", line 225, in __call__
-(EngineCore_DP0 pid=305049)     return self.forward(*args, **kwargs)
-(EngineCore_DP0 pid=305049)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=305049)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1099, in forward
-(EngineCore_DP0 pid=305049)     hidden_states, residual = self.forward_m2n(hidden_states, residual, positions, afd_metadata)
-(EngineCore_DP0 pid=305049)                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=305049)   File "/home/z30071871/t00791201/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1031, in forward_m2n
-(EngineCore_DP0 pid=305049)     recv_hidden_states = afd_connector.recv_ffn_output(
-(EngineCore_DP0 pid=305049)                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=305049)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 224, in recv_ffn_output
-(EngineCore_DP0 pid=305049)     return torch.ops.vllm.cam_recv_ffn_output(hidden_states,
-(EngineCore_DP0 pid=305049)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=305049)   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 1158, in __call__
-(EngineCore_DP0 pid=305049)     return self._op(*args, **(kwargs or {}))
-(EngineCore_DP0 pid=305049)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=305049)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 420, in cam_recv_ffn_output_impl
-(EngineCore_DP0 pid=305049)     output2 = torch_npu.cam_e2a(expandXOut = hidden_states, simulateExpertIds = handle[0],
-(EngineCore_DP0 pid=305049)               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=305049)   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 1158, in __call__
-(EngineCore_DP0 pid=305049)     return self._op(*args, **(kwargs or {}))
-(EngineCore_DP0 pid=305049)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=305049) RuntimeError: cam_e2a:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:84 NPU function error: call aclnnE2a failed, error code is 161002
-(EngineCore_DP0 pid=305049) [ERROR] 2026-01-12-14:43:18 (PID:305049, Device:0, RankID:-1) ERR00100 PTA call acl ap
+W113 19:47:13.764444070 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W113 19:47:13.764637120 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W113 19:47:13.007012200 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W113 19:47:13.007249890 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+(EngineCore_DP1 pid=359229) INFO 01-13 19:47:13 [parallel_state.py:1270] rank 1 in world size 2 is assigned as DP rank 1, PP rank 0, TP rank 0, EP rank 1
+(EngineCore_DP0 pid=359228) INFO 01-13 19:47:13 [parallel_state.py:1270] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714] EngineCore failed to start.
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714] Traceback (most recent call last):
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 701, in run_engine_core
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 989, in __init__
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     super().__init__(vllm_config, local_client, handshake_address,
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 504, in __init__
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     super().__init__(vllm_config, executor_class, log_stats,
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 83, in __init__
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/executor/executor_base.py", line 54, in __init__
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     self._init_executor()
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/executor/uniproc_executor.py", line 54, in _init_executor
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     self.collective_rpc("init_device")
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/executor/uniproc_executor.py", line 83, in collective_rpc
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     return [run_method(self.driver_worker, method, args, kwargs)]
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/utils/__init__.py", line 3121, in run_method
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/worker/worker_base.py", line 259, in init_device
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     self.worker.init_device()  # type: ignore
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/worker_v1.py", line 204, in init_device
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     self.model_runner = NPUModelRunner(self.vllm_config, device)
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 481, in __init__
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     self.afd_connector = AFDConnectorFactory.create_connector(
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]   File "/home/z30071871/t00791201/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 55, in create_connector
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714]     raise ValueError(f"Unsupported connector type: {connector_name}")
+(EngineCore_DP0 pid=359228) ERROR 01-13 19:47:13 [core.py:714] ValueError: Unsupported connector type: camm2nconnector
+(EngineCore_DP0 pid=359228) Process EngineCore_DP0:
+(EngineCore_DP0 pid=359228) Traceback (most recent call last):
+(EngineCore_DP0 pid=359228)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP0 pid=359228)     self.run()
+(EngineCore_DP0 pid=359228)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+(EngineCore_DP0 pid=359228)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 718, in run_engine_core
+(EngineCore_DP0 pid=359228)     raise e
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 701, in run_engine_core
+(EngineCore_DP0 pid=359228)     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=359228)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 989, in __init__
+(EngineCore_DP0 pid=359228)     super().__init__(vllm_config, local_client, handshake_address,
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 504, in __init__
+(EngineCore_DP0 pid=359228)     super().__init__(vllm_config, executor_class, log_stats,
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/v1/engine/core.py", line 83, in __init__
+(EngineCore_DP0 pid=359228)     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP0 pid=359228)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/executor/executor_base.py", line 54, in __init__
+(EngineCore_DP0 pid=359228)     self._init_executor()
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/executor/uniproc_executor.py", line 54, in _init_executor
+(EngineCore_DP0 pid=359228)     self.collective_rpc("init_device")
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/executor/uniproc_executor.py", line 83, in collective_rpc
+(EngineCore_DP0 pid=359228)     return [run_method(self.driver_worker, method, args, kwargs)]
+(EngineCore_DP0 pid=359228)             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/utils/__init__.py", line 3121, in run_method
+(EngineCore_DP0 pid=359228)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=359228)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/worker/worker_base.py", line 259, in init_device
+(EngineCore_DP0 pid=359228)     self.worker.init_device()  # type: ignore
+(EngineCore_DP0 pid=359228)     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/worker_v1.py", line 204, in init_device
+(EngineCore_DP0 pid=359228)     self.model_runner = NPUModelRunner(self.vllm_config, device)
+(EngineCore_DP0 pid=359228)                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 481, in __init__
+(EngineCore_DP0 pid=359228)     self.afd_connector = AFDConnectorFactory.create_connector(
+(EngineCore_DP0 pid=359228)                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=359228)   File "/home/z30071871/t00791201/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 55, in create_connector
+(EngineCore_DP0 pid=359228)     raise ValueError(f"Unsupported connector type: {connector_name}")
+(EngineCore_DP0 pid=359228) ValueError: Unsupported connector type: camm2nconnector
