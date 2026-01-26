@@ -1,31 +1,152 @@
-[1;36m(EngineCore_DP0 pid=542848)[0;0m ttg debug: start_layer=0, end_layer=27, num_layers_created=27
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:982] DeepseekV2Model.layers initialized - start_layer: 0, end_layer: 27, num_layers: 27
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[0]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[1]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[2]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[3]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[4]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[5]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[6]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[7]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[8]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[9]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[10]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[11]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[12]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[13]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[14]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[15]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[16]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[17]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[18]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[19]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[20]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[21]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[22]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[23]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[24]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[25]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP0 pid=542848)[0;0m INFO 01-20 17:31:06 [deepseek_v2.py:986]   layers[26]: type=DeepseekV2DecoderLayer
-[1;36m(EngineCore_DP1 pid=542849)[0;0m ttg deepseekv2 1: self.top_k : 8
-
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:27 [default_loader.py:308] Loading weights took 4.10 seconds
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:27 [default_loader.py:308] Loading weights took 4.20 seconds
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:27 [model_runner_v1.py:2549] Loading model weights took 16.0188 GB
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:28 [model_runner_v1.py:2549] Loading model weights took 16.0188 GB
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:28 [model_runner_v1.py:2312] dummy_run: should_ubatch is False, ubatch_slices: None
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:28 [model_runner_v1.py:2312] dummy_run: should_ubatch is False, ubatch_slices: None
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:28 [model_runner_v1.py:2438] num_tokens is 20,num_tokens_across_dp is None
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:28 [model_runner_v1.py:2438] num_tokens is 20,num_tokens_across_dp is None
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:30 [backends.py:643] Using cache directory: /root/.cache/vllm/torch_compile_cache/baeb1bbcb2/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:30 [backends.py:703] Dynamo bytecode transform time: 1.51 s
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:30 [backends.py:643] Using cache directory: /root/.cache/vllm/torch_compile_cache/baeb1bbcb2/rank_0_1/backbone for vLLM's torch.compile
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:30 [backends.py:703] Dynamo bytecode transform time: 1.57 s
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:34 [backends.py:278] Compiling a graph for compile range (1, 20) takes 3.38 s
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:34 [monitor.py:34] torch.compile takes 4.89 s in total
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:35 [backends.py:278] Compiling a graph for compile range (1, 20) takes 3.44 s
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:35 [monitor.py:34] torch.compile takes 5.01 s in total
+(EngineCore_DP0 pid=26817) attn_dummy_run_call_cnt is 0
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:35 [model_runner_v1.py:2494] hidden_states before synchronize shape is torch.Size([20, 2048])
+(EngineCore_DP1 pid=26818) attn_dummy_run_call_cnt is 0
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:35 [model_runner_v1.py:2494] hidden_states before synchronize shape is torch.Size([20, 2048])
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:35 [worker.py:376] Available memory: 41158002483, total memory: 65796046848
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:35 [kv_cache_utils.py:1291] GPU KV cache size: 1,323,136 tokens
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:35 [kv_cache_utils.py:1296] Maximum concurrency for 4,096 tokens per request: 323.03x
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:35 [worker.py:376] Available memory: 40866186240, total memory: 65787658240
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:35 [kv_cache_utils.py:1291] GPU KV cache size: 1,313,792 tokens
+(EngineCore_DP0 pid=26817) INFO 01-26 16:46:35 [kv_cache_utils.py:1296] Maximum concurrency for 4,096 tokens per request: 320.75x
+Capturing CUDA graphs (decode, FULL):   0%|                                                                                   | 0/1 [00:00<?, ?it/s](EngineCore_DP0 pid=26817) INFO 01-26 16:46:37 [model_runner_v1.py:2312] dummy_run: should_ubatch is False, ubatch_slices: None
+(EngineCore_DP1 pid=26818) INFO 01-26 16:46:37 [model_runner_v1.py:2312] dummy_run: should_ubatch is False, ubatch_slices: None
+Capturing CUDA graphs (decode, FULL):   0%|                                                                                   | 0/1 [00:00<?, ?it/s]
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3294, in _torch_cuda_wrapper
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     yield
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3240, in capture_model
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     super().capture_model()
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4665, in capture_model
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     self._capture_cudagraphs(
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4743, in _capture_cudagraphs
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     self._dummy_run(
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2355, in _dummy_run
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     attn_metadata = self._build_dummy_attn_metadata(
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2116, in _build_dummy_attn_metadata
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     attn_metadata[
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68] TypeError: 'NoneType' object does not support item assignment
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68] 
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68] During handling of the above exception, another exception occurred:
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68] 
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     super().__init__(
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     super().__init__(
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 113, in __init__
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 260, in _initialize_kv_caches
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     self.model_executor.initialize_from_config(kv_cache_configs)
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/abstract.py", line 116, in initialize_from_config
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     self.collective_rpc("compile_or_warm_up_model")
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/serial_utils.py", line 461, in run_method
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 490, in compile_or_warm_up_model
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     self.model_runner.capture_model()
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3238, in capture_model
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     with _torch_cuda_wrapper(), _replace_gpu_model_runner_function_wrapper(
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     self.gen.throw(typ, value, traceback)
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3303, in _torch_cuda_wrapper
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68]     raise RuntimeError(f"NPUModelRunner init failed, error is {e}")
+(EngineCore_DP1 pid=26818) ERROR 01-26 16:46:37 [patch_core.py:68] RuntimeError: NPUModelRunner init failed, error is 'NoneType' object does not support item assignment
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3294, in _torch_cuda_wrapper
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     yield
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3240, in capture_model
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     super().capture_model()
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4665, in capture_model
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     self._capture_cudagraphs(
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4743, in _capture_cudagraphs
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     self._dummy_run(
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2355, in _dummy_run
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     attn_metadata = self._build_dummy_attn_metadata(
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2116, in _build_dummy_attn_metadata
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     attn_metadata[
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68] TypeError: 'NoneType' object does not support item assignment
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68] 
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68] During handling of the above exception, another exception occurred:
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68] 
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 113, in __init__
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 260, in _initialize_kv_caches
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     self.model_executor.initialize_from_config(kv_cache_configs)
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/abstract.py", line 116, in initialize_from_config
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     self.collective_rpc("compile_or_warm_up_model")
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/serial_utils.py", line 461, in run_method
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 490, in compile_or_warm_up_model
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     self.model_runner.capture_model()
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3238, in capture_model
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     with _torch_cuda_wrapper(), _replace_gpu_model_runner_function_wrapper(
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     self.gen.throw(typ, value, traceback)
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3303, in _torch_cuda_wrapper
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68]     raise RuntimeError(f"NPUModelRunner init failed, error is {e}")
+(EngineCore_DP0 pid=26817) ERROR 01-26 16:46:37 [patch_core.py:68] RuntimeError: NPUModelRunner init failed, error is 'NoneType' object does not support item assignment
+(EngineCore_DP1 pid=26818) Process EngineCore_DP1:
+(EngineCore_DP1 pid=26818) Traceback (most recent call last):
+(EngineCore_DP1 pid=26818)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3294, in _torch_cuda_wrapper
+(EngineCore_DP1 pid=26818)     yield
+(EngineCore_DP1 pid=26818)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3240, in capture_model
+(EngineCore_DP1 pid=26818)     super().capture_model()
+(EngineCore_DP1 pid=26818)   File "/home/z30071871/ttg/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4665, in capture_model
+(EngineCore_DP1 pid=26818)     self._capture_cudagraphs(
+(EngineCore_DP1 pid=26818)   File "/home/z30071871/ttg/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4743, in _capture_cudagraphs
+(EngineCore_DP1 pid=26818)     self._dummy_run(
+(EngineCore_DP1 pid=26818)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP1 pid=26818)     return func(*args, **kwargs)
+(EngineCore_DP1 pid=26818)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=26818)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2355, in _dummy_run
+(EngineCore_DP1 pid=26818)     attn_metadata = self._build_dummy_attn_metadata(
+(EngineCore_DP1 pid=26818)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=26818)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2116, in _build_dummy_attn_metadata
+(EngineCore_DP1 pid=26818)     attn_metadata[
+(EngineCore_DP1 pid=26818) TypeError: 'NoneType' object does not support item assignment
