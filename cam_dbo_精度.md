@@ -1,196 +1,128 @@
 [Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
-[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
 [Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
-(EngineCore_DP0 pid=11514) INFO 01-27 17:48:40 [parallel_state.py:1477] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
-(EngineCore_DP1 pid=11515) INFO 01-27 17:48:40 [parallel_state.py:1477] rank 1 in world size 2 is assigned as DP rank 1, PP rank 0, PCP rank 0, TP rank 0, EP rank 1
-[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
-[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
-(EngineCore_DP1 pid=11515) INFO 01-27 17:48:40 [factory.py:107] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP0 pid=11514) INFO 01-27 17:48:40 [factory.py:107] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68] EngineCore failed to start.
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68] Traceback (most recent call last):
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3296, in _torch_cuda_wrapper
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     yield
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 205, in __init__
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     super().__init__(vllm_config, device)
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 559, in __init__
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     self.afd_connector = AFDConnectorFactory.create_connector(
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 61, in create_connector
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     connector_cls = cls._registry[connector_name]()
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 31, in loader
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     module = importlib.import_module(module_path)
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     return _bootstrap._gcd_import(name[level:], package, level)
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68] ModuleNotFoundError: No module named 'vllm_ascend.distributed.NPUP2PAFDConnector'
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68] 
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68] During handling of the above exception, another exception occurred:
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68] 
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68] Traceback (most recent call last):
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     super().__init__(
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     super().__init__(
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     self.model_executor = executor_class(vllm_config)
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     self._init_executor()
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 47, in _init_executor
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     self.driver_worker.init_device()
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/worker_base.py", line 326, in init_device
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     self.worker.init_device()  # type: ignore
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     ^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 267, in init_device
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     self.model_runner = NPUModelRunner(self.vllm_config, self.device)
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 204, in __init__
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     with _torch_cuda_wrapper():
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     self.gen.throw(typ, value, traceback)
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3305, in _torch_cuda_wrapper
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68]     raise RuntimeError(f"NPUModelRunner init failed, error is {e}")
-(EngineCore_DP0 pid=11514) ERROR 01-27 17:48:40 [patch_core.py:68] RuntimeError: NPUModelRunner init failed, error is No module named 'vllm_ascend.distributed.NPUP2PAFDConnector'
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68] EngineCore failed to start.
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68] Traceback (most recent call last):
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3296, in _torch_cuda_wrapper
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     yield
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 205, in __init__
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     super().__init__(vllm_config, device)
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 559, in __init__
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     self.afd_connector = AFDConnectorFactory.create_connector(
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 61, in create_connector
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     connector_cls = cls._registry[connector_name]()
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 31, in loader
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     module = importlib.import_module(module_path)
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     return _bootstrap._gcd_import(name[level:], package, level)
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68] ModuleNotFoundError: No module named 'vllm_ascend.distributed.NPUP2PAFDConnector'
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68] 
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68] During handling of the above exception, another exception occurred:
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68] 
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68] Traceback (most recent call last):
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     super().__init__(
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     super().__init__(
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     self.model_executor = executor_class(vllm_config)
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     self._init_executor()
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 47, in _init_executor
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     self.driver_worker.init_device()
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/worker_base.py", line 326, in init_device
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     self.worker.init_device()  # type: ignore
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     ^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 267, in init_device
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     self.model_runner = NPUModelRunner(self.vllm_config, self.device)
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 204, in __init__
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     with _torch_cuda_wrapper():
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     self.gen.throw(typ, value, traceback)
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3305, in _torch_cuda_wrapper
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68]     raise RuntimeError(f"NPUModelRunner init failed, error is {e}")
-(EngineCore_DP1 pid=11515) ERROR 01-27 17:48:40 [patch_core.py:68] RuntimeError: NPUModelRunner init failed, error is No module named 'vllm_ascend.distributed.NPUP2PAFDConnector'
-(EngineCore_DP0 pid=11514) Process EngineCore_DP0:
-(EngineCore_DP0 pid=11514) Traceback (most recent call last):
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3296, in _torch_cuda_wrapper
-(EngineCore_DP0 pid=11514)     yield
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 205, in __init__
-(EngineCore_DP0 pid=11514)     super().__init__(vllm_config, device)
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 559, in __init__
-(EngineCore_DP0 pid=11514)     self.afd_connector = AFDConnectorFactory.create_connector(
-(EngineCore_DP0 pid=11514)                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 61, in create_connector
-(EngineCore_DP0 pid=11514)     connector_cls = cls._registry[connector_name]()
-(EngineCore_DP0 pid=11514)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 31, in loader
-(EngineCore_DP0 pid=11514)     module = importlib.import_module(module_path)
-(EngineCore_DP0 pid=11514)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514)   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
-(EngineCore_DP0 pid=11514)     return _bootstrap._gcd_import(name[level:], package, level)
-(EngineCore_DP0 pid=11514)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514)   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-(EngineCore_DP0 pid=11514)   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-(EngineCore_DP0 pid=11514)   File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
-(EngineCore_DP0 pid=11514) ModuleNotFoundError: No module named 'vllm_ascend.distributed.NPUP2PAFDConnector'
-(EngineCore_DP0 pid=11514) 
-(EngineCore_DP0 pid=11514) During handling of the above exception, another exception occurred:
-(EngineCore_DP0 pid=11514) 
-(EngineCore_DP0 pid=11514) Traceback (most recent call last):
-(EngineCore_DP0 pid=11514)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
-(EngineCore_DP0 pid=11514)     self.run()
-(EngineCore_DP0 pid=11514)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
-(EngineCore_DP0 pid=11514)     self._target(*self._args, **self._kwargs)
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
-(EngineCore_DP0 pid=11514)     raise e
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
-(EngineCore_DP0 pid=11514)     engine_core = DPEngineCoreProc(*args, **kwargs)
-(EngineCore_DP0 pid=11514)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
-(EngineCore_DP0 pid=11514)     super().__init__(
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
-(EngineCore_DP0 pid=11514)     super().__init__(
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
-(EngineCore_DP0 pid=11514)     self.model_executor = executor_class(vllm_config)
-(EngineCore_DP0 pid=11514)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
-(EngineCore_DP0 pid=11514)     self._init_executor()
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 47, in _init_executor
-(EngineCore_DP0 pid=11514)     self.driver_worker.init_device()
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/worker_base.py", line 326, in init_device
-(EngineCore_DP0 pid=11514)     self.worker.init_device()  # type: ignore
-(EngineCore_DP0 pid=11514)     ^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 267, in init_device
-(EngineCore_DP0 pid=11514)     self.model_runner = NPUModelRunner(self.vllm_config, self.device)
-(EngineCore_DP0 pid=11514)                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 204, in __init__
-(EngineCore_DP0 pid=11514)     with _torch_cuda_wrapper():
-(EngineCore_DP0 pid=11514)   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
-(EngineCore_DP0 pid=11514)     self.gen.throw(typ, value, traceback)
-(EngineCore_DP0 pid=11514)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3305, in _torch_cuda_wrapper
-(EngineCore_DP0 pid=11514)     raise RuntimeError(f"NPUModelRunner init failed, error is {e}")
-(EngineCore_DP0 pid=11514) RuntimeError: NPUModelRunner init failed, error is No module named 'vllm_ascend.distributed.NPUP2PAFDConnector'
-(EngineCore_DP1 pid=11515) Process EngineCore_DP1:
-(EngineCore_DP1 pid=11515) Traceback (most recent call last):
-(EngineCore_DP1 pid=11515)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3296, in _torch_cuda_wrapper
-(EngineCore_DP1 pid=11515)     yield
-(EngineCore_DP1 pid=11515)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 205, in __init__
-(EngineCore_DP1 pid=11515)     super().__init__(vllm_config, device)
-(EngineCore_DP1 pid=11515)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 559, in __init__
-(EngineCore_DP1 pid=11515)     self.afd_connector = AFDConnectorFactory.create_connector(
-(EngineCore_DP1 pid=11515)                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515)   File "/home/z30071871/ttg_test/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 61, in create_connector
-(EngineCore_DP1 pid=11515)     connector_cls = cls._registry[connector_name]()
-(EngineCore_DP1 pid=11515)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515)   File "/home/z30071871/ttg_test/sources/vllm/vllm/distributed/afd_transfer/afd_connector/factory.py", line 31, in loader
-(EngineCore_DP1 pid=11515)     module = importlib.import_module(module_path)
-(EngineCore_DP1 pid=11515)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515)   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
-(EngineCore_DP1 pid=11515)     return _bootstrap._gcd_import(name[level:], package, level)
-(EngineCore_DP1 pid=11515)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=11515)   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-(EngineCore_DP1 pid=11515)   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-(EngineCore_DP1 pid=11515)   File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
-(EngineCore_DP1 pid=11515) ModuleNotFoundError: No module named 'vllm_ascend.distributed.NPUP2PAFDConnector'
+(EngineCore_DP0 pid=14503) [2026-01-27 19:34:52] INFO NPUP2PAFDConnector.py:103: p2p connector initialized
+(EngineCore_DP0 pid=14503) INFO 01-27 19:34:52 [gpu_model_runner.py:564] init afd_connector successfully
+(EngineCore_DP0 pid=14503) INFO 01-27 19:34:52 [model_runner_v1.py:2535] Starting to load model /home/t00791201/DeepSeek-V2-Lite...
+(EngineCore_DP1 pid=14504) INFO 01-27 19:34:52 [default_loader.py:308] Loading weights took 0.47 seconds
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:00<00:00, 13.76it/s]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:00<00:00,  8.05it/s]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:00<00:00,  8.58it/s]
+(EngineCore_DP0 pid=14503) 
+(EngineCore_DP0 pid=14503) INFO 01-27 19:34:53 [default_loader.py:308] Loading weights took 0.49 seconds
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     super().__init__(
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     super().__init__(
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     self._init_executor()
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     self.driver_worker.load_model()
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     self.model_runner.load_model()
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2538, in load_model
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     self.model = get_model(vllm_config=self.vllm_config)
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     self.load_weights(model, model_config)
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/default_loader.py", line 318, in load_weights
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68]     raise ValueError(
+(EngineCore_DP1 pid=14504) ERROR 01-27 19:34:53 [patch_core.py:68] ValueError: Following weights were not initialized from checkpoint: {'model.layers.25.gate.weight', 'model.layers.15.gate.weight', 'model.layers.4.gate.weight', 'model.layers.7.gate.weight', 'model.layers.26.gate.weight', 'model.layers.17.gate.weight', 'model.layers.14.gate.weight', 'model.layers.9.gate.weight', 'model.layers.24.gate.weight', 'model.layers.0.mlp.gate_up_proj.weight', 'model.layers.6.gate.weight', 'model.layers.21.gate.weight', 'model.layers.11.gate.weight', 'model.layers.19.gate.weight', 'model.layers.10.gate.weight', 'model.layers.2.gate.weight', 'model.layers.13.gate.weight', 'model.layers.5.gate.weight', 'model.layers.8.gate.weight', 'model.layers.22.gate.weight', 'model.layers.18.gate.weight', 'model.layers.0.mlp.down_proj.weight', 'model.layers.20.gate.weight', 'model.layers.23.gate.weight', 'model.layers.3.gate.weight', 'model.layers.1.gate.weight', 'model.layers.12.gate.weight', 'model.layers.16.gate.weight'}
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     self._init_executor()
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     self.driver_worker.load_model()
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     self.model_runner.load_model()
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2538, in load_model
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     self.model = get_model(vllm_config=self.vllm_config)
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     self.load_weights(model, model_config)
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/default_loader.py", line 318, in load_weights
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68]     raise ValueError(
+(EngineCore_DP0 pid=14503) ERROR 01-27 19:34:53 [patch_core.py:68] ValueError: Following weights were not initialized from checkpoint: {'model.layers.18.gate.weight', 'model.layers.23.gate.weight', 'model.layers.15.gate.weight', 'model.layers.5.gate.weight', 'model.layers.17.gate.weight', 'model.layers.13.gate.weight', 'model.layers.9.gate.weight', 'model.layers.2.gate.weight', 'model.layers.21.gate.weight', 'model.layers.19.gate.weight', 'model.layers.20.gate.weight', 'model.layers.10.gate.weight', 'model.layers.11.gate.weight', 'model.layers.26.gate.weight', 'model.layers.8.gate.weight', 'model.layers.7.gate.weight', 'model.layers.14.gate.weight', 'model.layers.25.gate.weight', 'model.layers.4.gate.weight', 'model.layers.3.gate.weight', 'model.layers.12.gate.weight', 'model.layers.1.gate.weight', 'model.layers.0.mlp.gate_up_proj.weight', 'model.layers.24.gate.weight', 'model.layers.22.gate.weight', 'model.layers.6.gate.weight', 'model.layers.16.gate.weight', 'model.layers.0.mlp.down_proj.weight'}
+(EngineCore_DP1 pid=14504) Process EngineCore_DP1:
+(EngineCore_DP1 pid=14504) Traceback (most recent call last):
+(EngineCore_DP1 pid=14504)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP1 pid=14504)     self.run()
+(EngineCore_DP1 pid=14504)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+(EngineCore_DP1 pid=14504)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
+(EngineCore_DP1 pid=14504)     raise e
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP1 pid=14504)     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP1 pid=14504)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP1 pid=14504)     super().__init__(
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP1 pid=14504)     super().__init__(
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
+(EngineCore_DP1 pid=14504)     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP1 pid=14504)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+(EngineCore_DP1 pid=14504)     self._init_executor()
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP1 pid=14504)     self.driver_worker.load_model()
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(EngineCore_DP1 pid=14504)     self.model_runner.load_model()
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2538, in load_model
+(EngineCore_DP1 pid=14504)     self.model = get_model(vllm_config=self.vllm_config)
+(EngineCore_DP1 pid=14504)                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(EngineCore_DP1 pid=14504)     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(EngineCore_DP1 pid=14504)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore_DP1 pid=14504)     self.load_weights(model, model_config)
+(EngineCore_DP1 pid=14504)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/default_loader.py", line 318, in load_weights
+(EngineCore_DP1 pid=14504)     raise ValueError(
+(EngineCore_DP1 pid=14504) ValueError: Following weights were not initialized from checkpoint: {'model.layers.25.gate.weight', 'model.layers.15.gate.weight', 'model.layers.4.gate.weight', 'model.layers.7.gate.weight', 'model.layers.26.gate.weight', 'model.layers.17.gate.weight', 'model.layers.14.gate.weight', 'model.layers.9.gate.weight', 'model.layers.24.gate.weight', 'model.layers.0.mlp.gate_up_proj.weight', 'model.layers.6.gate.weight', 'model.layers.21.gate.weight', 'model.layers.11.gate.weight', 'model.layers.19.gate.weight', 'model.layers.10.gate.weight', 'model.layers.2.gate.weight', 'model.layers.13.gate.weight', 'model.layers.5.gate.weight', 'model.layers.8.gate.weight', 'model.layers.22.gate.weight', 'model.layers.18.gate.weight', 'model.layers.0.mlp.down_proj.weight', 'model.layers.20.gate.weight', 'model.layers.23.gate.weight', 'model.layers.3.gate.weight', 'model.layers.1.gate.weight', 'model.layers.12.gate.weight', 'model.layers.16.gate.weight'}
+
+启动命令：
+ASCEND_RT_VISIBLE_DEVICES=0,1 vllm serve /home/t00791201/DeepSeek-V2-Lite \
+	--data-parallel-size 2 \
+    --enable_expert_parallel \
+    --max_num_batched_tokens 20 \
+    --max_num_seqs 20 \
+	--port 8008 \
+    --enforce-eager \
+    --max-model-len 4096 \
+    --afd-config '{"afd_connector":"npup2pconnector", "afd_role": "attention", "num_afd_stages":"1","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_attn_eager_cam.log
+
+
+
+$ FFN
+ASCEND_RT_VISIBLE_DEVICES=2,3 python -m vllm.entrypoints.afd_ffn_server /home/t00791201/DeepSeek-V2-Lite \
+	--tensor-parallel-size 2 \
+    --enable_expert_parallel \
+    --max_num_batched_tokens 20 \
+    --max_num_seqs 20 \
+    --max-model-len 4096 \
+    --enforce-eager \
+    --afd-config '{"afd_connector":"npup2pconnector", "num_afd_stages":"1", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_ffn_eager_cam.log
