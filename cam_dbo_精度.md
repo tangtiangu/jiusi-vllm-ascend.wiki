@@ -1,226 +1,172 @@
 A侧日志：
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:30 [default_loader.py:308] Loading weights took 0.48 seconds
-(EngineCore_DP1 pid=100757) INFO 01-28 17:34:31 [model_runner_v1.py:2551] Loading model weights took 1.7700 GB
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:31 [model_runner_v1.py:2551] Loading model weights took 1.7700 GB
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:31 [model_runner_v1.py:2314] dummy_run: should_ubatch is False, ubatch_slices: None
-(EngineCore_DP1 pid=100757) INFO 01-28 17:34:31 [model_runner_v1.py:2314] dummy_run: should_ubatch is False, ubatch_slices: None
-(EngineCore_DP1 pid=100757) INFO 01-28 17:34:31 [model_runner_v1.py:2317] afd_connector.rank in dummy_run is 1
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:31 [model_runner_v1.py:2317] afd_connector.rank in dummy_run is 0
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:36 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 0, should_ubatch in dummy_run  is False
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:36 [model_runner_v1.py:2440] num_tokens is 20,num_tokens_across_dp is None
-(EngineCore_DP1 pid=100757) INFO 01-28 17:34:36 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 1, should_ubatch in dummy_run  is False
-(EngineCore_DP1 pid=100757) INFO 01-28 17:34:36 [model_runner_v1.py:2440] num_tokens is 20,num_tokens_across_dp is None
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:37 [deepseek_v2.py:1571] jcz deepseekv2 layer_idx:1 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.NPUP2PAFDConnector.NPUP2PAFDConnector object at 0xfffcc5ad4c10>, afd_tokens_lens=[20], num_of_stages=1, input_ids_list=[], positions_list=[], inputs_embeds_list=[], intermediate_tensors_list=[], attn_metadata_list=[], dp_metadata_list=[]) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP1 pid=100757) INFO 01-28 17:34:37 [deepseek_v2.py:1571] jcz deepseekv2 layer_idx:1 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.NPUP2PAFDConnector.NPUP2PAFDConnector object at 0xfffc7458a3d0>, afd_tokens_lens=[20], num_of_stages=1, input_ids_list=[], positions_list=[], inputs_embeds_list=[], intermediate_tensors_list=[], attn_metadata_list=[], dp_metadata_list=[]) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP1 pid=100757) INFO 01-28 17:34:37 [deepseek_v2.py:1573] jcz deepseekv2 layer_idx:1 start_loc:[0] start_idx:0 end_idx:20 stage_idx:0
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:37 [deepseek_v2.py:1573] jcz deepseekv2 layer_idx:1 start_loc:[0] start_idx:0 end_idx:20 stage_idx:0
-(EngineCore_DP1 pid=100757) /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
-(EngineCore_DP1 pid=100757)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
-(EngineCore_DP0 pid=100756) /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
-(EngineCore_DP0 pid=100756)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
-(EngineCore_DP1 pid=100757) INFO 01-28 17:34:37 [deepseek_v2.py:1571] jcz deepseekv2 layer_idx:2 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.NPUP2PAFDConnector.NPUP2PAFDConnector object at 0xfffc7458a3d0>, afd_tokens_lens=[20], num_of_stages=1, input_ids_list=[], positions_list=[], inputs_embeds_list=[], intermediate_tensors_list=[], attn_metadata_list=[], dp_metadata_list=[]) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP1 pid=100757) INFO 01-28 17:34:37 [deepseek_v2.py:1573] jcz deepseekv2 layer_idx:2 start_loc:[0] start_idx:0 end_idx:20 stage_idx:0
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:37 [deepseek_v2.py:1571] jcz deepseekv2 layer_idx:2 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.NPUP2PAFDConnector.NPUP2PAFDConnector object at 0xfffcc5ad4c10>, afd_tokens_lens=[20], num_of_stages=1, input_ids_list=[], positions_list=[], inputs_embeds_list=[], intermediate_tensors_list=[], attn_metadata_list=[], dp_metadata_list=[]) hidden_states:torch.Size([20, 2048])
-(EngineCore_DP0 pid=100756) INFO 01-28 17:34:37 [deepseek_v2.py:1573] jcz deepseekv2 layer_idx:2 start_loc:[0] start_idx:0 end_idx:20 stage_idx:
-
-F侧日志：
- 25->57, 26->58, 27->59, 28->60, 29->61, 30->62, 31->63.
+(EngineCore_DP1 pid=107946) INFO 01-29 09:32:06 [parallel_state.py:1477] rank 1 in world size 2 is assigned as DP rank 1, PP rank 0, PCP rank 0, TP rank 0, EP rank 1
+(EngineCore_DP0 pid=107945) INFO 01-29 09:32:06 [parallel_state.py:1477] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+(EngineCore_DP0 pid=107945) INFO 01-29 09:32:06 [factory.py:107] Loaded AFD connector plugin: ascend_afd_connector
+(EngineCore_DP0 pid=107945) [2026-01-29 09:32:06] INFO NPUP2PAFDConnector.py:84: world_size = 4, world_rank = 0,backend = hccl
+[rank0]:[W129 09:32:06.777725640 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[rank0]:[W129 09:32:06.777988460 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+(EngineCore_DP1 pid=107946) INFO 01-29 09:32:06 [factory.py:107] Loaded AFD connector plugin: ascend_afd_connector
+(EngineCore_DP1 pid=107946) [2026-01-29 09:32:06] INFO NPUP2PAFDConnector.py:84: world_size = 4, world_rank = 1,backend = hccl
+[rank1]:[W129 09:32:06.784767410 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[rank0]:[W129 09:32:06.784957120 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[rank1]:[W129 09:32:06.785346880 compiler_depend.ts:1060] Warning: The watchdog timeout 120000ms(which is set by init_process_group) is less than or equal to HCCL execution timeout 1836000ms! The plog may not be recorded. (function ProcessGroupHCCL)
+[rank1]:[W129 09:32:06.785801790 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[rank1]:[W129 09:32:06.094069380 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[rank1]:[W129 09:32:07.490271860 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[rank0]:[W129 09:32:07.865653780 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[rank1]:[W129 09:32:08.419455590 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[rank0]:[W129 09:32:08.744474940 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[rank0]:[W129 09:32:08.751073190 compiler_depend.ts:1060] Warning: The watchdog timeout 120000ms(which is set by init_process_group) is less than or equal to HCCL execution timeout 1836000ms! The plog may not be recorded. (function ProcessGroupHCCL)
+[rank0]:[W129 09:32:08.751527850 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+(EngineCore_DP1 pid=107946) [2026-01-29 09:32:08] INFO NPUP2PAFDConnector.py:148: p2p connector initialized
+(EngineCore_DP1 pid=107946) [P2p] world_rank=1, p2p_rank=3, min_size=2, dst_list=[1], cam connector initialized
+(EngineCore_DP1 pid=107946) INFO 01-29 09:32:08 [gpu_model_runner.py:564] init afd_connector successfully
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+(EngineCore_DP0 pid=107945) [2026-01-29 09:32:08] INFO NPUP2PAFDConnector.py:148: p2p connector initialized
+(EngineCore_DP0 pid=107945) [P2p] world_rank=0, p2p_rank=2, min_size=2, dst_list=[0], cam connector initialized
+(EngineCore_DP0 pid=107945) INFO 01-29 09:32:08 [gpu_model_runner.py:564] init afd_connector successfully
+(EngineCore_DP1 pid=107946) INFO 01-29 09:32:08 [model_runner_v1.py:2535] Starting to load model /home/t00791201/DeepSeek-V2-Lite...
+(EngineCore_DP0 pid=107945) INFO 01-29 09:32:08 [model_runner_v1.py:2535] Starting to load model /home/t00791201/DeepSeek-V2-Lite...
 Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
-Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:01,  1.60it/s]
-Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.19it/s]
-Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:02<00:00,  1.13it/s]
-Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.07it/s]
-Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:03<00:00,  1.12it/s]
-(Worker_TP0_EP0 pid=101299) 
-(Worker_TP0_EP0 pid=101299) INFO 01-28 17:34:35 [default_loader.py:308] Loading weights took 3.77 seconds
-(Worker_TP0_EP0 pid=101299) INFO 01-28 17:34:35 [model_runner_v1.py:2551] Loading model weights took 14.6993 GB
-(Worker_TP1_EP1 pid=101304) INFO 01-28 17:34:36 [model_runner_v1.py:2551] Loading model weights took 14.6993 GB
-[2026-01-28 17:34:36] INFO afd_ffn_server.py:52: AFD FFN Server started, workers running...
-(Worker_TP1_EP1 pid=101304) INFO 01-28 17:34:36 [worker.py:311] FFN worker loop started
-(Worker_TP0_EP0 pid=101299) INFO 01-28 17:34:36 [worker.py:311] FFN worker loop started
-(Worker_TP1_EP1 pid=101304) INFO 01-28 17:34:36 [worker.py:326] FFN server loop started in worker
-(Worker_TP0_EP0 pid=101299) INFO 01-28 17:34:36 [worker.py:326] FFN server loop started in worker
-(Worker_TP0_EP0 pid=101299) ffn_forward,is_ubatch is False
-(Worker_TP1_EP1 pid=101304) ffn_forward,is_ubatch is False
-(Worker_TP1_EP1 pid=101304) npup2pconnector recv_attn_output success ,layer id is 1, ubatch_idx is 0
-(Worker_TP0_EP0 pid=101299) npup2pconnector recv_attn_output success ,layer id is 1, ubatch_idx is 0
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320] FFN worker loop error: Error computing FFN: npu_moe_distribute_dispatch_v2:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:170 NPU function error: call aclnnMoeDistributeDispatchV2 failed, error code is 561002
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320] [ERROR] 2026-01-28-17:34:38 (PID:101304, Device:1, RankID:-1) ERR00100 PTA call acl api failed.
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320] EZ9999: Inner Error!
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320] EZ9999: [PID: 101304] 2026-01-28-17:34:38.304.966 globalBS is invalid, only support 0 or maxBs(maxBs is the largest bs on all ranks) * epWorldSize, but got globalBS=20, bs=20, epWorldSize=2.[FUNC:CheckAttrs][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:572]
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320]         TraceBack (most recent call last):
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320]        Check attr failed.[FUNC:MoeDistributeDispatchA3TilingFuncImpl][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:798]
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320]        MoeDistributeDispatchV2 do tiling failed, ret is -1.
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320]        Check NnopbaseExecutorDoTiling(executor) failed
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320]        Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320]        Check NnopbaseExecutorMatchCache(executor) failed
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320]        Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
-(Worker_TP1_EP1 pid=101304) ERROR 01-28 17:34:38 [worker.py:320] 
-(Worker_TP1_EP1 pid=101304) Exception in thread Thread-3 (ffn_worker_loop):
-(Worker_TP1_EP1 pid=101304) Traceback (most recent call last):
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 154, in execute_model
-(Worker_TP1_EP1 pid=101304)     self._ffn_forward(aclgraph_runtime_mode=CUDAGraphMode.NONE, is_ubatch=is_ubatch) 
-(Worker_TP1_EP1 pid=101304)     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 419, in _ffn_forward
-(Worker_TP1_EP1 pid=101304)     rank_ffn_output = self._run_ffn_computation(
-(Worker_TP1_EP1 pid=101304)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 474, in _run_ffn_computation
-(Worker_TP1_EP1 pid=101304)     rank_ffn_output = self.model.compute_ffn_output(
-(Worker_TP1_EP1 pid=101304)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
-(Worker_TP1_EP1 pid=101304)     hidden_states = self.model.compute_ffn_output(
-(Worker_TP1_EP1 pid=101304)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
-(Worker_TP1_EP1 pid=101304)     hidden_states = self.layers[layer_idx].compute_ffn_output(
-(Worker_TP1_EP1 pid=101304)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1445, in compute_ffn_output
-(Worker_TP1_EP1 pid=101304)     hidden_states = self.mlp.afd_forward(
-(Worker_TP1_EP1 pid=101304)                     ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
-(Worker_TP1_EP1 pid=101304)     fused_moe_out = afd_connector.compute_moe(
-(Worker_TP1_EP1 pid=101304)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/distributed/NPUP2PAFDConnector.py", line 472, in compute_moe
-(Worker_TP1_EP1 pid=101304)     return experts.afd_ffn_compute(
-(Worker_TP1_EP1 pid=101304)            ^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 588, in afd_ffn_compute
-(Worker_TP1_EP1 pid=101304)     final_hidden_states = moe_comm_method.fused_experts(
-(Worker_TP1_EP1 pid=101304)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/ops/fused_moe/moe_comm_method.py", line 129, in fused_experts
-(Worker_TP1_EP1 pid=101304)     dispatch_results = self.token_dispatcher.token_dispatch(
-(Worker_TP1_EP1 pid=101304)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py", line 214, in token_dispatch
-(Worker_TP1_EP1 pid=101304)     output = torch_npu.npu_moe_distribute_dispatch_v2(
-(Worker_TP1_EP1 pid=101304)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
-(Worker_TP1_EP1 pid=101304)     return self._op(*args, **kwargs)
-(Worker_TP1_EP1 pid=101304)            ^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304) RuntimeError: npu_moe_distribute_dispatch_v2:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:170 NPU function error: call aclnnMoeDistributeDispatchV2 failed, error code is 561002
-(Worker_TP1_EP1 pid=101304) [ERROR] 2026-01-28-17:34:38 (PID:101304, Device:1, RankID:-1) ERR00100 PTA call acl api failed.
-(Worker_TP1_EP1 pid=101304) EZ9999: Inner Error!
-(Worker_TP1_EP1 pid=101304) EZ9999: [PID: 101304] 2026-01-28-17:34:38.304.966 globalBS is invalid, only support 0 or maxBs(maxBs is the largest bs on all ranks) * epWorldSize, but got globalBS=20, bs=20, epWorldSize=2.[FUNC:CheckAttrs][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:572]
-(Worker_TP1_EP1 pid=101304)         TraceBack (most recent call last):
-(Worker_TP1_EP1 pid=101304)        Check attr failed.[FUNC:MoeDistributeDispatchA3TilingFuncImpl][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:798]
-(Worker_TP1_EP1 pid=101304)        MoeDistributeDispatchV2 do tiling failed, ret is -1.
-(Worker_TP1_EP1 pid=101304)        Check NnopbaseExecutorDoTiling(executor) failed
-(Worker_TP1_EP1 pid=101304)        Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
-(Worker_TP1_EP1 pid=101304)        Check NnopbaseExecutorMatchCache(executor) failed
-(Worker_TP1_EP1 pid=101304)        Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
-(Worker_TP1_EP1 pid=101304) 
-(Worker_TP1_EP1 pid=101304) 
-(Worker_TP1_EP1 pid=101304) The above exception was the direct cause of the following exception:
-(Worker_TP1_EP1 pid=101304) 
-(Worker_TP1_EP1 pid=101304) Traceback (most recent call last):
-(Worker_TP1_EP1 pid=101304)   File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
-(Worker_TP1_EP1 pid=101304)     self.run()
-(Worker_TP1_EP1 pid=101304)   File "/usr/local/lib/python3.11/threading.py", line 982, in run
-(Worker_TP1_EP1 pid=101304)     self._target(*self._args, **self._kwargs)
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 318, in ffn_worker_loop
-(Worker_TP1_EP1 pid=101304)     self.model_runner.execute_model(scheduler_output=None, is_ubatch=is_ubatch)
-(Worker_TP1_EP1 pid=101304)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(Worker_TP1_EP1 pid=101304)     return func(*args, **kwargs)
-(Worker_TP1_EP1 pid=101304)            ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=101304)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 157, in execute_model
-(Worker_TP1_EP1 pid=101304)     raise ValueError(
-(Worker_TP1_EP1 pid=101304) ValueError: Error computing FFN: npu_moe_distribute_dispatch_v2:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:170 NPU function error: call aclnnMoeDistributeDispatchV2 failed, error code is 561002
-(Worker_TP1_EP1 pid=101304) [ERROR] 2026-01-28-17:34:38 (PID:101304, Device:1, RankID:-1) ERR00100 PTA call acl api failed.
-(Worker_TP1_EP1 pid=101304) EZ9999: Inner Error!
-(Worker_TP1_EP1 pid=101304) EZ9999: [PID: 101304] 2026-01-28-17:34:38.304.966 globalBS is invalid, only support 0 or maxBs(maxBs is the largest bs on all ranks) * epWorldSize, but got globalBS=20, bs=20, epWorldSize=2.[FUNC:CheckAttrs][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:572]
-(Worker_TP1_EP1 pid=101304)         TraceBack (most recent call last):
-(Worker_TP1_EP1 pid=101304)        Check attr failed.[FUNC:MoeDistributeDispatchA3TilingFuncImpl][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:798]
-(Worker_TP1_EP1 pid=101304)        MoeDistributeDispatchV2 do tiling failed, ret is -1.
-(Worker_TP1_EP1 pid=101304)        Check NnopbaseExecutorDoTiling(executor) failed
-(Worker_TP1_EP1 pid=101304)        Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
-(Worker_TP1_EP1 pid=101304)        Check NnopbaseExecutorMatchCache(executor) failed
-(Worker_TP1_EP1 pid=101304)        Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
-(Worker_TP1_EP1 pid=101304) 
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320] FFN worker loop error: Error computing FFN: npu_moe_distribute_dispatch_v2:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:170 NPU function error: call aclnnMoeDistributeDispatchV2 failed, error code is 561002
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320] [ERROR] 2026-01-28-17:34:38 (PID:101299, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320] EZ9999: Inner Error!
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320] EZ9999: [PID: 101299] 2026-01-28-17:34:38.322.956 globalBS is invalid, only support 0 or maxBs(maxBs is the largest bs on all ranks) * epWorldSize, but got globalBS=20, bs=20, epWorldSize=2.[FUNC:CheckAttrs][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:572]
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320]         TraceBack (most recent call last):
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320]        Check attr failed.[FUNC:MoeDistributeDispatchA3TilingFuncImpl][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:798]
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320]        MoeDistributeDispatchV2 do tiling failed, ret is -1.
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320]        Check NnopbaseExecutorDoTiling(executor) failed
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320]        Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320]        Check NnopbaseExecutorMatchCache(executor) failed
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320]        Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
-(Worker_TP0_EP0 pid=101299) ERROR 01-28 17:34:38 [worker.py:320] 
-(Worker_TP0_EP0 pid=101299) Exception in thread Thread-3 (ffn_worker_loop):
-(Worker_TP0_EP0 pid=101299) Traceback (most recent call last):
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 154, in execute_model
-(Worker_TP0_EP0 pid=101299)     self._ffn_forward(aclgraph_runtime_mode=CUDAGraphMode.NONE, is_ubatch=is_ubatch) 
-(Worker_TP0_EP0 pid=101299)     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 419, in _ffn_forward
-(Worker_TP0_EP0 pid=101299)     rank_ffn_output = self._run_ffn_computation(
-(Worker_TP0_EP0 pid=101299)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 474, in _run_ffn_computation
-(Worker_TP0_EP0 pid=101299)     rank_ffn_output = self.model.compute_ffn_output(
-(Worker_TP0_EP0 pid=101299)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
-(Worker_TP0_EP0 pid=101299)     hidden_states = self.model.compute_ffn_output(
-(Worker_TP0_EP0 pid=101299)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
-(Worker_TP0_EP0 pid=101299)     hidden_states = self.layers[layer_idx].compute_ffn_output(
-(Worker_TP0_EP0 pid=101299)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1445, in compute_ffn_output
-(Worker_TP0_EP0 pid=101299)     hidden_states = self.mlp.afd_forward(
-(Worker_TP0_EP0 pid=101299)                     ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
-(Worker_TP0_EP0 pid=101299)     fused_moe_out = afd_connector.compute_moe(
-(Worker_TP0_EP0 pid=101299)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/distributed/NPUP2PAFDConnector.py", line 472, in compute_moe
-(Worker_TP0_EP0 pid=101299)     return experts.afd_ffn_compute(
-(Worker_TP0_EP0 pid=101299)            ^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 588, in afd_ffn_compute
-(Worker_TP0_EP0 pid=101299)     final_hidden_states = moe_comm_method.fused_experts(
-(Worker_TP0_EP0 pid=101299)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/ops/fused_moe/moe_comm_method.py", line 129, in fused_experts
-(Worker_TP0_EP0 pid=101299)     dispatch_results = self.token_dispatcher.token_dispatch(
-(Worker_TP0_EP0 pid=101299)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py", line 214, in token_dispatch
-(Worker_TP0_EP0 pid=101299)     output = torch_npu.npu_moe_distribute_dispatch_v2(
-(Worker_TP0_EP0 pid=101299)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
-(Worker_TP0_EP0 pid=101299)     return self._op(*args, **kwargs)
-(Worker_TP0_EP0 pid=101299)            ^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299) RuntimeError: npu_moe_distribute_dispatch_v2:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:170 NPU function error: call aclnnMoeDistributeDispatchV2 failed, error code is 561002
-(Worker_TP0_EP0 pid=101299) [ERROR] 2026-01-28-17:34:38 (PID:101299, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
-(Worker_TP0_EP0 pid=101299) EZ9999: Inner Error!
-(Worker_TP0_EP0 pid=101299) EZ9999: [PID: 101299] 2026-01-28-17:34:38.322.956 globalBS is invalid, only support 0 or maxBs(maxBs is the largest bs on all ranks) * epWorldSize, but got globalBS=20, bs=20, epWorldSize=2.[FUNC:CheckAttrs][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:572]
-(Worker_TP0_EP0 pid=101299)         TraceBack (most recent call last):
-(Worker_TP0_EP0 pid=101299)        Check attr failed.[FUNC:MoeDistributeDispatchA3TilingFuncImpl][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:798]
-(Worker_TP0_EP0 pid=101299)        MoeDistributeDispatchV2 do tiling failed, ret is -1.
-(Worker_TP0_EP0 pid=101299)        Check NnopbaseExecutorDoTiling(executor) failed
-(Worker_TP0_EP0 pid=101299)        Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
-(Worker_TP0_EP0 pid=101299)        Check NnopbaseExecutorMatchCache(executor) failed
-(Worker_TP0_EP0 pid=101299)        Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
-(Worker_TP0_EP0 pid=101299) 
-(Worker_TP0_EP0 pid=101299) 
-(Worker_TP0_EP0 pid=101299) The above exception was the direct cause of the following exception:
-(Worker_TP0_EP0 pid=101299) 
-(Worker_TP0_EP0 pid=101299) Traceback (most recent call last):
-(Worker_TP0_EP0 pid=101299)   File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
-(Worker_TP0_EP0 pid=101299)     self.run()
-(Worker_TP0_EP0 pid=101299)   File "/usr/local/lib/python3.11/threading.py", line 982, in run
-(Worker_TP0_EP0 pid=101299)     self._target(*self._args, **self._kwargs)
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 318, in ffn_worker_loop
-(Worker_TP0_EP0 pid=101299)     self.model_runner.execute_model(scheduler_output=None, is_ubatch=is_ubatch)
-(Worker_TP0_EP0 pid=101299)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(Worker_TP0_EP0 pid=101299)     return func(*args, **kwargs)
-(Worker_TP0_EP0 pid=101299)            ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=101299)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 157, in execute_model
-(Worker_TP0_EP0 pid=101299)     raise ValueError(
-(Worker_TP0_EP0 pid=101299) ValueError: Error computing FFN: npu_moe_distribute_dispatch_v2:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:170 NPU function error: call aclnnMoeDistributeDispatchV2 failed, error code is 561002
-(Worker_TP0_EP0 pid=101299) [ERROR] 2026-01-28-17:34:38 (PID:101299, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
-(Worker_TP0_EP0 pid=101299) EZ9999: Inner Error!
-(Worker_TP0_EP0 pid=101299) EZ9999: [PID: 101299] 2026-01-28-17:34:38.322.956 globalBS is invalid, only support 0 or maxBs(maxBs is the largest bs on all ranks) * epWorldSize, but got globalBS=20, bs=20, epWorldSize=2.[FUNC:CheckAttrs][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:572]
-(Worker_TP0_EP0 pid=101299)         TraceBack (most recent call last):
-(Worker_TP0_EP0 pid=101299)        Check attr failed.[FUNC:MoeDistributeDispatchA3TilingFuncImpl][FILE:moe_distribute_dispatch_v2_tiling.cc][LINE:798]
-(Worker_TP0_EP0 pid=101299)        MoeDistributeDispatchV2 do tiling failed, ret is -1.
-(Worker_TP0_EP0 pid=101299)        Check NnopbaseExecutorDoTiling(executor) failed
-(Worker_TP0_EP0 pid=101299)        Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
-(Worker_TP0_EP0 pid=101299)        Check NnopbaseExecutorMatchCache(executor) failed
-(Worker_TP0_EP0 pid=101299)        Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:00<00:00, 13.71it/s]
+(EngineCore_DP1 pid=107946) INFO 01-29 09:32:09 [default_loader.py:308] Loading weights took 0.48 seconds
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:00<00:00,  7.95it/s]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:00<00:00,  8.48it/s]
+(EngineCore_DP0 pid=107945) 
+(EngineCore_DP0 pid=107945) INFO 01-29 09:32:09 [default_loader.py:308] Loading weights took 0.49 seconds
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     super().__init__(
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     super().__init__(
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     self._init_executor()
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     self.driver_worker.load_model()
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     self.model_runner.load_model()
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2538, in load_model
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     self.model = get_model(vllm_config=self.vllm_config)
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     self.load_weights(model, model_config)
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/default_loader.py", line 318, in load_weights
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68]     raise ValueError(
+(EngineCore_DP1 pid=107946) ERROR 01-29 09:32:09 [patch_core.py:68] ValueError: Following weights were not initialized from checkpoint: {'model.layers.1.gate.weight', 'model.layers.21.gate.weight', 'model.layers.4.gate.weight', 'model.layers.2.gate.weight', 'model.layers.12.gate.weight', 'model.layers.14.gate.weight', 'model.layers.19.gate.weight', 'model.layers.13.gate.weight', 'model.layers.5.gate.weight', 'model.layers.17.gate.weight', 'model.layers.18.gate.weight', 'model.layers.16.gate.weight', 'model.layers.20.gate.weight', 'model.layers.10.gate.weight', 'model.layers.11.gate.weight', 'model.layers.26.gate.weight', 'model.layers.6.gate.weight', 'model.layers.9.gate.weight', 'model.layers.7.gate.weight', 'model.layers.8.gate.weight', 'model.layers.22.gate.weight', 'model.layers.15.gate.weight', 'model.layers.24.gate.weight', 'model.layers.3.gate.weight', 'model.layers.25.gate.weight', 'model.layers.23.gate.weight'}
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     self._init_executor()
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     self.driver_worker.load_model()
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     self.model_runner.load_model()
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2538, in load_model
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     self.model = get_model(vllm_config=self.vllm_config)
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     self.load_weights(model, model_config)
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/default_loader.py", line 318, in load_weights
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68]     raise ValueError(
+(EngineCore_DP0 pid=107945) ERROR 01-29 09:32:09 [patch_core.py:68] ValueError: Following weights were not initialized from checkpoint: {'model.layers.11.gate.weight', 'model.layers.7.gate.weight', 'model.layers.20.gate.weight', 'model.layers.9.gate.weight', 'model.layers.25.gate.weight', 'model.layers.8.gate.weight', 'model.layers.17.gate.weight', 'model.layers.15.gate.weight', 'model.layers.19.gate.weight', 'model.layers.6.gate.weight', 'model.layers.1.gate.weight', 'model.layers.21.gate.weight', 'model.layers.2.gate.weight', 'model.layers.13.gate.weight', 'model.layers.5.gate.weight', 'model.layers.24.gate.weight', 'model.layers.14.gate.weight', 'model.layers.26.gate.weight', 'model.layers.3.gate.weight', 'model.layers.16.gate.weight', 'model.layers.22.gate.weight', 'model.layers.18.gate.weight', 'model.layers.23.gate.weight', 'model.layers.4.gate.weight', 'model.layers.12.gate.weight', 'model.layers.10.gate.weight'}
+(EngineCore_DP1 pid=107946) Process EngineCore_DP1:
+(EngineCore_DP1 pid=107946) Traceback (most recent call last):
+(EngineCore_DP1 pid=107946)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP1 pid=107946)     self.run()
+(EngineCore_DP1 pid=107946)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+(EngineCore_DP1 pid=107946)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
+(EngineCore_DP1 pid=107946)     raise e
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP1 pid=107946)     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP1 pid=107946)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP1 pid=107946)     super().__init__(
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP1 pid=107946)     super().__init__(
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
+(EngineCore_DP1 pid=107946)     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP1 pid=107946)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+(EngineCore_DP1 pid=107946)     self._init_executor()
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP1 pid=107946)     self.driver_worker.load_model()
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(EngineCore_DP1 pid=107946)     self.model_runner.load_model()
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2538, in load_model
+(EngineCore_DP1 pid=107946)     self.model = get_model(vllm_config=self.vllm_config)
+(EngineCore_DP1 pid=107946)                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(EngineCore_DP1 pid=107946)     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(EngineCore_DP1 pid=107946)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore_DP1 pid=107946)     self.load_weights(model, model_config)
+(EngineCore_DP1 pid=107946)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/default_loader.py", line 318, in load_weights
+(EngineCore_DP1 pid=107946)     raise ValueError(
+(EngineCore_DP1 pid=107946) ValueError: Following weights were not initialized from checkpoint: {'model.layers.1.gate.weight', 'model.layers.21.gate.weight', 'model.layers.4.gate.weight', 'model.layers.2.gate.weight', 'model.layers.12.gate.weight', 'model.layers.14.gate.weight', 'model.layers.19.gate.weight', 'model.layers.13.gate.weight', 'model.layers.5.gate.weight', 'model.layers.17.gate.weight', 'model.layers.18.gate.weight', 'model.layers.16.gate.weight', 'model.layers.20.gate.weight', 'model.layers.10.gate.weight', 'model.layers.11.gate.weight', 'model.layers.26.gate.weight', 'model.layers.6.gate.weight', 'model.layers.9.gate.weight', 'model.layers.7.gate.weight', 'model.layers.8.gate.weight', 'model.layers.22.gate.weight', 'model.layers.15.gate.weight', 'model.layers.24.gate.weight', 'model.layers.3.gate.weight', 'model.layers.25.gate.weight', 'model.layers.23.gate.weight'}
+(EngineCore_DP0 pid=107945) Process EngineCore_DP0:
+(EngineCore_DP0 pid=107945) Traceback (most recent call last):
+(EngineCore_DP0 pid=107945)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP0 pid=107945)     self.run()
+(EngineCore_DP0 pid=107945)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+(EngineCore_DP0 pid=107945)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
+(EngineCore_DP0 pid=107945)     raise e
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP0 pid=107945)     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=107945)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP0 pid=107945)     super().__init__(
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP0 pid=107945)     super().__init__(
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 102, in __init__
+(EngineCore_DP0 pid=107945)     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP0 pid=107945)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+(EngineCore_DP0 pid=107945)     self._init_executor()
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP0 pid=107945)     self.driver_worker.load_model()
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(EngineCore_DP0 pid=107945)     self.model_runner.load_model()
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2538, in load_model
+(EngineCore_DP0 pid=107945)     self.model = get_model(vllm_config=self.vllm_config)
+(EngineCore_DP0 pid=107945)                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(EngineCore_DP0 pid=107945)     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(EngineCore_DP0 pid=107945)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore_DP0 pid=107945)     self.load_weights(model, model_config)
+(EngineCore_DP0 pid=107945)   File "/home/z30071871/ttg_test/sources/vllm/vllm/model_executor/model_loader/default_loader.py", line 318, in load_weights
+(EngineCore_DP0 pid=107945)     raise ValueError(
+(EngineCore_DP0 pid=107945) ValueError: Following weights were not initialized from checkpoint: {'model.layers.11.gate.weight', 'model.layers.7.gate.weight', 'model.layers.20.gate.weight', 'model.layers.9.gate.weight', 'model.layers.25.gate.weight', 'model.layers.8.gate.weight', 'model.layers.17.gate.weight', 'model.layers.15.gate.weight', 'model.layers.19.gate.weight', 'model.layers.6.gate.weight', 'model.layers.1.gate.weight', 'model.layers.21.gate.weight', 'model.layers.2.gate.weight', 'model.layers.13.gate.weight', 'model.layers.5.gate.weight', 'model.layers.24.gate.weight', 'model.layers.14.gate.weight', 'model.layers.26.gate.weight', 'model.layers.3.gate.weight', 'model.layers.16.gate.weight', 'model.layers.22.gate.weight', 'model.layers.18.gate.weight', 'model.layers.23.gate.weight', 'model.layers.4.gate.weight', 'model.layers.12.gate.weight', 'model.layers.10.gate.weight'}
 
 
 拉起脚本：
@@ -232,7 +178,7 @@ ASCEND_RT_VISIBLE_DEVICES=0,1 vllm serve /home/t00791201/DeepSeek-V2-Lite \
 	--port 8008 \
     --enforce-eager \
     --max-model-len 4096 \
-    --afd-config '{"afd_connector":"npup2pconnector", "afd_role": "attention", "num_afd_stages":"1","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_attn_eager_cam.log
+    --afd-config '{"afd_connector":"npup2pconnector", "afd_role": "attention", "num_afd_stages":"1","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "False", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_attn_eager_cam.log
 
 
 
@@ -244,4 +190,4 @@ ASCEND_RT_VISIBLE_DEVICES=2,3 python -m vllm.entrypoints.afd_ffn_server /home/t0
     --max_num_seqs 20 \
     --max-model-len 4096 \
     --enforce-eager \
-    --afd-config '{"afd_connector":"npup2pconnector", "num_afd_stages":"1", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_ffn_eager_cam.log
+    --afd-config '{"afd_connector":"npup2pconnector", "num_afd_stages":"1", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "False", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_ffn_eager_cam.log
