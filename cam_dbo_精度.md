@@ -1,271 +1,67 @@
 A侧日志：
-(EngineCore_DP0 pid=132518) 
-(EngineCore_DP0 pid=132518) INFO 01-29 12:30:20 [default_loader.py:308] Loading weights took 0.49 seconds
-(EngineCore_DP1 pid=132519) INFO 01-29 12:30:20 [default_loader.py:308] Loading weights took 0.53 seconds
-(EngineCore_DP0 pid=132518) INFO 01-29 12:30:20 [model_runner_v1.py:2553] Loading model weights took 1.7636 GB
-(EngineCore_DP1 pid=132519) INFO 01-29 12:30:20 [model_runner_v1.py:2553] Loading model weights took 1.7636 GB
-(EngineCore_DP0 pid=132518) INFO 01-29 12:30:21 [model_runner_v1.py:2316] dummy_run: should_ubatch is True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP0 pid=132518) INFO 01-29 12:30:21 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 0
-(EngineCore_DP1 pid=132519) INFO 01-29 12:30:21 [model_runner_v1.py:2316] dummy_run: should_ubatch is True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP1 pid=132519) INFO 01-29 12:30:21 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 1
-(EngineCore_DP0 pid=132518) INFO 01-29 12:30:25 [model_runner_v1.py:2321] afd_connector.rank in dummy_run is 0, should_ubatch in dummy_run  is True
-(EngineCore_DP0 pid=132518) INFO 01-29 12:30:25 [model_runner_v1.py:2442] num_tokens is 20,num_tokens_across_dp is tensor([20, 20], dtype=torch.int32)
-(EngineCore_DP0 pid=132518) INFO 01-29 12:30:25 [model_runner_v1.py:2171] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP0 pid=132518) INFO 01-29 12:30:25 [model_runner_v1.py:2126] ttg generate_dummy_run_hidden_states input_ids: tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-(EngineCore_DP0 pid=132518) INFO 01-29 12:30:25 [model_runner_v1.py:2126]        device='npu:0', dtype=torch.int32)
-(EngineCore_DP0 pid=132518) [2026-01-29 12:30:25] INFO npu_ubatch_wrapper.py:363: ttg ubatch_wrapper call: ubatch_slices is [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68] EngineCore failed to start.
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68] Traceback (most recent call last):
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     super().__init__(
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     super().__init__(
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 113, in __init__
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 244, in _initialize_kv_caches
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     available_gpu_memory = self.model_executor.determine_available_memory()
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 126, in determine_available_memory
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     return self.collective_rpc("determine_available_memory")
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     result = run_method(self.driver_worker, method, args, kwargs)
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/serial_utils.py", line 461, in run_method
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     return func(*args, **kwargs)
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     return func(*args, **kwargs)
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 347, in determine_available_memory
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     self.model_runner.profile_run()
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2525, in profile_run
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     super().profile_run()
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4576, in profile_run
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     hidden_states, last_hidden_states = self._dummy_run(
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]                                         ^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     return func(*args, **kwargs)
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2457, in _dummy_run
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     hidden_states = self._generate_dummy_run_hidden_states(
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2131, in _generate_dummy_run_hidden_states
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]     logger.info(f'ttg generate_dummy_run_hidden_states hidden_states.shape in is {hidden_states.shape}')
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68]                                                                                   ^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) ERROR 01-29 12:30:25 [patch_core.py:68] AttributeError: 'NoneType' object has no attribute 'shape'
-(EngineCore_DP1 pid=132519) INFO 01-29 12:30:26 [model_runner_v1.py:2321] afd_connector.rank in dummy_run is 1, should_ubatch in dummy_run  is True
-(EngineCore_DP1 pid=132519) INFO 01-29 12:30:26 [model_runner_v1.py:2442] num_tokens is 20,num_tokens_across_dp is tensor([20, 20], dtype=torch.int32)
-(EngineCore_DP1 pid=132519) INFO 01-29 12:30:26 [model_runner_v1.py:2171] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP1 pid=132519) INFO 01-29 12:30:26 [model_runner_v1.py:2126] ttg generate_dummy_run_hidden_states input_ids: tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-(EngineCore_DP1 pid=132519) INFO 01-29 12:30:26 [model_runner_v1.py:2126]        device='npu:0', dtype=torch.int32)
-(EngineCore_DP1 pid=132519) [2026-01-29 12:30:26] INFO npu_ubatch_wrapper.py:363: ttg ubatch_wrapper call: ubatch_slices is [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68] EngineCore failed to start.
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68] Traceback (most recent call last):
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     super().__init__(
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     super().__init__(
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 113, in __init__
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 244, in _initialize_kv_caches
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     available_gpu_memory = self.model_executor.determine_available_memory()
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 126, in determine_available_memory
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     return self.collective_rpc("determine_available_memory")
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     result = run_method(self.driver_worker, method, args, kwargs)
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/serial_utils.py", line 461, in run_method
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     return func(*args, **kwargs)
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     return func(*args, **kwargs)
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 347, in determine_available_memory
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     self.model_runner.profile_run()
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2525, in profile_run
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     super().profile_run()
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4576, in profile_run
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     hidden_states, last_hidden_states = self._dummy_run(
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]                                         ^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     return func(*args, **kwargs)
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2457, in _dummy_run
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     hidden_states = self._generate_dummy_run_hidden_states(
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2131, in _generate_dummy_run_hidden_states
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]     logger.info(f'ttg generate_dummy_run_hidden_states hidden_states.shape in is {hidden_states.shape}')
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68]                                                                                   ^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) ERROR 01-29 12:30:26 [patch_core.py:68] AttributeError: 'NoneType' object has no attribute 'shape'
-(EngineCore_DP0 pid=132518) Process EngineCore_DP0:
-(EngineCore_DP0 pid=132518) Traceback (most recent call last):
-(EngineCore_DP0 pid=132518)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
-(EngineCore_DP0 pid=132518)     self.run()
-(EngineCore_DP0 pid=132518)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
-(EngineCore_DP0 pid=132518)     self._target(*self._args, **self._kwargs)
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
-(EngineCore_DP0 pid=132518)     raise e
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
-(EngineCore_DP0 pid=132518)     engine_core = DPEngineCoreProc(*args, **kwargs)
-(EngineCore_DP0 pid=132518)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
-(EngineCore_DP0 pid=132518)     super().__init__(
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
-(EngineCore_DP0 pid=132518)     super().__init__(
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 113, in __init__
-(EngineCore_DP0 pid=132518)     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
-(EngineCore_DP0 pid=132518)                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 244, in _initialize_kv_caches
-(EngineCore_DP0 pid=132518)     available_gpu_memory = self.model_executor.determine_available_memory()
-(EngineCore_DP0 pid=132518)                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 126, in determine_available_memory
-(EngineCore_DP0 pid=132518)     return self.collective_rpc("determine_available_memory")
-(EngineCore_DP0 pid=132518)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
-(EngineCore_DP0 pid=132518)     result = run_method(self.driver_worker, method, args, kwargs)
-(EngineCore_DP0 pid=132518)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/serial_utils.py", line 461, in run_method
-(EngineCore_DP0 pid=132518)     return func(*args, **kwargs)
-(EngineCore_DP0 pid=132518)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP0 pid=132518)     return func(*args, **kwargs)
-(EngineCore_DP0 pid=132518)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 347, in determine_available_memory
-(EngineCore_DP0 pid=132518)     self.model_runner.profile_run()
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2525, in profile_run
-(EngineCore_DP0 pid=132518)     super().profile_run()
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4576, in profile_run
-(EngineCore_DP0 pid=132518)     hidden_states, last_hidden_states = self._dummy_run(
-(EngineCore_DP0 pid=132518)                                         ^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP0 pid=132518)     return func(*args, **kwargs)
-(EngineCore_DP0 pid=132518)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2457, in _dummy_run
-(EngineCore_DP0 pid=132518)     hidden_states = self._generate_dummy_run_hidden_states(
-(EngineCore_DP0 pid=132518)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2131, in _generate_dummy_run_hidden_states
-(EngineCore_DP0 pid=132518)     logger.info(f'ttg generate_dummy_run_hidden_states hidden_states.shape in is {hidden_states.shape}')
-(EngineCore_DP0 pid=132518)                                                                                   ^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=132518) AttributeError: 'NoneType' object has no attribute 'shape'
-(EngineCore_DP1 pid=132519) Process EngineCore_DP1:
-(EngineCore_DP1 pid=132519) Traceback (most recent call last):
-(EngineCore_DP1 pid=132519)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
-(EngineCore_DP1 pid=132519)     self.run()
-(EngineCore_DP1 pid=132519)   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
-(EngineCore_DP1 pid=132519)     self._target(*self._args, **self._kwargs)
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
-(EngineCore_DP1 pid=132519)     raise e
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
-(EngineCore_DP1 pid=132519)     engine_core = DPEngineCoreProc(*args, **kwargs)
-(EngineCore_DP1 pid=132519)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
-(EngineCore_DP1 pid=132519)     super().__init__(
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
-(EngineCore_DP1 pid=132519)     super().__init__(
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 113, in __init__
-(EngineCore_DP1 pid=132519)     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
-(EngineCore_DP1 pid=132519)                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core.py", line 244, in _initialize_kv_caches
-(EngineCore_DP1 pid=132519)     available_gpu_memory = self.model_executor.determine_available_memory()
-(EngineCore_DP1 pid=132519)                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/abstract.py", line 126, in determine_available_memory
-(EngineCore_DP1 pid=132519)     return self.collective_rpc("determine_available_memory")
-(EngineCore_DP1 pid=132519)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
-(EngineCore_DP1 pid=132519)     result = run_method(self.driver_worker, method, args, kwargs)
-(EngineCore_DP1 pid=132519)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/serial_utils.py", line 461, in run_method
-(EngineCore_DP1 pid=132519)     return func(*args, **kwargs)
-(EngineCore_DP1 pid=132519)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP1 pid=132519)     return func(*args, **kwargs)
-(EngineCore_DP1 pid=132519)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 347, in determine_available_memory
-(EngineCore_DP1 pid=132519)     self.model_runner.profile_run()
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2525, in profile_run
-(EngineCore_DP1 pid=132519)     super().profile_run()
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4576, in profile_run
-(EngineCore_DP1 pid=132519)     hidden_states, last_hidden_states = self._dummy_run(
-(EngineCore_DP1 pid=132519)                                         ^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP1 pid=132519)     return func(*args, **kwargs)
-(EngineCore_DP1 pid=132519)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2457, in _dummy_run
-(EngineCore_DP1 pid=132519)     hidden_states = self._generate_dummy_run_hidden_states(
-(EngineCore_DP1 pid=132519)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519)   File "/home/z30071871/ttg_test/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2131, in _generate_dummy_run_hidden_states
-(EngineCore_DP1 pid=132519)     logger.info(f'ttg generate_dummy_run_hidden_states hidden_states.shape in is {hidden_states.shape}')
-(EngineCore_DP1 pid=132519)                                                                                   ^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=132519) AttributeError: 'NoneType' object has no attribute 'shape'
-(APIServer pid=132311) Traceback (most recent call last):
-(APIServer pid=132311)   File "/usr/local/bin/vllm", line 7, in <module>
-(APIServer pid=132311)     sys.exit(main())
-(APIServer pid=132311)              ^^^^^^
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/entrypoints/cli/main.py", line 75, in main
-(APIServer pid=132311)     args.dispatch_function(args)
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/entrypoints/cli/serve.py", line 60, in cmd
-(APIServer pid=132311)     uvloop.run(run_server(args))
-(APIServer pid=132311)   File "/usr/local/lib/python3.11/site-packages/uvloop/__init__.py", line 92, in run
-(APIServer pid=132311)     return runner.run(wrapper())
-(APIServer pid=132311)            ^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=132311)   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
-(APIServer pid=132311)     return self._loop.run_until_complete(task)
-(APIServer pid=132311)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=132311)   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
-(APIServer pid=132311)   File "/usr/local/lib/python3.11/site-packages/uvloop/__init__.py", line 48, in wrapper
-(APIServer pid=132311)     return await main
-(APIServer pid=132311)            ^^^^^^^^^^
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/entrypoints/openai/api_server.py", line 1398, in run_server
-(APIServer pid=132311)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/entrypoints/openai/api_server.py", line 1416, in run_server_worker
-(APIServer pid=132311)     async with build_async_engine_client(
-(APIServer pid=132311)   File "/usr/local/lib/python3.11/contextlib.py", line 210, in __aenter__
-(APIServer pid=132311)     return await anext(self.gen)
-(APIServer pid=132311)            ^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/entrypoints/openai/api_server.py", line 172, in build_async_engine_client
-(APIServer pid=132311)     async with build_async_engine_client_from_engine_args(
-(APIServer pid=132311)   File "/usr/local/lib/python3.11/contextlib.py", line 210, in __aenter__
-(APIServer pid=132311)     return await anext(self.gen)
-(APIServer pid=132311)            ^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/entrypoints/openai/api_server.py", line 213, in build_async_engine_client_from_engine_args
-(APIServer pid=132311)     async_llm = AsyncLLM.from_vllm_config(
-(APIServer pid=132311)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/async_llm.py", line 215, in from_vllm_config
-(APIServer pid=132311)     return cls(
-(APIServer pid=132311)            ^^^^
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/async_llm.py", line 134, in __init__
-(APIServer pid=132311)     self.engine_core = EngineCoreClient.make_async_mp_client(
-(APIServer pid=132311)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core_client.py", line 120, in make_async_mp_client
-(APIServer pid=132311)     return DPLBAsyncMPClient(*client_args)
-(APIServer pid=132311)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core_client.py", line 1192, in __init__
-(APIServer pid=132311)     super().__init__(
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core_client.py", line 1033, in __init__
-(APIServer pid=132311)     super().__init__(
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core_client.py", line 820, in __init__
-(APIServer pid=132311)     super().__init__(
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/core_client.py", line 477, in __init__
-(APIServer pid=132311)     with launch_core_engines(vllm_config, executor_class, log_stats) as (
-(APIServer pid=132311)   File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
-(APIServer pid=132311)     next(self.gen)
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/utils.py", line 903, in launch_core_engines
-(APIServer pid=132311)     wait_for_engine_startup(
-(APIServer pid=132311)   File "/home/z30071871/ttg_test/sources/vllm/vllm/v1/engine/utils.py", line 962, in wait_for_engine_startup
-(APIServer pid=132311)     raise RuntimeError(
-(APIServer pid=132311) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
-(APIServer pid=132311) [ERROR] 2026-01-29-12:30:33 (PID:132311, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:39 [default_loader.py:308] Loading weights took 0.46 seconds
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:40 [model_runner_v1.py:2553] Loading model weights took 1.7636 GB
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:40 [model_runner_v1.py:2553] Loading model weights took 1.7636 GB
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:41 [model_runner_v1.py:2316] dummy_run: should_ubatch is True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:41 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 0
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:41 [model_runner_v1.py:2316] dummy_run: should_ubatch is True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:41 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 1
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2321] afd_connector.rank in dummy_run is 0, should_ubatch in dummy_run  is True
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2442] num_tokens is 20,num_tokens_across_dp is tensor([20, 20], dtype=torch.int32)
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2171] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2126] ttg generate_dummy_run_hidden_states input_ids: tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2126]        device='npu:0', dtype=torch.int32)
+(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:363: ttg ubatch_wrapper call: ubatch_slices is [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:408: ttg ubatch_wrapper make_afd_ubatch_metadata, afd_metadata: AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.NPUP2PAFDConnector.NPUP2PAFDConnector object at 0xfffcb5c05210>, afd_tokens_lens=[10, 10], num_of_stages=2, input_ids_list=[tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0', dtype=torch.int32), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0', dtype=torch.int32)], positions_list=[tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0'), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0')], inputs_embeds_list=[None, None], intermediate_tensors_list=[None, None], attn_metadata_list=[None, None], dp_metadata_list=[DPMetadata(max_tokens_across_dp_cpu=tensor(10, dtype=torch.int32), num_tokens_across_dp_cpu=tensor([10, 10], dtype=torch.int32), local_sizes=None), DPMetadata(max_tokens_across_dp_cpu=tensor(10, dtype=torch.int32), num_tokens_across_dp_cpu=tensor([10, 10], dtype=torch.int32), local_sizes=None)])
+(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:444: ttg start run_ubatchs, ubatch_metadata.len : 2
+(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:217: ttg start ubatch thread
+(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:217: ttg start ubatch thread
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2321] afd_connector.rank in dummy_run is 1, should_ubatch in dummy_run  is True
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2442] num_tokens is 20,num_tokens_across_dp is tensor([20, 20], dtype=torch.int32)
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2171] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2126] ttg generate_dummy_run_hidden_states input_ids: tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2126]        device='npu:0', dtype=torch.int32)
+(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:363: ttg ubatch_wrapper call: ubatch_slices is [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:408: ttg ubatch_wrapper make_afd_ubatch_metadata, afd_metadata: AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.NPUP2PAFDConnector.NPUP2PAFDConnector object at 0xfffca2bb7bd0>, afd_tokens_lens=[10, 10], num_of_stages=2, input_ids_list=[tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0', dtype=torch.int32), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0', dtype=torch.int32)], positions_list=[tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0'), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0')], inputs_embeds_list=[None, None], intermediate_tensors_list=[None, None], attn_metadata_list=[None, None], dp_metadata_list=[DPMetadata(max_tokens_across_dp_cpu=tensor(10, dtype=torch.int32), num_tokens_across_dp_cpu=tensor([10, 10], dtype=torch.int32), local_sizes=None), DPMetadata(max_tokens_across_dp_cpu=tensor(10, dtype=torch.int32), num_tokens_across_dp_cpu=tensor([10, 10], dtype=torch.int32), local_sizes=None)])
+(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:444: ttg start run_ubatchs, ubatch_metadata.len : 2
+(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:217: ttg start ubatch thread
+(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:217: ttg start ubatch thread
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0, 10] stage_idx:0, hidden_states:torch.Size([10, 2048])
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1610] forward_m2n layer id: 1, start send_attn_output
+(EngineCore_DP0 pid=152712) /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
+(EngineCore_DP0 pid=152712)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1624] forward_m2n layer id: 1, start apply_dbo_yield
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0, 10] stage_idx:1, hidden_states:torch.Size([10, 2048])
+(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1610] forward_m2n layer id: 1, start send_attn_output
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0, 10] stage_idx:0, hidden_states:torch.Size([10, 2048])
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1610] forward_m2n layer id: 1, start send_attn_output
+(EngineCore_DP1 pid=152713) /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
+(EngineCore_DP1 pid=152713)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1624] forward_m2n layer id: 1, start apply_dbo_yield
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0, 10] stage_idx:1, hidden_states:torch.Size([10, 2048])
+(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1610] forward_m2n layer id: 1, start send_attn_output
+
+F侧日志：
+(Worker_TP0_EP0 pid=152979) INFO 01-29 15:25:44 [default_loader.py:308] Loading weights took 3.99 seconds
+(Worker_TP0_EP0 pid=152979) INFO 01-29 15:25:45 [model_runner_v1.py:2553] Loading model weights took 14.7056 GB
+(Worker_TP1_EP1 pid=152984) INFO 01-29 15:25:45 [model_runner_v1.py:2553] Loading model weights took 14.7056 GB
+[2026-01-29 15:25:45] INFO afd_ffn_server.py:52: AFD FFN Server started, workers running...
+(Worker_TP1_EP1 pid=152984) INFO 01-29 15:25:45 [worker.py:311] FFN worker loop started
+(Worker_TP0_EP0 pid=152979) INFO 01-29 15:25:45 [worker.py:311] FFN worker loop started
+(Worker_TP1_EP1 pid=152984) INFO 01-29 15:25:45 [worker.py:326] FFN server loop started in worker
+(Worker_TP0_EP0 pid=152979) INFO 01-29 15:25:45 [worker.py:326] FFN server loop started in worker
+(Worker_TP0_EP0 pid=152979) ffn_forward,is_ubatch is True
+(Worker_TP1_EP1 pid=152984) ffn_forward,is_ubatch is True
+(Worker_TP0_EP0 pid=152979) npup2pconnector recv_attn_output success ,layer id is 1, ubatch_idx is 0
+(Worker_TP0_EP0 pid=152979) start exec compute_ffn_output ,layer id is 1
+(Worker_TP1_EP1 pid=152984) npup2pconnector recv_attn_output success ,layer id is 1, ubatch_idx is 0
+(Worker_TP1_EP1 pid=152984) start exec compute_ffn_output ,layer id is 1
+(Worker_TP1_EP1 pid=152984) finish exec compute_ffn_output ,layer id is 1
+(Worker_TP1_EP1 pid=152984) start send_ffn_output,layer id is 1,ubatch_idx is 0
+(Worker_TP0_EP0 pid=152979) finish exec compute_ffn_output ,layer id is 1
+(Worker_TP0_EP0 pid=152979) start send_ffn_output,layer id is 1,ubatch_idx is 0
+(Worker_TP1_EP1 pid=152984) WARNING 01-29 15:25:47 [warnings.py:110] /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
+(Worker_TP0_EP0 pid=152979) WARNING 01-29 15:25:47 [warnings.py:110] /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
 
 
 拉起脚本：
