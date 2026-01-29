@@ -1,68 +1,125 @@
 A侧日志：
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:39 [default_loader.py:308] Loading weights took 0.46 seconds
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:40 [model_runner_v1.py:2553] Loading model weights took 1.7636 GB
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:40 [model_runner_v1.py:2553] Loading model weights took 1.7636 GB
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:41 [model_runner_v1.py:2316] dummy_run: should_ubatch is True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:41 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 0
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:41 [model_runner_v1.py:2316] dummy_run: should_ubatch is True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:41 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 1
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2321] afd_connector.rank in dummy_run is 0, should_ubatch in dummy_run  is True
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2442] num_tokens is 20,num_tokens_across_dp is tensor([20, 20], dtype=torch.int32)
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2171] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2126] ttg generate_dummy_run_hidden_states input_ids: tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:45 [model_runner_v1.py:2126]        device='npu:0', dtype=torch.int32)
-(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:363: ttg ubatch_wrapper call: ubatch_slices is [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:408: ttg ubatch_wrapper make_afd_ubatch_metadata, afd_metadata: AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.NPUP2PAFDConnector.NPUP2PAFDConnector object at 0xfffcb5c05210>, afd_tokens_lens=[10, 10], num_of_stages=2, input_ids_list=[tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0', dtype=torch.int32), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0', dtype=torch.int32)], positions_list=[tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0'), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0')], inputs_embeds_list=[None, None], intermediate_tensors_list=[None, None], attn_metadata_list=[None, None], dp_metadata_list=[DPMetadata(max_tokens_across_dp_cpu=tensor(10, dtype=torch.int32), num_tokens_across_dp_cpu=tensor([10, 10], dtype=torch.int32), local_sizes=None), DPMetadata(max_tokens_across_dp_cpu=tensor(10, dtype=torch.int32), num_tokens_across_dp_cpu=tensor([10, 10], dtype=torch.int32), local_sizes=None)])
-(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:444: ttg start run_ubatchs, ubatch_metadata.len : 2
-(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:217: ttg start ubatch thread
-(EngineCore_DP0 pid=152712) [2026-01-29 15:25:45] INFO npu_ubatch_wrapper.py:217: ttg start ubatch thread
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2321] afd_connector.rank in dummy_run is 1, should_ubatch in dummy_run  is True
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2442] num_tokens is 20,num_tokens_across_dp is tensor([20, 20], dtype=torch.int32)
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2171] afd_tokens_start_loc: [0, 10] afd_reqs_start_loc: [0, 10] ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2126] ttg generate_dummy_run_hidden_states input_ids: tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [model_runner_v1.py:2126]        device='npu:0', dtype=torch.int32)
-(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:363: ttg ubatch_wrapper call: ubatch_slices is [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
-(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:408: ttg ubatch_wrapper make_afd_ubatch_metadata, afd_metadata: AFDMetadata(afd_tokens_start_loc=[0, 10], afd_reqs_start_loc=[0, 10], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.NPUP2PAFDConnector.NPUP2PAFDConnector object at 0xfffca2bb7bd0>, afd_tokens_lens=[10, 10], num_of_stages=2, input_ids_list=[tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0', dtype=torch.int32), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0', dtype=torch.int32)], positions_list=[tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0'), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='npu:0')], inputs_embeds_list=[None, None], intermediate_tensors_list=[None, None], attn_metadata_list=[None, None], dp_metadata_list=[DPMetadata(max_tokens_across_dp_cpu=tensor(10, dtype=torch.int32), num_tokens_across_dp_cpu=tensor([10, 10], dtype=torch.int32), local_sizes=None), DPMetadata(max_tokens_across_dp_cpu=tensor(10, dtype=torch.int32), num_tokens_across_dp_cpu=tensor([10, 10], dtype=torch.int32), local_sizes=None)])
-(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:444: ttg start run_ubatchs, ubatch_metadata.len : 2
-(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:217: ttg start ubatch thread
-(EngineCore_DP1 pid=152713) [2026-01-29 15:25:46] INFO npu_ubatch_wrapper.py:217: ttg start ubatch thread
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0, 10] stage_idx:0, hidden_states:torch.Size([10, 2048])
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1610] forward_m2n layer id: 1, start send_attn_output
-(EngineCore_DP0 pid=152712) /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
-(EngineCore_DP0 pid=152712)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1624] forward_m2n layer id: 1, start apply_dbo_yield
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0, 10] stage_idx:1, hidden_states:torch.Size([10, 2048])
-(EngineCore_DP0 pid=152712) INFO 01-29 15:25:46 [deepseek_v2.py:1610] forward_m2n layer id: 1, start send_attn_output
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0, 10] stage_idx:0, hidden_states:torch.Size([10, 2048])
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1610] forward_m2n layer id: 1, start send_attn_output
-(EngineCore_DP1 pid=152713) /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
-(EngineCore_DP1 pid=152713)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1624] forward_m2n layer id: 1, start apply_dbo_yield
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0, 10] stage_idx:1, hidden_states:torch.Size([10, 2048])
-(EngineCore_DP1 pid=152713) INFO 01-29 15:25:46 [deepseek_v2.py:1610] forward_m2n layer id: 1, start send_attn_output
+(EngineCore_DP0 pid=147736) INFO 01-29 19:57:41 [default_loader.py:308] Loading weights took 0.54 seconds
+(EngineCore_DP1 pid=147737) INFO 01-29 19:57:41 [default_loader.py:308] Loading weights took 0.51 seconds
+(EngineCore_DP1 pid=147737) INFO 01-29 19:57:42 [model_runner_v1.py:2551] Loading model weights took 1.7700 GB
+(EngineCore_DP0 pid=147736) INFO 01-29 19:57:42 [model_runner_v1.py:2551] Loading model weights took 1.7700 GB
+(EngineCore_DP0 pid=147736) INFO 01-29 19:57:42 [model_runner_v1.py:2314] dummy_run: should_ubatch is False, ubatch_slices: None
+(EngineCore_DP1 pid=147737) INFO 01-29 19:57:42 [model_runner_v1.py:2314] dummy_run: should_ubatch is False, ubatch_slices: None
+(EngineCore_DP0 pid=147736) INFO 01-29 19:57:42 [model_runner_v1.py:2317] afd_connector.rank in dummy_run is 2
+(EngineCore_DP1 pid=147737) INFO 01-29 19:57:42 [model_runner_v1.py:2317] afd_connector.rank in dummy_run is 3
+(EngineCore_DP0 pid=147736) INFO 01-29 19:57:46 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 2, should_ubatch in dummy_run  is False
+(EngineCore_DP0 pid=147736) INFO 01-29 19:57:46 [model_runner_v1.py:2440] num_tokens is 20,num_tokens_across_dp is None
+(EngineCore_DP1 pid=147737) INFO 01-29 19:57:46 [model_runner_v1.py:2319] afd_connector.rank in dummy_run is 3, should_ubatch in dummy_run  is False
+(EngineCore_DP1 pid=147737) INFO 01-29 19:57:46 [model_runner_v1.py:2440] num_tokens is 20,num_tokens_across_dp is None
+(EngineCore_DP0 pid=147736) INFO 01-29 19:57:48 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP1 pid=147737) INFO 01-29 19:57:48 [deepseek_v2.py:1572] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP0 pid=147736) INFO 01-29 19:57:48 [deepseek_v2.py:1612] forward_m2n layer id: 1 stage_idx: 0, start exec send_attn_output
+****************GetOpApiLibHandler****************
+name:libcust_opapi.so
+handler:0xaaab2d1fe470
+****************GetOpApiLibHandler****************
+name:libopapi.so
+handler:0xaaaafbf8b480
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 113, in __init__
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 244, in _initialize_kv_caches
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/abstract.py", line 126, in determine_available_memory
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return self.collective_rpc("determine_available_memory")
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/serial_utils.py", line 461, in run_method
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 347, in determine_available_memory
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     self.model_runner.profile_run()
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2523, in profile_run
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     super().profile_run()
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4576, in profile_run
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     hidden_states, last_hidden_states = self._dummy_run(
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                                         ^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2455, in _dummy_run
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     hidden_states = self._generate_dummy_run_hidden_states(
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2126, in _generate_dummy_run_hidden_states
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     hidden_states = self.model(input_ids=input_ids,
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return self._call_impl(*args, **kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return forward_call(*args, **kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1861, in forward
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     hidden_states = self.model(input_ids, positions, intermediate_tensors,
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/decorators.py", line 372, in __call__
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return self.forward(*args, **kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/patch/worker/patch_deepseek.py", line 52, in forward
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     hidden_states, residual = self.forward_m2n(hidden_states, residual, positions, afd_metadata,
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1614, in forward_m2n
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     [hidden_states, send_attn_handle] = afd_connector.send_attn_output(
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 220, in send_attn_output
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return torch.ops.vllm.cam_send_attn_output(hidden_states, topk_weights, topk_idx,
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return self._op(*args, **kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 423, in cam_send_attn_output_impl
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     handle_out = torch.ops.umdk_cam_op_lib.cam_a2e(expandX=hidden_states, expertIds=topk_idx,
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]     return self._op(*args, **kwargs)
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=147736) ERROR 01-29 19:57:48 [patch_core.py:68] RuntimeError: aclnnA2e or aclnnA2eGetWorkspaceSize not in libopapi.so, or libopapi.sonot found.
 
-F侧日志：
-(Worker_TP0_EP0 pid=152979) INFO 01-29 15:25:44 [default_loader.py:308] Loading weights took 3.99 seconds
-(Worker_TP0_EP0 pid=152979) INFO 01-29 15:25:45 [model_runner_v1.py:2553] Loading model weights took 14.7056 GB
-(Worker_TP1_EP1 pid=152984) INFO 01-29 15:25:45 [model_runner_v1.py:2553] Loading model weights took 14.7056 GB
-[2026-01-29 15:25:45] INFO afd_ffn_server.py:52: AFD FFN Server started, workers running...
-(Worker_TP1_EP1 pid=152984) INFO 01-29 15:25:45 [worker.py:311] FFN worker loop started
-(Worker_TP0_EP0 pid=152979) INFO 01-29 15:25:45 [worker.py:311] FFN worker loop started
-(Worker_TP1_EP1 pid=152984) INFO 01-29 15:25:45 [worker.py:326] FFN server loop started in worker
-(Worker_TP0_EP0 pid=152979) INFO 01-29 15:25:45 [worker.py:326] FFN server loop started in worker
-(Worker_TP0_EP0 pid=152979) ffn_forward,is_ubatch is True
-(Worker_TP1_EP1 pid=152984) ffn_forward,is_ubatch is True
-(Worker_TP0_EP0 pid=152979) npup2pconnector recv_attn_output success ,layer id is 1, ubatch_idx is 0
-(Worker_TP0_EP0 pid=152979) start exec compute_ffn_output ,layer id is 1
-(Worker_TP1_EP1 pid=152984) npup2pconnector recv_attn_output success ,layer id is 1, ubatch_idx is 0
-(Worker_TP1_EP1 pid=152984) start exec compute_ffn_output ,layer id is 1
-(Worker_TP1_EP1 pid=152984) finish exec compute_ffn_output ,layer id is 1
-(Worker_TP1_EP1 pid=152984) start send_ffn_output,layer id is 1,ubatch_idx is 0
-(Worker_TP0_EP0 pid=152979) finish exec compute_ffn_output ,layer id is 1
-(Worker_TP0_EP0 pid=152979) start send_ffn_output,layer id is 1,ubatch_idx is 0
-(Worker_TP1_EP1 pid=152984) WARNING 01-29 15:25:47 [warnings.py:110] /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
-(Worker_TP0_EP0 pid=152979) WARNING 01-29 15:25:47 [warnings.py:110] /home/z30071871/ttg_test/sources/vllm/vllm/distributed/parallel_state.py:659: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1578.)
-
+B侧部分日志：
+First few params: arg0: 0xfffd(Worker_TP1_EP1 pid=148010) camm2nconnector recv_attn_output success ,layer id is 21, ubatch_idx is 0
+(Worker_TP0_EP0 pid=148005) camm2nconnector recv_attn_output success ,layer id is 25, ubatch_idx is 0
+(Worker_TP0_EP0 pid=148005) cam send_ffn_output success ,layer id is 25,ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) cam send_ffn_output success ,layer id is 21,ubatch_idx is 0
+(Worker_TP0_EP0 pid=148005) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) camm2nconnector recv_attn_output success ,layer id is 22, ubatch_idx is 0
+(Worker_TP0_EP0 pid=148005) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) cam send_ffn_output success ,layer id is 22,ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) camm2nconnector recv_attn_output success ,layer id is 23, ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) cam send_ffn_output success ,layer id is 23,ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) camm2nconnector recv_attn_output success ,layer id is 24, ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) cam send_ffn_output success ,layer id is 24,ubatch_idx is 0
+First few params: arg0: 0xfffd(Worker_TP1_EP1 pid=148010) camm2nconnector recv_attn_output success ,layer id is 21, ubatch_idx is 0
+(Worker_TP0_EP0 pid=148005) camm2nconnector recv_attn_output success ,layer id is 25, ubatch_idx is 0
+(Worker_TP0_EP0 pid=148005) cam send_ffn_output success ,layer id is 25,ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) cam send_ffn_output success ,layer id is 21,ubatch_idx is 0
+(Worker_TP0_EP0 pid=148005) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) camm2nconnector recv_attn_output success ,layer id is 22, ubatch_idx is 0
+(Worker_TP0_EP0 pid=148005) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) cam send_ffn_output success ,layer id is 22,ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) camm2nconnector recv_attn_output success ,layer id is 23, ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) cam send_ffn_output success ,layer id is 23,ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) camm2nconnector recv_attn_output success ,layer id is 24, ubatch_idx is 0
+(Worker_TP1_EP1 pid=148010) cam send_ffn_output success ,layer id is 24,ubatch_idx is 0
 
 拉起脚本：
 ASCEND_RT_VISIBLE_DEVICES=0,1 vllm serve /home/t00791201/DeepSeek-V2-Lite \
@@ -71,13 +128,9 @@ ASCEND_RT_VISIBLE_DEVICES=0,1 vllm serve /home/t00791201/DeepSeek-V2-Lite \
     --max_num_batched_tokens 20 \
     --max_num_seqs 20 \
 	--port 8008 \
-	--enable-dbo \
-	--ubatch-size 2\
-	--dbo-prefill-token-threshold 2 \
-	--dbo-decode-token-threshold 2 \
     --enforce-eager \
     --max-model-len 4096 \
-    --afd-config '{"afd_connector":"npup2pconnector", "afd_role": "attention", "num_afd_stages":"2","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "False", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_attn_eager_cam.log
+    --afd-config '{"afd_connector":"camm2nconnector", "afd_role": "attention", "num_afd_stages":"1","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_attn_eager_cam.log
 
 
 
@@ -86,8 +139,7 @@ ASCEND_RT_VISIBLE_DEVICES=2,3 python -m vllm.entrypoints.afd_ffn_server /home/t0
 	--tensor-parallel-size 2 \
     --enable_expert_parallel \
     --max_num_batched_tokens 20 \
-	--ubatch-size 2\
     --max_num_seqs 20 \
     --max-model-len 4096 \
     --enforce-eager \
-    --afd-config '{"afd_connector":"npup2pconnector", "num_afd_stages":"2", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "False", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_ffn_eager_cam.log
+    --afd-config '{"afd_connector":"camm2nconnector", "num_afd_stages":"1", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_ffn_eager_cam.log
