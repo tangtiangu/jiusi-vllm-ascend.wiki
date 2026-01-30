@@ -91,6 +91,17 @@ handler:0xaaaabeae03f0
 (EngineCore_DP0 pid=181504) ERROR 01-30 10:04:59 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^
 (EngineCore_DP0 pid=181504) ERROR 01-30 10:04:59 [patch_core.py:68] RuntimeError: aclnnA2e or aclnnA2eGetWorkspaceSize not in libopapi.so, or libopapi.sonot found.
 
+F侧日志：
+(Worker_TP0_EP0 pid=181988) cam send_ffn_output success ,layer id is 23,ubatch_idx is 0
+(Worker_TP0_EP0 pid=181988) camm2nconnector recv_attn_output success ,layer id is 24, ubatch_idx is 0
+(Worker_TP1_EP1 pid=181993) cam send_ffn_output success ,layer id is 25,ubatch_idx is 0
+(Worker_TP1_EP1 pid=181993) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0
+(Worker_TP0_EP0 pid=181988) cam send_ffn_output success ,layer id is 24,ubatch_idx is 0
+(Worker_TP1_EP1 pid=181993) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
+(Worker_TP0_EP0 pid=181988) cam send_ffn_output success ,layer id is 25,ubatch_idx is 0
+(Worker_TP0_EP0 pid=181988) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0
+(Worker_TP0_EP0 pid=181988) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
+
 启动命令：
 ASCEND_RT_VISIBLE_DEVICES=0,1 vllm serve /home/t00791201/DeepSeek-V2-Lite \
 	--data-parallel-size 2 \
