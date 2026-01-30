@@ -102,6 +102,30 @@ F侧日志：
 (Worker_TP0_EP0 pid=181988) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0
 (Worker_TP0_EP0 pid=181988) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
 
+手动测试：
+root@ttg_cam_v13:/home/z30071871/ttg/sources/vllm-ascend# python
+Python 3.11.10 (main, Jun 27 2025, 20:51:50) [GCC 11.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import ctypes
+>>> 
+>>> # 尝试加载库
+>>> try:
+...     lib = ctypes.CDLL('libcust_opapi.so')
+...     print("库加载成功")
+...     
+...     # 检查符号是否存在
+...     try:
+...         func = getattr(lib, 'aclnnA2e')
+...         print("aclnnA2e 符号存在")
+...     except AttributeError:
+...         print("aclnnA2e 符号不存在")
+...         
+... except OSError as e:
+...     print(f"库加载失败: {e}")
+... 
+库加载成功
+aclnnA2e 符号存在
+
 启动命令：
 ASCEND_RT_VISIBLE_DEVICES=0,1 vllm serve /home/t00791201/DeepSeek-V2-Lite \
 	--data-parallel-size 2 \
