@@ -1,6 +1,48 @@
-root@ttg_cam_v13:/home/z30071871/ttg/scripts# python test_lib.py 
-libcust_opapi.so 加载成功
-符号 aclnnA2e存在
-符号 aclnnA2eGetWorkspaceSize存在
-符号 aclnnE2a存在
-符号 aclnnE2aGetWorkspaceSize存在
+nk 0, TP rank 0, EP rank 1
+(EngineCore_DP0 pid=184795) INFO 01-30 10:33:15 [parallel_state.py:1477] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+(EngineCore_DP0 pid=184795) INFO 01-30 10:33:15 [factory.py:107] Loaded AFD connector plugin: ascend_afd_connector
+(EngineCore_DP1 pid=184796) INFO 01-30 10:33:15 [factory.py:107] Loaded AFD connector plugin: ascend_afd_connector
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:37: Diagnostics: LD_LIBRARY_PATH=/usr/local/Ascend/ascend-toolkit/latest/opp/vendors/CAM/op_api/lib/:/lib:/lib:/usr/local/Ascend/atb-models/lib:/usr/local/Ascend/mindie/latest/mindie-llm/lib:/usr/local/Ascend/mindie/latest/mindie-llm/lib/grpc:/usr/local/Ascend/mindie/latest/mindie-service/lib:/usr/local/Ascend/mindie/latest/mindie-service/lib/grpc:/usr/local/Ascend/mindie/latest/mindie-torch/lib:/usr/local/Ascend/mindie/latest/mindie-rt/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_0/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_0/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_0/tests/atbopstest:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common:
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffc5c0c0000-fffc5c0f5000 r-xp 00000000 fd:02 184628751                  /home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/vllm-ascend/op_api/lib/libcust_opapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffc5c0f5000-fffc5c104000 ---p 00035000 fd:02 184628751                  /home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/vllm-ascend/op_api/lib/libcust_opapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffc5c104000-fffc5c106000 r--p 00034000 fd:02 184628751                  /home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/vllm-ascend/op_api/lib/libcust_opapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffc5c106000-fffc5c107000 rw-p 00036000 fd:02 184628751                  /home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/vllm-ascend/op_api/lib/libcust_opapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:37: Diagnostics: LD_LIBRARY_PATH=/usr/local/Ascend/ascend-toolkit/latest/opp/vendors/CAM/op_api/lib/:/lib:/lib:/usr/local/Ascend/atb-models/lib:/usr/local/Ascend/mindie/latest/mindie-llm/lib:/usr/local/Ascend/mindie/latest/mindie-llm/lib/grpc:/usr/local/Ascend/mindie/latest/mindie-service/lib:/usr/local/Ascend/mindie/latest/mindie-service/lib/grpc:/usr/local/Ascend/mindie/latest/mindie-torch/lib:/usr/local/Ascend/mindie/latest/mindie-rt/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_0/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_0/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_0/tests/atbopstest:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common:
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffc6c380000-fffc6c3b5000 r-xp 00000000 fd:02 184628751                  /home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/vllm-ascend/op_api/lib/libcust_opapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffc6c3b5000-fffc6c3c4000 ---p 00035000 fd:02 184628751                  /home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/vllm-ascend/op_api/lib/libcust_opapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffc6c3c4000-fffc6c3c6000 r--p 00034000 fd:02 184628751                  /home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/vllm-ascend/op_api/lib/libcust_opapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffc6c3c6000-fffc6c3c7000 rw-p 00036000 fd:02 184628751                  /home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/_cann_ops_custom/vendors/vllm-ascend/op_api/lib/libcust_opapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffd8d130000-fffd8ef4d000 r-xp 00000000 fd:00 41183423                   /usr/local/Ascend/ascend-toolkit/8.2.RC1/opp/built-in/op_impl/ai_core/tbe/op_api/lib/linux/aarch64/libopapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffd8ef4d000-fffd8ef5c000 ---p 01e1d000 fd:00 41183423                   /usr/local/Ascend/ascend-toolkit/8.2.RC1/opp/built-in/op_impl/ai_core/tbe/op_api/lib/linux/aarch64/libopapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffd8ef5c000-fffd8ef70000 r--p 01e2c000 fd:00 41183423                   /usr/local/Ascend/ascend-toolkit/8.2.RC1/opp/built-in/op_impl/ai_core/tbe/op_api/lib/linux/aarch64/libopapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffd8ef70000-fffd8efc1000 rw-p 01e40000 fd:00 41183423                   /usr/local/Ascend/ascend-toolkit/8.2.RC1/opp/built-in/op_impl/ai_core/tbe/op_api/lib/linux/aarch64/libopapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:51: Successfully preloaded libcust_opapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] WARNING CAMM2NAFDConnector.py:64: Diagnostics: Symbol aclnnA2e NOT found in preloaded libcust_opapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] WARNING CAMM2NAFDConnector.py:64: Diagnostics: Symbol aclnnA2eGetWorkspaceSize NOT found in preloaded libcust_opapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] WARNING CAMM2NAFDConnector.py:64: Diagnostics: Symbol aclnnE2a NOT found in preloaded libcust_opapi.so
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:62: Diagnostics: Symbol ResetCacheThreadLocal found in preloaded libcust_opapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffd8d130000-fffd8ef4d000 r-xp 00000000 fd:00 41183423                   /usr/local/Ascend/ascend-toolkit/8.2.RC1/opp/built-in/op_impl/ai_core/tbe/op_api/lib/linux/aarch64/libopapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffd8ef4d000-fffd8ef5c000 ---p 01e1d000 fd:00 41183423                   /usr/local/Ascend/ascend-toolkit/8.2.RC1/opp/built-in/op_impl/ai_core/tbe/op_api/lib/linux/aarch64/libopapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffd8ef5c000-fffd8ef70000 r--p 01e2c000 fd:00 41183423                   /usr/local/Ascend/ascend-toolkit/8.2.RC1/opp/built-in/op_impl/ai_core/tbe/op_api/lib/linux/aarch64/libopapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:44: Diagnostics: Loaded lib: fffd8ef70000-fffd8efc1000 rw-p 01e40000 fd:00 41183423                   /usr/local/Ascend/ascend-toolkit/8.2.RC1/opp/built-in/op_impl/ai_core/tbe/op_api/lib/linux/aarch64/libopapi.so
+[rank0]:[W130 10:33:16.393193110 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:51: Successfully preloaded libcust_opapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] WARNING CAMM2NAFDConnector.py:64: Diagnostics: Symbol aclnnA2e NOT found in preloaded libcust_opapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] WARNING CAMM2NAFDConnector.py:64: Diagnostics: Symbol aclnnA2eGetWorkspaceSize NOT found in preloaded libcust_opapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] WARNING CAMM2NAFDConnector.py:64: Diagnostics: Symbol aclnnE2a NOT found in preloaded libcust_opapi.so
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:62: Diagnostics: Symbol ResetCacheThreadLocal found in preloaded libcust_opapi.so
+[rank1]:[W130 10:33:16.394933430 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[rank0]:[W130 10:33:16.996554650 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+(EngineCore_DP0 pid=184795) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:220: m2n connector initialized
+(EngineCore_DP0 pid=184795) self.use_aclgraph in CAMM2NAFDConnector is False
+(EngineCore_DP0 pid=184795) world_size = 4, world_rank = 2
+(EngineCore_DP0 pid=184795) INFO 01-30 10:33:16 [gpu_model_runner.py:564] init afd_connector successfully
+[rank1]:[W130 10:33:16.018907930 socket.cpp:200] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+(EngineCore_DP1 pid=184796) [2026-01-30 10:33:16] INFO CAMM2NAFDConnector.py:220: m2n connector initialized
+(EngineCore_DP1 pid=184796) self.use_aclgraph in CAMM2NAFDConnector is False
+(EngineCore_DP1 pid=184796) world_size = 4, world_rank = 3
+(EngineCore_DP1 pid=184796) INFO 01-30 10:33:16 [gpu_model_runner.py:564] init afd_connector successfully
+(EngineCore_DP0 pid=184795) INFO 01-30 10:33:16 [model_runner_v1.py:2535] Starting to load model /home/t00791201/DeepSeek-V2-Lite...
+(EngineCore_DP1 pid=184796) INFO 01-30 10:33:16 [model_runner_v1.py:2535] Starting to load model /home/t00791201/DeepSeek-V2-Lite...
