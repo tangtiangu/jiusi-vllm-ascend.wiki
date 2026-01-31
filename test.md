@@ -1,8 +1,341 @@
-ASCEND_RT_VISIBLE_DEVICES=0,1 vllm serve /home/t00791201/DeepSeek-V2-Lite \
-	--data-parallel-size 2 \
-    --enable_expert_parallel \
-    --max_num_batched_tokens 20 \
-    --max_num_seqs 20 \
-	--port 8008 \
-    --compilation-config '{"cudagraph_mode": "FULL_DECODE_ONLY","cudagraph_capture_sizes":[20]}' \
-    --max-model-len 4096 
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 59, in run_engine_core
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     engine_core = EngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 113, in __init__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 244, in _initialize_kv_caches
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/abstract.py", line 126, in determine_available_memory
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self.collective_rpc("determine_available_memory")
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/serial_utils.py", line 461, in run_method
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 347, in determine_available_memory
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.model_runner.profile_run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2745, in profile_run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     super().profile_run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4576, in profile_run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     hidden_states, last_hidden_states = self._dummy_run(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                                         ^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2666, in _dummy_run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     hidden_states = self._generate_dummy_run_hidden_states(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2142, in _generate_dummy_run_hidden_states
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     hidden_states = self.model(input_ids=input_ids,
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/compilation/acl_graph.py", line 113, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self.runnable(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self._call_impl(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return forward_call(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1861, in forward
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     hidden_states = self.model(input_ids, positions, intermediate_tensors,
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/decorators.py", line 526, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     output = TorchCompileWithNoGuardsWrapper.__call__(self, *args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/wrapper.py", line 218, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self._call_with_optional_nvtx_range(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/wrapper.py", line 109, in _call_with_optional_nvtx_range
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return callable_fn(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 736, in compile_wrapper
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return fn(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 1495, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self._torchdynamo_orig_callable(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 629, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return _compile(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 1111, in _compile
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     guarded_code = compile_inner(code, one_graph, hooks, transform)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_utils_internal.py", line 97, in wrapper_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return function(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 793, in compile_inner
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return _compile_inner(code, one_graph, hooks, transform)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 942, in _compile_inner
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     check_fn = CheckFunctionManager(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/guards.py", line 2798, in __init__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     builder, guard_manager = self.build_guards(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                              ^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/guards.py", line 3056, in build_guards
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     guard.create(builder)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_guards.py", line 360, in create
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self.create_fn(builder, self)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/guards.py", line 2110, in SHAPE_ENV
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     python_code_parts, verbose_code_parts = _get_code_parts(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]                                             ^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/guards.py", line 2084, in _get_code_parts
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return output_graph.shape_env.produce_guards_verbose(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/fx/experimental/symbolic_shapes.py", line 5932, in produce_guards_verbose
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     raise ConstraintViolationError(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68] torch.fx.experimental.symbolic_shapes.ConstraintViolationError: Constraints violated (L['input_ids'].size()[0])! For more information, run with TORCH_LOGS="+dynamic".
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   - You marked L['input_ids'].size()[0] as dynamic but your code specialized it to be a constant (20). If you're using mark_dynamic, either remove it or use maybe_mark_dynamic. If you're using Dim.DYNAMIC, replace it with either Dim.STATIC or Dim.AUTO.
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68] 
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68] Framework stack:
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "<string>", line 1, in <module>
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/multiprocessing/spawn.py", line 122, in spawn_main
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     exitcode = _main(fd, parent_sentinel)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/multiprocessing/spawn.py", line 135, in _main
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self._bootstrap(parent_sentinel)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 59, in run_engine_core
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     engine_core = EngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 113, in __init__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/engine/core.py", line 244, in _initialize_kv_caches
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/abstract.py", line 126, in determine_available_memory
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self.collective_rpc("determine_available_memory")
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/serial_utils.py", line 461, in run_method
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 347, in determine_available_memory
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.model_runner.profile_run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2745, in profile_run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     super().profile_run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/v1/worker/gpu_model_runner.py", line 4576, in profile_run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     hidden_states, last_hidden_states = self._dummy_run(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2666, in _dummy_run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     hidden_states = self._generate_dummy_run_hidden_states(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2142, in _generate_dummy_run_hidden_states
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     hidden_states = self.model(input_ids=input_ids,
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/compilation/acl_graph.py", line 113, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self.runnable(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self._call_impl(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return forward_call(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/model_executor/models/deepseek_v2.py", line 1861, in forward
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     hidden_states = self.model(input_ids, positions, intermediate_tensors,
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/decorators.py", line 526, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     output = TorchCompileWithNoGuardsWrapper.__call__(self, *args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/wrapper.py", line 218, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self._call_with_optional_nvtx_range(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/wrapper.py", line 109, in _call_with_optional_nvtx_range
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return callable_fn(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 736, in compile_wrapper
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return fn(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 1495, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self._torchdynamo_orig_callable(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 629, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return _compile(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 1111, in _compile
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     guarded_code = compile_inner(code, one_graph, hooks, transform)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_utils_internal.py", line 97, in wrapper_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return function(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 793, in compile_inner
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return _compile_inner(code, one_graph, hooks, transform)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 832, in _compile_inner
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     out_code = transform_code_object(code, transform)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/bytecode_transformation.py", line 1424, in transform_code_object
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     transformations(instructions, code_options)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 267, in _fn
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return fn(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/convert_frame.py", line 753, in transform
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     tracer.run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3497, in run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     super().run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1363, in run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     while self.step():
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1267, in step
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.dispatch_table[inst.opcode](self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 834, in wrapper
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inner_fn(self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2910, in CALL
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self._call(inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2904, in _call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.call_function(fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1193, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 1055, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return super().call_function(tx, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 529, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return super().call_function(tx, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 293, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1210, in inline_user_function_return
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3698, in inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tracer.inline_call_()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/decorators.py", line 475, in patched_inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inline_call(self_)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3901, in inline_call_
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1363, in run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     while self.step():
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1267, in step
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.dispatch_table[inst.opcode](self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 834, in wrapper
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inner_fn(self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2910, in CALL
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self._call(inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2904, in _call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.call_function(fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1193, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 1055, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return super().call_function(tx, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 529, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return super().call_function(tx, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 293, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1210, in inline_user_function_return
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3698, in inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tracer.inline_call_()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/decorators.py", line 475, in patched_inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inline_call(self_)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3901, in inline_call_
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1363, in run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     while self.step():
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1267, in step
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.dispatch_table[inst.opcode](self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 834, in wrapper
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inner_fn(self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2910, in CALL
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self._call(inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2904, in _call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.call_function(fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1193, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 1055, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return super().call_function(tx, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 529, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return super().call_function(tx, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 293, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1210, in inline_user_function_return
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3698, in inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tracer.inline_call_()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/decorators.py", line 475, in patched_inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inline_call(self_)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3901, in inline_call_
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1363, in run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     while self.step():
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1267, in step
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.dispatch_table[inst.opcode](self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 834, in wrapper
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inner_fn(self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2910, in CALL
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self._call(inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2904, in _call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.call_function(fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1193, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/lazy.py", line 201, in realize_and_forward
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return getattr(self.realize(), name)(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 529, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return super().call_function(tx, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 293, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1210, in inline_user_function_return
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3698, in inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tracer.inline_call_()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/decorators.py", line 475, in patched_inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inline_call(self_)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3901, in inline_call_
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1363, in run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     while self.step():
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1267, in step
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.dispatch_table[inst.opcode](self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 834, in wrapper
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inner_fn(self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2910, in CALL
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self._call(inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2904, in _call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.call_function(fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1193, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/lazy.py", line 201, in realize_and_forward
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return getattr(self.realize(), name)(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 529, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return super().call_function(tx, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/functions.py", line 293, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1210, in inline_user_function_return
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3698, in inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return tracer.inline_call_()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/home/z30071871/ttg/sources/vllm/vllm/compilation/decorators.py", line 475, in patched_inline_call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inline_call(self_)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 3901, in inline_call_
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.run()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1363, in run
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     while self.step():
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1267, in step
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.dispatch_table[inst.opcode](self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 834, in wrapper
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return inner_fn(self, inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2910, in CALL
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self._call(inst)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 2904, in _call
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.call_function(fn, args, kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/symbolic_convert.py", line 1193, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/lazy.py", line 201, in realize_and_forward
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return getattr(self.realize(), name)(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/torch.py", line 1338, in call_function
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     tensor_variable = wrap_fx_proxy(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/builder.py", line 2559, in wrap_fx_proxy
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return wrap_fx_proxy_cls(target_cls=TensorVariable, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/builder.py", line 2625, in wrap_fx_proxy_cls
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return _wrap_fx_proxy(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/variables/builder.py", line 2723, in _wrap_fx_proxy
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     example_value = get_fake_value(proxy.node, tx, allow_non_graph_fake=True)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/utils.py", line 3253, in get_fake_value
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     ret_val = wrap_fake_exception(
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/utils.py", line 2753, in wrap_fake_exception
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return fn()
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/utils.py", line 3254, in <lambda>
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     lambda: run_node(tx.output, node, args, kwargs, nnmodule)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/utils.py", line 3421, in run_node
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return node.target(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return self._op(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_stats.py", line 28, in wrapper
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]     return fn(*args, **kwargs)
+(EngineCore_DP0 pid=273876) ERROR 01-31 09:47:19 [patch_core.py:68]   File "/usr/local/lib/python3.11/site-packages/torch/_subclasses/fake_tensor.py", line 1352, in __torch_dispatch__, RankID:-1) ERR99999 UNKNOWN applicaiton exception
