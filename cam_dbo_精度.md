@@ -1,4 +1,44 @@
 F侧日志：
+(Worker_TP1_EP1 pid=372081) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0
+(Worker_TP1_EP1 pid=372081) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
+(Worker_TP1_EP1 pid=372081) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 1
+(Worker_TP1_EP1 pid=372081) cam send_ffn_output success ,layer id is 26,ubatch_idx is 1
+[rank0]:[W131 17:41:24.787191710 compiler_depend.ts:164] Warning: Device do not support double dtype now, dtype cast replace with float. (function operator())
+[rank1]:[W131 17:41:24.791864350 compiler_depend.ts:164] Warning: Device do not support double dtype now, dtype cast replace with float. (function operator())
+(Worker_TP0_EP0 pid=372076) output shape is torch.Size([320, 2048])
+(Worker_TP0_EP0 pid=372076) self._acl_graphs_ubatch_full is {320: {'graph': <torch_npu.npu.graphs.NPUGraph object at 0xfffcd86a1970>, 'input_hidden_states': tensor([[-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
+(Worker_TP0_EP0 pid=372076)         [-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
+(Worker_TP0_EP0 pid=372076)         [-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
+(Worker_TP0_EP0 pid=372076)         ...,
+(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000]],
+(Worker_TP0_EP0 pid=372076)        device='npu:0', dtype=torch.bfloat16), 'output': tensor([[-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
+(Worker_TP0_EP0 pid=372076)         [-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
+(Worker_TP0_EP0 pid=372076)         [-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
+(Worker_TP0_EP0 pid=372076)         ...,
+(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000]],
+(Worker_TP0_EP0 pid=372076)        device='npu:0', dtype=torch.bfloat16)}}
+Capturing CUDA graphs (decode, FULL): 100%|██████████| 1/1 [00:08<00:00,  8.43s/it]
+(Worker_TP1_EP1 pid=372081) output shape is torch.Size([320, 2048])
+(Worker_TP1_EP1 pid=372081) self._acl_graphs_ubatch_full is {320: {'graph': <torch_npu.npu.graphs.NPUGraph object at 0xfffe2b823dd0>, 'input_hidden_states': tensor([[-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
+(Worker_TP1_EP1 pid=372081)         [-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
+(Worker_TP1_EP1 pid=372081)         [-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
+(Worker_TP1_EP1 pid=372081)         ...,
+(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000]],
+(Worker_TP1_EP1 pid=372081)        device='npu:1', dtype=torch.bfloat16), 'output': tensor([[-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
+(Worker_TP1_EP1 pid=372081)         [-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
+(Worker_TP1_EP1 pid=372081)         [-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
+(Worker_TP1_EP1 pid=372081)         ...,
+(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000]],
+(Worker_TP1_EP1 pid=372081)        device='npu:1', dtype=torch.bfloat16)}}
+(Worker_TP0_EP0 pid=372076) [2026-01-31 17:41:24] INFO npu_ffn_model_runner_v1.py:230: Graph capturing finished in 9 secs, took 3.81 GiB
 (Worker_TP0_EP0 pid=372076) self.dummy_run_call_cnt is 2
 (Worker_TP0_EP0 pid=372076) finsh  capture ffn capture_model
 (Worker_TP0_EP0 pid=372076) INFO 01-31 17:41:24 [worker.py:311] FFN worker loop started
