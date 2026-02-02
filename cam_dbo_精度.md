@@ -1,102 +1,134 @@
-F侧日志：
-(Worker_TP1_EP1 pid=372081) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0
-(Worker_TP1_EP1 pid=372081) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
-(Worker_TP1_EP1 pid=372081) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 1
-(Worker_TP1_EP1 pid=372081) cam send_ffn_output success ,layer id is 26,ubatch_idx is 1
-[rank0]:[W131 17:41:24.787191710 compiler_depend.ts:164] Warning: Device do not support double dtype now, dtype cast replace with float. (function operator())
-[rank1]:[W131 17:41:24.791864350 compiler_depend.ts:164] Warning: Device do not support double dtype now, dtype cast replace with float. (function operator())
-(Worker_TP0_EP0 pid=372076) output shape is torch.Size([320, 2048])
-(Worker_TP0_EP0 pid=372076) self._acl_graphs_ubatch_full is {320: {'graph': <torch_npu.npu.graphs.NPUGraph object at 0xfffcd86a1970>, 'input_hidden_states': tensor([[-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
-(Worker_TP0_EP0 pid=372076)         [-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
-(Worker_TP0_EP0 pid=372076)         [-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
-(Worker_TP0_EP0 pid=372076)         ...,
-(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
-(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
-(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000]],
-(Worker_TP0_EP0 pid=372076)        device='npu:0', dtype=torch.bfloat16), 'output': tensor([[-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
-(Worker_TP0_EP0 pid=372076)         [-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
-(Worker_TP0_EP0 pid=372076)         [-3.2344, -5.1562, -0.2402,  ..., -1.3359, -0.3633, -3.4531],
-(Worker_TP0_EP0 pid=372076)         ...,
-(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
-(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
-(Worker_TP0_EP0 pid=372076)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000]],
-(Worker_TP0_EP0 pid=372076)        device='npu:0', dtype=torch.bfloat16)}}
-Capturing CUDA graphs (decode, FULL): 100%|██████████| 1/1 [00:08<00:00,  8.43s/it]
-(Worker_TP1_EP1 pid=372081) output shape is torch.Size([320, 2048])
-(Worker_TP1_EP1 pid=372081) self._acl_graphs_ubatch_full is {320: {'graph': <torch_npu.npu.graphs.NPUGraph object at 0xfffe2b823dd0>, 'input_hidden_states': tensor([[-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
-(Worker_TP1_EP1 pid=372081)         [-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
-(Worker_TP1_EP1 pid=372081)         [-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
-(Worker_TP1_EP1 pid=372081)         ...,
-(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
-(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
-(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000]],
-(Worker_TP1_EP1 pid=372081)        device='npu:1', dtype=torch.bfloat16), 'output': tensor([[-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
-(Worker_TP1_EP1 pid=372081)         [-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
-(Worker_TP1_EP1 pid=372081)         [-4.2500,  6.0312, -0.1738,  ..., -4.5312, -1.3516, -0.7188],
-(Worker_TP1_EP1 pid=372081)         ...,
-(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
-(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
-(Worker_TP1_EP1 pid=372081)         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000]],
-(Worker_TP1_EP1 pid=372081)        device='npu:1', dtype=torch.bfloat16)}}
-(Worker_TP0_EP0 pid=372076) [2026-01-31 17:41:24] INFO npu_ffn_model_runner_v1.py:230: Graph capturing finished in 9 secs, took 3.81 GiB
-(Worker_TP0_EP0 pid=372076) self.dummy_run_call_cnt is 2
-(Worker_TP0_EP0 pid=372076) finsh  capture ffn capture_model
-(Worker_TP0_EP0 pid=372076) INFO 01-31 17:41:24 [worker.py:311] FFN worker loop started
-(Worker_TP0_EP0 pid=372076) INFO 01-31 17:41:24 [worker.py:326] FFN server loop started in worker
-(Worker_TP1_EP1 pid=372081) [2026-01-31 17:41:24] INFO npu_ffn_model_runner_v1.py:230: Graph capturing finished in 9 secs, took 3.81 GiB
-(Worker_TP1_EP1 pid=372081) self.dummy_run_call_cnt is 2
-(Worker_TP1_EP1 pid=372081) finsh  capture ffn capture_model
-(Worker_TP1_EP1 pid=372081) INFO 01-31 17:41:24 [worker.py:311] FFN worker loop started
-(Worker_TP1_EP1 pid=372081) INFO 01-31 17:41:24 [worker.py:326] FFN server loop started in worker
-(Worker_TP1_EP1 pid=372081) ERROR 01-31 17:41:31 [worker.py:320] FFN worker loop error: Error computing FFN: 'NoneType' object is not subscriptable
-(Worker_TP1_EP1 pid=372081) Exception in thread Thread-3 (ffn_worker_loop):
-(Worker_TP1_EP1 pid=372081) Traceback (most recent call last):
-(Worker_TP1_EP1 pid=372081)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 164, in execute_model
-(Worker_TP1_EP1 pid=372081)     graph = acl_graph_info['graph']
-(Worker_TP1_EP1 pid=372081)             ~~~~~~~~~~~~~~^^^^^^^^^
-(Worker_TP1_EP1 pid=372081) TypeError: 'NoneType' object is not subscriptable
-(Worker_TP1_EP1 pid=372081) 
-(Worker_TP1_EP1 pid=372081) The above exception was the direct cause of the following exception:
-(Worker_TP1_EP1 pid=372081) 
-(Worker_TP1_EP1 pid=372081) Traceback (most recent call last):
-(Worker_TP1_EP1 pid=372081)   File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
-(Worker_TP1_EP1 pid=372081)     self.run()
-(Worker_TP1_EP1 pid=372081)   File "/usr/local/lib/python3.11/threading.py", line 982, in run
-(Worker_TP1_EP1 pid=372081)     self._target(*self._args, **self._kwargs)
-(Worker_TP1_EP1 pid=372081)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 318, in ffn_worker_loop
-(Worker_TP1_EP1 pid=372081)     self.model_runner.execute_model(scheduler_output=None, is_ubatch=is_ubatch)
-(Worker_TP1_EP1 pid=372081)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(Worker_TP1_EP1 pid=372081)     return func(*args, **kwargs)
-(Worker_TP1_EP1 pid=372081)            ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP1_EP1 pid=372081)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 173, in execute_model
-(Worker_TP1_EP1 pid=372081)     raise ValueError(
-(Worker_TP1_EP1 pid=372081) ValueError: Error computing FFN: 'NoneType' object is not subscriptable
-(Worker_TP0_EP0 pid=372076) ERROR 01-31 17:41:31 [worker.py:320] FFN worker loop error: Error computing FFN: 'NoneType' object is not subscriptable
-(Worker_TP0_EP0 pid=372076) Exception in thread Thread-4 (ffn_worker_loop):
-(Worker_TP0_EP0 pid=372076) Traceback (most recent call last):
-(Worker_TP0_EP0 pid=372076)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 164, in execute_model
-(Worker_TP0_EP0 pid=372076)     graph = acl_graph_info['graph']
-(Worker_TP0_EP0 pid=372076)             ~~~~~~~~~~~~~~^^^^^^^^^
-(Worker_TP0_EP0 pid=372076) TypeError: 'NoneType' object is not subscriptable
-(Worker_TP0_EP0 pid=372076) 
-(Worker_TP0_EP0 pid=372076) The above exception was the direct cause of the following exception:
-(Worker_TP0_EP0 pid=372076) 
-(Worker_TP0_EP0 pid=372076) Traceback (most recent call last):
-(Worker_TP0_EP0 pid=372076)   File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
-(Worker_TP0_EP0 pid=372076)     self.run()
-(Worker_TP0_EP0 pid=372076)   File "/usr/local/lib/python3.11/threading.py", line 982, in run
-(Worker_TP0_EP0 pid=372076)     self._target(*self._args, **self._kwargs)
-(Worker_TP0_EP0 pid=372076)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/worker.py", line 318, in ffn_worker_loop
-(Worker_TP0_EP0 pid=372076)     self.model_runner.execute_model(scheduler_output=None, is_ubatch=is_ubatch)
-(Worker_TP0_EP0 pid=372076)   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(Worker_TP0_EP0 pid=372076)     return func(*args, **kwargs)
-(Worker_TP0_EP0 pid=372076)            ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=372076)   File "/home/z30071871/ttg/sources/vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 173, in execute_model
-(Worker_TP0_EP0 pid=372076)     raise ValueError(
-(Worker_TP0_EP0 pid=372076) ValueError: Error computing FFN: 'NoneType' object is not subscriptable
+A侧日志：
+(EngineCore_DP0 pid=36041) INFO 02-02 20:30:45 [kv_cache_utils.py:1296] Maximum concurrency for 4,096 tokens per request: 376.50x
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/1 [00:00<?, ?it/s](EngineCore_DP0 pid=36041) INFO 02-02 20:30:50 [model_runner_v1.py:2244] ttg _sync_batch_across_dp num_tokens_after_padding: tensor([20, 20], dtype=torch.int32), min_num_tokens: 20, max_num_tokens: 20
+(EngineCore_DP1 pid=36042) INFO 02-02 20:30:50 [model_runner_v1.py:2244] ttg _sync_batch_across_dp num_tokens_after_padding: tensor([20, 20], dtype=torch.int32), min_num_tokens: 20, max_num_tokens: 20
+(EngineCore_DP0 pid=36041) INFO 02-02 20:30:50 [model_runner_v1.py:3512] ttg check_enable_ubatch should_attempt_ubatching: True, moe_comm_type: MoECommType.MC2
+(EngineCore_DP1 pid=36042) INFO 02-02 20:30:50 [model_runner_v1.py:3512] ttg check_enable_ubatch should_attempt_ubatching: True, moe_comm_type: MoECommType.MC2
+(EngineCore_DP1 pid=36042) INFO 02-02 20:30:50 [model_runner_v1.py:2311] ttg determine_batch_execution_and_padding num_tokens_padded: 20, num_tokens_across_dp: tensor([20, 20], dtype=torch.int32)
+(EngineCore_DP0 pid=36041) INFO 02-02 20:30:50 [model_runner_v1.py:2311] ttg determine_batch_execution_and_padding num_tokens_padded: 20, num_tokens_across_dp: tensor([20, 20], dtype=torch.int32)
+(EngineCore_DP1 pid=36042) INFO 02-02 20:30:50 [model_runner_v1.py:2530] dummy_run: should_ubatch is True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP1 pid=36042) INFO 02-02 20:30:50 [model_runner_v1.py:2533] afd_connector.rank in dummy_run is 3
+(EngineCore_DP0 pid=36041) INFO 02-02 20:30:50 [model_runner_v1.py:2530] dummy_run: should_ubatch is True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 10, None), token_slice=slice(0, 10, None)), UBatchSlice(request_slice=slice(10, 20, None), token_slice=slice(10, 20, None))]
+(EngineCore_DP0 pid=36041) INFO 02-02 20:30:50 [model_runner_v1.py:2533] afd_connector.rank in dummy_run is 2
+(EngineCore_DP1 pid=36042) INFO 02-02 20:30:50 [model_runner_v1.py:2535] afd_connector.rank in dummy_run is 3, should_ubatch in dummy_run  is True
+(EngineCore_DP0 pid=36041) INFO 02-02 20:30:50 [model_runner_v1.py:2535] afd_connector.rank in dummy_run is 2, should_ubatch in dummy_run  is True
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/1 [00:00<?, ?it/s]
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3563, in _torch_cuda_wrapper
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     yield
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3458, in capture_model
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     super().capture_model()
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/worker/gpu_model_runner.py", line 4665, in capture_model
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     self._capture_cudagraphs(
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/worker/gpu_model_runner.py", line 4743, in _capture_cudagraphs
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     self._dummy_run(
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2573, in _dummy_run
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     attn_metadata = self._build_dummy_attn_metadata(
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2122, in _build_dummy_attn_metadata
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     ).build_for_graph_capture(
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]       ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68] TypeError: AscendMLAMetadataBuilder.build_for_graph_capture() takes from 2 to 3 positional arguments but 4 were given
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68] 
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68] During handling of the above exception, another exception occurred:
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68] 
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     super().__init__(
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     super().__init__(
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 113, in __init__
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 260, in _initialize_kv_caches
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     self.model_executor.initialize_from_config(kv_cache_configs)
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/abstract.py", line 116, in initialize_from_config
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     self.collective_rpc("compile_or_warm_up_model")
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/serial_utils.py", line 461, in run_method
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     return func(*args, **kwargs)
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 490, in compile_or_warm_up_model
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     self.model_runner.capture_model()
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3456, in capture_model
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     with _torch_cuda_wrapper(), _replace_gpu_model_runner_function_wrapper(
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/usr/local/python3.11.13/lib/python3.11/contextlib.py", line 158, in __exit__
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     self.gen.throw(typ, value, traceback)
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3572, in _torch_cuda_wrapper
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68]     raise RuntimeError(f"NPUModelRunner init failed, error is {e}")
+(EngineCore_DP1 pid=36042) ERROR 02-02 20:30:50 [patch_core.py:68] RuntimeError: NPUModelRunner init failed, error is AscendMLAMetadataBuilder.build_for_graph_capture() takes from 2 to 3 positional arguments but 4 were given
+(EngineCore_DP1 pid=36042) Process EngineCore_DP1:
+(EngineCore_DP1 pid=36042) Traceback (most recent call last):
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3563, in _torch_cuda_wrapper
+(EngineCore_DP1 pid=36042)     yield
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3458, in capture_model
+(EngineCore_DP1 pid=36042)     super().capture_model()
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/worker/gpu_model_runner.py", line 4665, in capture_model
+(EngineCore_DP1 pid=36042)     self._capture_cudagraphs(
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/worker/gpu_model_runner.py", line 4743, in _capture_cudagraphs
+(EngineCore_DP1 pid=36042)     self._dummy_run(
+(EngineCore_DP1 pid=36042)   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+(EngineCore_DP1 pid=36042)     return func(*args, **kwargs)
+(EngineCore_DP1 pid=36042)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2573, in _dummy_run
+(EngineCore_DP1 pid=36042)     attn_metadata = self._build_dummy_attn_metadata(
+(EngineCore_DP1 pid=36042)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2122, in _build_dummy_attn_metadata
+(EngineCore_DP1 pid=36042)     ).build_for_graph_capture(
+(EngineCore_DP1 pid=36042)       ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042) TypeError: AscendMLAMetadataBuilder.build_for_graph_capture() takes from 2 to 3 positional arguments but 4 were given
+(EngineCore_DP1 pid=36042) 
+(EngineCore_DP1 pid=36042) During handling of the above exception, another exception occurred:
+(EngineCore_DP1 pid=36042) 
+(EngineCore_DP1 pid=36042) Traceback (most recent call last):
+(EngineCore_DP1 pid=36042)   File "/usr/local/python3.11.13/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP1 pid=36042)     self.run()
+(EngineCore_DP1 pid=36042)   File "/usr/local/python3.11.13/lib/python3.11/multiprocessing/process.py", line 108, in run
+(EngineCore_DP1 pid=36042)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
+(EngineCore_DP1 pid=36042)     raise e
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP1 pid=36042)     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP1 pid=36042)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP1 pid=36042)     super().__init__(
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP1 pid=36042)     super().__init__(
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 113, in __init__
+(EngineCore_DP1 pid=36042)     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+(EngineCore_DP1 pid=36042)                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 260, in _initialize_kv_caches
+(EngineCore_DP1 pid=36042)     self.model_executor.initialize_from_config(kv_cache_configs)
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/abstract.py", line 116, in initialize_from_config
+(EngineCore_DP1 pid=36042)     self.collective_rpc("compile_or_warm_up_model")
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/uniproc_executor.py", line 75, in collective_rpc
+(EngineCore_DP1 pid=36042)     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore_DP1 pid=36042)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/serial_utils.py", line 461, in run_method
+(EngineCore_DP1 pid=36042)     return func(*args, **kwargs)
+(EngineCore_DP1 pid=36042)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 490, in compile_or_warm_up_model
+(EngineCore_DP1 pid=36042)     self.model_runner.capture_model()
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3456, in capture_model
+(EngineCore_DP1 pid=36042)     with _torch_cuda_wrapper(), _replace_gpu_model_runner_function_wrapper(
+(EngineCore_DP1 pid=36042)   File "/usr/local/python3.11.13/lib/python3.11/contextlib.py", line 158, in __exit__
+(EngineCore_DP1 pid=36042)     self.gen.throw(typ, value, traceback)
+(EngineCore_DP1 pid=36042)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 3572, in _torch_cuda_wrapper
+(EngineCore_DP1 pid=36042)     raise RuntimeError(f"NPUModelRunner init failed, error is {e}")
+(EngineCore_DP1 pid=36042) RuntimeError: NPUModelRunner init failed, error is AscendMLAMetadataBuilder.build_for_graph_capture() takes from 2 to 3 positional arguments but 4 were given
 
 
-启动命令：
+
+拉起脚本：
 ASCEND_RT_VISIBLE_DEVICES=0,1 vllm serve /home/t00791201/DeepSeek-V2-Lite \
 	--data-parallel-size 2 \
     --enable_expert_parallel \
@@ -110,19 +142,6 @@ ASCEND_RT_VISIBLE_DEVICES=0,1 vllm serve /home/t00791201/DeepSeek-V2-Lite \
     --compilation-config '{"cudagraph_mode": "FULL_DECODE_ONLY","cudagraph_capture_sizes":[20]}' \
     --max-model-len 4096 \
     --afd-config '{"afd_connector":"camm2nconnector", "afd_role": "attention", "num_afd_stages":"2","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_attn_graph_cam_dbo.log
-
-
-
-$ FFN
-ASCEND_RT_VISIBLE_DEVICES=2,3 python -m vllm.entrypoints.afd_ffn_server /home/t00791201/DeepSeek-V2-Lite \
-	--tensor-parallel-size 2 \
-    --enable_expert_parallel \
-    --max_num_batched_tokens 20 \
-    --max_num_seqs 20 \
-    --max-model-len 4096 \
-	--ubatch-size 2\
-    --compilation-config '{"cudagraph_mode": "FULL_DECODE_ONLY","cudagraph_capture_sizes":[20]}' \
-    --afd-config '{"afd_connector":"camm2nconnector", "num_afd_stages":"2", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/t00791201/log/v13_ffn_graph_cam_dbo.log
 
 
 
