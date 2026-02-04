@@ -1,60 +1,190 @@
 F侧日志：
- 'SharedFusedMoE': 58, 'LogitsProcessor': 1})
-(Worker_TP4_EP4 pid=15379) DEBUG 02-04 11:52:50 [config/compilation.py:1027] disabled custom ops: Counter()
-(Worker_TP4_EP4 pid=15379) DEBUG 02-04 11:52:50 [model_executor/model_loader/base_loader.py:53] Loading weights on npu ...
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757] WorkerProc failed to start.
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757] Traceback (most recent call last):
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 728, in worker_main
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     worker = WorkerProc(*args, **kwargs)
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 565, in __init__
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     self.worker.load_model()
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     self.model_runner.load_model()
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2597, in load_model
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     self.model = get_model(vllm_config=self.vllm_config)
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     self.load_weights(model, model_config)
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/default_loader.py", line 305, in load_weights
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 2140, in load_weights
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     param = params_dict[name]
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]             ~~~~~~~~~~~^^^^^^
-(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757] KeyError: 'model.layers.10.mlp.gate.e_score_correction_bias'
-Loading safetensors checkpoint shards:   1% Completed | 2/162 [00:00<01:19,  2.00it/s]
-(Worker_TP0_EP0 pid=15363) 
-[2026-02-04 11:52:51] ERROR afd_ffn_server.py:47: Failed to start AFD FFN server: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
-[2026-02-04 11:52:51] ERROR afd_ffn_server.py:77: Server error: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/ttg/sources/jiusi-vllm/vllm/entrypoints/afd_ffn_server.py", line 91, in <module>
-    main(args)
-  File "/home/ttg/sources/jiusi-vllm/vllm/entrypoints/afd_ffn_server.py", line 73, in main
-    server.start()
-  File "/home/ttg/sources/jiusi-vllm/vllm/entrypoints/afd_ffn_server.py", line 42, in start
-    self.model_executor = executor_class(vllm_config=self.vllm_config)
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 97, in __init__
-    super().__init__(vllm_config)
-  File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/abstract.py", line 101, in __init__
-    self._init_executor()
-  File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 172, in _init_executor
-    self.workers = WorkerProc.wait_for_ready(unready_workers)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 666, in wait_for_ready
-    raise e from None
-Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
-[ERROR] 2026-02-04-11:52:51 (PID:15223, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
-sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
-/usr/local/python3.11.13/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown
-  warnings.warn('resource_tracker: There appear to be %d '
-root@ttg_afd_13:/home/ttg/scripts# kill -9 $(ps aux|grep python | awk '{ print $2 }')
+(Worker_TP10_EP10 pid=116236) start to ffn profile_run  
+(Worker_TP10_EP10 pid=116236) is_ubatch in _dummy_run is True
+(Worker_TP10_EP10 pid=116236) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP11_EP11 pid=116241) start to ffn profile_run  
+(Worker_TP11_EP11 pid=116241) is_ubatch in _dummy_run is True
+(Worker_TP11_EP11 pid=116241) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP9_EP9 pid=116231) start to ffn profile_run  
+(Worker_TP9_EP9 pid=116231) is_ubatch in _dummy_run is True
+(Worker_TP9_EP9 pid=116231) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP13_EP13 pid=116251) start to ffn profile_run  
+(Worker_TP13_EP13 pid=116251) is_ubatch in _dummy_run is True
+(Worker_TP13_EP13 pid=116251) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP6_EP6 pid=116216) start to ffn profile_run  
+(Worker_TP6_EP6 pid=116216) is_ubatch in _dummy_run is True
+(Worker_TP6_EP6 pid=116216) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP12_EP12 pid=116246) start to ffn profile_run  
+(Worker_TP12_EP12 pid=116246) is_ubatch in _dummy_run is True
+(Worker_TP12_EP12 pid=116246) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP0_EP0 pid=116190) start to ffn profile_run  
+(Worker_TP0_EP0 pid=116190) is_ubatch in _dummy_run is True
+(Worker_TP0_EP0 pid=116190) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP1_EP1 pid=116193) start to ffn profile_run  
+(Worker_TP1_EP1 pid=116193) is_ubatch in _dummy_run is True
+(Worker_TP1_EP1 pid=116193) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP4_EP4 pid=116206) start to ffn profile_run  
+(Worker_TP4_EP4 pid=116206) is_ubatch in _dummy_run is True
+(Worker_TP4_EP4 pid=116206) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP2_EP2 pid=116197) start to ffn profile_run  
+(Worker_TP2_EP2 pid=116197) is_ubatch in _dummy_run is True
+(Worker_TP2_EP2 pid=116197) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP8_EP8 pid=116226) start to ffn profile_run  
+(Worker_TP8_EP8 pid=116226) is_ubatch in _dummy_run is True
+(Worker_TP8_EP8 pid=116226) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP5_EP5 pid=116211) start to ffn profile_run  
+(Worker_TP5_EP5 pid=116211) is_ubatch in _dummy_run is True
+(Worker_TP5_EP5 pid=116211) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP14_EP14 pid=116256) start to ffn profile_run  
+(Worker_TP14_EP14 pid=116256) is_ubatch in _dummy_run is True
+(Worker_TP14_EP14 pid=116256) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP3_EP3 pid=116202) start to ffn profile_run  
+(Worker_TP3_EP3 pid=116202) is_ubatch in _dummy_run is True
+(Worker_TP3_EP3 pid=116202) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP7_EP7 pid=116221) start to ffn profile_run  
+(Worker_TP7_EP7 pid=116221) is_ubatch in _dummy_run is True
+(Worker_TP7_EP7 pid=116221) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP15_EP15 pid=116261) start to ffn profile_run  
+(Worker_TP15_EP15 pid=116261) is_ubatch in _dummy_run is True
+(Worker_TP15_EP15 pid=116261) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] WorkerProc hit an exception.
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] Traceback (most recent call last):
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 825, in worker_busy_loop
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     output = func(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 276, in start_ffn_server_loop
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     self.model_runner.profile_run()
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 143, in profile_run
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     self._dummy_run(self.max_num_tokens)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 362, in _dummy_run
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     self._ffn_forward(batch_descriptor=batch_descriptor,
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 440, in _ffn_forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     rank_ffn_output = self._run_ffn_computation(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 495, in _run_ffn_computation
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     rank_ffn_output = self.model.compute_ffn_output(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     hidden_states = self.model.compute_ffn_output(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     hidden_states = self.layers[layer_idx].compute_ffn_output(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1446, in compute_ffn_output
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     hidden_states = self.mlp.afd_forward(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     fused_moe_out = afd_connector.compute_moe(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 211, in compute_moe
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return experts.afd_m2n_ffn_compute(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 640, in afd_m2n_ffn_compute
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     shared_out = self._shared_experts(hidden_states)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return self._call_impl(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return forward_call(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 234, in forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     gate_up, _ = self.gate_up_proj(x)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return self._call_impl(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return forward_call(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/linear.py", line 216, in forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return super().forward(input_)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/layers/linear.py", line 565, in forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     output_parallel = self.quant_method.apply(self, input_, bias)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/quantization/quant_config.py", line 455, in apply
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return self.quant_method.apply(layer, x, bias, tp_rank)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/quantization/w8a8_dynamic.py", line 84, in apply
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     output = torch_npu.npu_quant_matmul(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return self._op(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] RuntimeError: npu_quant_matmul_symint:third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:211 NPU function error: call aclnnQuantMatmulWeightNz failed, error code is 161002
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] [ERROR] 2026-02-04-15:02:25 (PID:116231, Device:9, RankID:-1) ERR00100 PTA call acl api failed.
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] [PID: 116231] 2026-02-04-15:02:24.624.768 AclNN_Parameter_Error(EZ1001): QuantMatmul not support to process empty tensor currently.
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] 
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] Traceback (most recent call last):
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 825, in worker_busy_loop
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     output = func(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 276, in start_ffn_server_loop
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     self.model_runner.profile_run()
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 143, in profile_run
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     self._dummy_run(self.max_num_tokens)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 362, in _dummy_run
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     self._ffn_forward(batch_descriptor=batch_descriptor,
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 440, in _ffn_forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     rank_ffn_output = self._run_ffn_computation(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 495, in _run_ffn_computation
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     rank_ffn_output = self.model.compute_ffn_output(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     hidden_states = self.model.compute_ffn_output(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     hidden_states = self.layers[layer_idx].compute_ffn_output(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1446, in compute_ffn_output
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     hidden_states = self.mlp.afd_forward(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     fused_moe_out = afd_connector.compute_moe(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 211, in compute_moe
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return experts.afd_m2n_ffn_compute(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 640, in afd_m2n_ffn_compute
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     shared_out = self._shared_experts(hidden_states)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return self._call_impl(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return forward_call(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 234, in forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     gate_up, _ = self.gate_up_proj(x)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return self._call_impl(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return forward_call(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/linear.py", line 216, in forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return super().forward(input_)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/layers/linear.py", line 565, in forward
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     output_parallel = self.quant_method.apply(self, input_, bias)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/quantization/quant_config.py", line 455, in apply
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return self.quant_method.apply(layer, x, bias, tp_rank)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/quantization/w8a8_dynamic.py", line 84, in apply
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     output = torch_npu.npu_quant_matmul(
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]     return self._op(*args, **kwargs)
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] RuntimeError: npu_quant_matmul_symint:third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:211 NPU function error: call aclnnQuantMatmulWeightNz failed, error code is 161002
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] [ERROR] 2026-02-04-15:02:25 (PID:116231, Device:9, RankID:-1) ERR00100 PTA call acl api failed.
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] [PID: 116231] 2026-02-04-15:02:24.624.768 AclNN_Parameter_Error(EZ1001): QuantMatmul not support to process empty tensor currently.
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] 
+(Worker_TP9_EP9 pid=116231) ERROR 02-04 15:02:25 [multiproc_executor.py:830] 
 
 拉起脚本：
 vllm serve /home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/ \
