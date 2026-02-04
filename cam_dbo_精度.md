@@ -1,360 +1,61 @@
-A侧日志：
-(EngineCore_DP14 pid=12538) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=14 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP10 pid=11982) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=10 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP11 pid=12121) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=11 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP3 pid=11009) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=3 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP0 pid=10462) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP6 pid=11426) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=6 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP5 pid=11287) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=5 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP15 pid=12677) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=15 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP2 pid=10870) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=2 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP7 pid=11565) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=7 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP8 pid=11704) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=8 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP1 pid=10731) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=1 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP9 pid=11843) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=9 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP4 pid=11148) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=4 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP13 pid=12399) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=13 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-(EngineCore_DP12 pid=12260) INFO 02-04 09:05:28 [parallel_state.py:1269] world_size=16 rank=12 local_rank=0 distributed_init_method=tcp://127.0.0.1:38099 backend=hccl
-[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 0 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 1 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 8 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 11 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 10 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 1 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 8 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 10 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 11 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 0 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-(EngineCore_DP0 pid=10462) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 0 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
-[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-(EngineCore_DP13 pid=12399) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 13 in world size 16 is assigned as DP rank 13, PP rank 0, PCP rank 0, TP rank 0, EP rank 13
-[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 1 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-(EngineCore_DP3 pid=11009) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 3 in world size 16 is assigned as DP rank 3, PP rank 0, PCP rank 0, TP rank 0, EP rank 3
-(EngineCore_DP1 pid=10731) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 1 in world size 16 is assigned as DP rank 1, PP rank 0, PCP rank 0, TP rank 0, EP rank 1
-(EngineCore_DP2 pid=10870) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 2 in world size 16 is assigned as DP rank 2, PP rank 0, PCP rank 0, TP rank 0, EP rank 2
-(EngineCore_DP4 pid=11148) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 4 in world size 16 is assigned as DP rank 4, PP rank 0, PCP rank 0, TP rank 0, EP rank 4
-[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-(EngineCore_DP6 pid=11426) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 6 in world size 16 is assigned as DP rank 6, PP rank 0, PCP rank 0, TP rank 0, EP rank 6
-[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 11 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 10 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-(EngineCore_DP7 pid=11565) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 7 in world size 16 is assigned as DP rank 7, PP rank 0, PCP rank 0, TP rank 0, EP rank 7
-(EngineCore_DP11 pid=12121) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 11 in world size 16 is assigned as DP rank 11, PP rank 0, PCP rank 0, TP rank 0, EP rank 11
-(EngineCore_DP10 pid=11982) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 10 in world size 16 is assigned as DP rank 10, PP rank 0, PCP rank 0, TP rank 0, EP rank 10
-(EngineCore_DP15 pid=12677) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 15 in world size 16 is assigned as DP rank 15, PP rank 0, PCP rank 0, TP rank 0, EP rank 15
-[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 8 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-(EngineCore_DP5 pid=11287) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 5 in world size 16 is assigned as DP rank 5, PP rank 0, PCP rank 0, TP rank 0, EP rank 5
-(EngineCore_DP14 pid=12538) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 14 in world size 16 is assigned as DP rank 14, PP rank 0, PCP rank 0, TP rank 0, EP rank 14
-(EngineCore_DP9 pid=11843) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 9 in world size 16 is assigned as DP rank 9, PP rank 0, PCP rank 0, TP rank 0, EP rank 9
-(EngineCore_DP8 pid=11704) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 8 in world size 16 is assigned as DP rank 8, PP rank 0, PCP rank 0, TP rank 0, EP rank 8
-(EngineCore_DP12 pid=12260) INFO 02-04 09:05:29 [parallel_state.py:1477] rank 12 in world size 16 is assigned as DP rank 12, PP rank 0, PCP rank 0, TP rank 0, EP rank 12
-[Gloo] Rank 0 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 1 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 8 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 10 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 11 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-(EngineCore_DP2 pid=10870) INFO 02-04 09:05:29 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP12 pid=12260) INFO 02-04 09:05:29 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP11 pid=12121) INFO 02-04 09:05:29 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP8 pid=11704) INFO 02-04 09:05:29 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP0 pid=10462) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP13 pid=12399) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP4 pid=11148) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP14 pid=12538) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP5 pid=11287) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP1 pid=10731) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP10 pid=11982) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP7 pid=11565) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP9 pid=11843) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP15 pid=12677) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP6 pid=11426) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-(EngineCore_DP3 pid=11009) INFO 02-04 09:05:30 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-
 F侧日志：
-WARNING 02-04 09:05:50 [vllm.py:896] Disabling cascade attention when DBO is enabled.
-[2026-02-04 09:05:50] INFO afd_ffn_server.py:32: Start AFD FFN Server with vllm_config: model='/home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/', speculative_config=None, tokenizer='/home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=16, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=True, quantization=ascend, enforce_eager=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=1024, served_model_name=/home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [20], 'inductor_compile_config': {'enable_auto_functionalized_v2': False}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [20], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'eliminate_noops': True, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 20, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=11 local_rank=11 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=12 local_rank=12 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=10 local_rank=10 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=15 local_rank=15 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=13 local_rank=13 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=14 local_rank=14 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=8 local_rank=8 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-INFO 02-04 09:05:52 [parallel_state.py:1269] world_size=16 rank=9 local_rank=9 distributed_init_method=tcp://127.0.0.1:59263 backend=hccl
-[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 10 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 0 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 1 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 8 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 11 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 8 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 0 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 1 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 10 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 11 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
-[Gloo] Rank 0 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 8 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 0 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 8 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 8, EP rank 8
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 9 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 9, EP rank 9
-[Gloo] Rank 1 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 1 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 1, EP rank 1
-[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 10 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 11 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 3 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 3, EP rank 3
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 2 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 2, EP rank 2
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 4 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 4, EP rank 4
-[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 10 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 10, EP rank 10
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 6 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 6, EP rank 6
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 7 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 7, EP rank 7
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 5 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 5, EP rank 5
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 14 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 14, EP rank 14
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 13 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 13, EP rank 13
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 11 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 11, EP rank 11
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 12 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 12, EP rank 12
-INFO 02-04 09:05:53 [parallel_state.py:1477] rank 15 in world size 16 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 15, EP rank 15
-[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 8 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 0 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 11 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 1 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 10 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
-INFO 02-04 09:05:53 [factory.py:98] Loaded AFD connector plugin: ascend_afd_connector
+ 'SharedFusedMoE': 58, 'LogitsProcessor': 1})
+(Worker_TP4_EP4 pid=15379) DEBUG 02-04 11:52:50 [config/compilation.py:1027] disabled custom ops: Counter()
+(Worker_TP4_EP4 pid=15379) DEBUG 02-04 11:52:50 [model_executor/model_loader/base_loader.py:53] Loading weights on npu ...
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757] WorkerProc failed to start.
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757] Traceback (most recent call last):
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 728, in worker_main
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     worker = WorkerProc(*args, **kwargs)
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 565, in __init__
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     self.worker.load_model()
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     self.model_runner.load_model()
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2597, in load_model
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     self.model = get_model(vllm_config=self.vllm_config)
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     self.load_weights(model, model_config)
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/default_loader.py", line 305, in load_weights
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 2140, in load_weights
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]     param = params_dict[name]
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757]             ~~~~~~~~~~~^^^^^^
+(Worker_TP5_EP5 pid=15384) ERROR 02-04 11:52:50 [v1/executor/multiproc_executor.py:757] KeyError: 'model.layers.10.mlp.gate.e_score_correction_bias'
+Loading safetensors checkpoint shards:   1% Completed | 2/162 [00:00<01:19,  2.00it/s]
+(Worker_TP0_EP0 pid=15363) 
+[2026-02-04 11:52:51] ERROR afd_ffn_server.py:47: Failed to start AFD FFN server: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+[2026-02-04 11:52:51] ERROR afd_ffn_server.py:77: Server error: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ttg/sources/jiusi-vllm/vllm/entrypoints/afd_ffn_server.py", line 91, in <module>
+    main(args)
+  File "/home/ttg/sources/jiusi-vllm/vllm/entrypoints/afd_ffn_server.py", line 73, in main
+    server.start()
+  File "/home/ttg/sources/jiusi-vllm/vllm/entrypoints/afd_ffn_server.py", line 42, in start
+    self.model_executor = executor_class(vllm_config=self.vllm_config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 97, in __init__
+    super().__init__(vllm_config)
+  File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+    self._init_executor()
+  File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 172, in _init_executor
+    self.workers = WorkerProc.wait_for_ready(unready_workers)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 666, in wait_for_ready
+    raise e from None
+Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+[ERROR] 2026-02-04-11:52:51 (PID:15223, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+/usr/local/python3.11.13/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+root@ttg_afd_13:/home/ttg/scripts# kill -9 $(ps aux|grep python | awk '{ print $2 }')
+
 拉起脚本：
 vllm serve /home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/ \
         --host 0.0.0.0 \
