@@ -1,278 +1,118 @@
 F侧日志：
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP8_EP8 pid=328184)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP15_EP15 pid=328221)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP12_EP12 pid=328204)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP11_EP11 pid=328199)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP10_EP10 pid=328194)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP13_EP13 pid=328210)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP5_EP5 pid=328169)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP0_EP0 pid=328148)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP9_EP9 pid=328189)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP3_EP3 pid=328160)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP1_EP1 pid=328151)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP6_EP6 pid=328174)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP14_EP14 pid=328216)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m start to ffn profile_run  
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m is_ubatch in _dummy_run is True
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m INFO 02-05 18:20:38 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP4_EP4 pid=328164)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m ttg unified_apply_mlp: with_quant: True
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m ttg quant_apply_mlp: w1_offset is not None
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m ttg quant_apply_mlp is_mc2: True
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m ttg quant_apply_mlp branch C
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
-[0;36m(Worker_TP7_EP7 pid=328179)[0;0m ttg quant_apply_mlp branch C_3
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] WorkerProc hit an exception.
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] Traceback (most recent call last):
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 825, in worker_busy_loop
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     output = func(*args, **kwargs)
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 276, in start_ffn_server_loop
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     self.model_runner.profile_run()
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 143, in profile_run
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     self._dummy_run(self.max_num_tokens)
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 362, in _dummy_run
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     self._ffn_forward(batch_descriptor=batch_descriptor,
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 440, in _ffn_forward
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     rank_ffn_output = self._run_ffn_computation(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 495, in _run_ffn_computation
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     rank_ffn_output = self.model.compute_ffn_output(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     hidden_states = self.model.compute_ffn_output(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     hidden_states = self.layers[layer_idx].compute_ffn_output(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1446, in compute_ffn_output
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     hidden_states = self.mlp.afd_forward(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     fused_moe_out = afd_connector.compute_moe(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 199, in compute_moe
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     return experts.afd_m2n_ffn_compute(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 681, in afd_m2n_ffn_compute
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     mlp_output = unified_apply_mlp(hidden_states=permuted_hidden_states,
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/moe_mlp.py", line 359, in unified_apply_mlp
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     return quant_apply_mlp(hidden_states=hidden_states,
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/moe_mlp.py", line 257, in quant_apply_mlp
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     hidden_states = torch_npu.npu_grouped_matmul(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     return self._op(*args, **kwargs)
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] RuntimeError: npu_grouped_matmul:third_party/op-plugin/op_plugin/ops/opapi/GroupedMatmulKernelNpuOpApi.cpp:252 NPU function error: call aclnnGroupedMatmulWeightNz failed, error code is 161002
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] [ERROR] 2026-02-05-18:20:38 (PID:328156, Device:2, RankID:-1) ERR00100 PTA call acl api failed.
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] [PID: 328156] 2026-02-05-18:20:38.295.620 AclNN_Parameter_Error(EZ1001): Tensor tensor expected dtype is DT_FLOAT but found DT_INT32.
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]         TraceBack (most recent call last):
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]         GMM: bias dtype does not match with required dtype[DT_FLOAT].
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] 
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] Traceback (most recent call last):
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 825, in worker_busy_loop
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     output = func(*args, **kwargs)
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 276, in start_ffn_server_loop
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     self.model_runner.profile_run()
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 143, in profile_run
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     self._dummy_run(self.max_num_tokens)
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 362, in _dummy_run
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     self._ffn_forward(batch_descriptor=batch_descriptor,
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 440, in _ffn_forward
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     rank_ffn_output = self._run_ffn_computation(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 495, in _run_ffn_computation
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     rank_ffn_output = self.model.compute_ffn_output(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     hidden_states = self.model.compute_ffn_output(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     hidden_states = self.layers[layer_idx].compute_ffn_output(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1446, in compute_ffn_output
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     hidden_states = self.mlp.afd_forward(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     fused_moe_out = afd_connector.compute_moe(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 199, in compute_moe
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     return experts.afd_m2n_ffn_compute(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 681, in afd_m2n_ffn_compute
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     mlp_output = unified_apply_mlp(hidden_states=permuted_hidden_states,
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/moe_mlp.py", line 359, in unified_apply_mlp
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     return quant_apply_mlp(hidden_states=hidden_states,
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/moe_mlp.py", line 257, in quant_apply_mlp
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     hidden_states = torch_npu.npu_grouped_matmul(
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]     return self._op(*args, **kwargs)
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] RuntimeError: npu_grouped_matmul:third_party/op-plugin/op_plugin/ops/opapi/GroupedMatmulKernelNpuOpApi.cpp:252 NPU function error: call aclnnGroupedMatmulWeightNz failed, error code is 161002
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] [ERROR] 2026-02-05-18:20:38 (PID:328156, Device:2, RankID:-1) ERR00100 PTA call acl api failed.
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830] [PID: 328156] 2026-02-05-18:20:38.295.620 AclNN_Parameter_Error(EZ1001): Tensor tensor expected dtype is DT_FLOAT but found DT_INT32.
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]         TraceBack (most recent call last):
-[0;36m(Worker_TP2_EP2 pid=328156)[0;0m ERROR 02-05 18:20:38 [multiproc_executor.py:830]         GMM: bias dtype does not match with required dtype[DT_FLOAT].
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m start to ffn profile_run  
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m is_ubatch in _dummy_run is True
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+[0;36m(Worker_TP12_EP12 pid=338006)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP12_EP12 pid=338006)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP12_EP12 pid=338006)[0;0m ttg unified_apply_mlp: with_quant: True
+[0;36m(Worker_TP12_EP12 pid=338006)[0;0m ttg quant_apply_mlp: w1_offset is not None
+[0;36m(Worker_TP12_EP12 pid=338006)[0;0m ttg quant_apply_mlp is_mc2: True
+[0;36m(Worker_TP12_EP12 pid=338006)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP12_EP12 pid=338006)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
+[0;36m(Worker_TP12_EP12 pid=338006)[0;0m ttg quant_apply_mlp branch C_3
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m INFO 02-05 19:52:10 [fused_moe.py:650] ttg hidden_states.shape: torch.Size([2560, 7168])
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m ttg unified_apply_mlp: with_quant: True
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m ttg quant_apply_mlp: w1_offset is not None
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m ttg quant_apply_mlp is_mc2: True
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m ttg quant_apply_mlp branch C w1_scale_bias is not None
+[0;36m(Worker_TP10_EP10 pid=337996)[0;0m ttg quant_apply_mlp branch C_3
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] WorkerProc hit an exception.
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] Traceback (most recent call last):
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 825, in worker_busy_loop
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     output = func(*args, **kwargs)
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 276, in start_ffn_server_loop
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     self.model_runner.profile_run()
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 143, in profile_run
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     self._dummy_run(self.max_num_tokens)
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 362, in _dummy_run
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     self._ffn_forward(batch_descriptor=batch_descriptor,
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 440, in _ffn_forward
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     rank_ffn_output = self._run_ffn_computation(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 495, in _run_ffn_computation
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     rank_ffn_output = self.model.compute_ffn_output(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     hidden_states = self.model.compute_ffn_output(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     hidden_states = self.layers[layer_idx].compute_ffn_output(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1446, in compute_ffn_output
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     hidden_states = self.mlp.afd_forward(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     fused_moe_out = afd_connector.compute_moe(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 199, in compute_moe
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     return experts.afd_m2n_ffn_compute(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 682, in afd_m2n_ffn_compute
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     mlp_output = unified_apply_mlp(hidden_states=permuted_hidden_states,
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/moe_mlp.py", line 358, in unified_apply_mlp
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     return quant_apply_mlp(hidden_states=hidden_states,
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/moe_mlp.py", line 256, in quant_apply_mlp
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     hidden_states = torch_npu.npu_grouped_matmul(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     return self._op(*args, **kwargs)
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] RuntimeError: npu_grouped_matmul:third_party/op-plugin/op_plugin/ops/opapi/GroupedMatmulKernelNpuOpApi.cpp:252 NPU function error: call aclnnGroupedMatmulWeightNz failed, error code is 161002
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] [ERROR] 2026-02-05-19:52:10 (PID:337961, Device:3, RankID:-1) ERR00100 PTA call acl api failed.
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] [PID: 337961] 2026-02-05-19:52:10.120.244 AclNN_Parameter_Error(EZ1001): GMM Xtype:BF16 Wtype:INT8: antiquantScale must not be nullptr in antiquant, but now is nullptr.
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] 
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] Traceback (most recent call last):
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 825, in worker_busy_loop
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     output = func(*args, **kwargs)
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 276, in start_ffn_server_loop
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     self.model_runner.profile_run()
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 143, in profile_run
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     self._dummy_run(self.max_num_tokens)
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 362, in _dummy_run
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     self._ffn_forward(batch_descriptor=batch_descriptor,
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 440, in _ffn_forward
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     rank_ffn_output = self._run_ffn_computation(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 495, in _run_ffn_computation
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     rank_ffn_output = self.model.compute_ffn_output(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     hidden_states = self.model.compute_ffn_output(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     hidden_states = self.layers[layer_idx].compute_ffn_output(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1446, in compute_ffn_output
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     hidden_states = self.mlp.afd_forward(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     fused_moe_out = afd_connector.compute_moe(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 199, in compute_moe
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     return experts.afd_m2n_ffn_compute(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 682, in afd_m2n_ffn_compute
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     mlp_output = unified_apply_mlp(hidden_states=permuted_hidden_states,
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/moe_mlp.py", line 358, in unified_apply_mlp
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     return quant_apply_mlp(hidden_states=hidden_states,
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/moe_mlp.py", line 256, in quant_apply_mlp
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     hidden_states = torch_npu.npu_grouped_matmul(
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/_ops.py", line 1243, in __call__
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]     return self._op(*args, **kwargs)
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] RuntimeError: npu_grouped_matmul:third_party/op-plugin/op_plugin/ops/opapi/GroupedMatmulKernelNpuOpApi.cpp:252 NPU function error: call aclnnGroupedMatmulWeightNz failed, error code is 161002
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] [ERROR] 2026-02-05-19:52:10 (PID:337961, Device:3, RankID:-1) ERR00100 PTA call acl api failed.
+[0;36m(Worker_TP3_EP3 pid=337961)[0;0m ERROR 02-05 19:52:10 [multiproc_executor.py:830] [PID: 337961] 2026-02-05-19:52:10.120.244 AclNN_Parameter_Error(EZ1001): GMM Xtype:BF16 Wtype:INT8: antiquantScale must not be nullptr in antiquant, but now is nullptr.
 
 拉起脚本：
 vllm serve /home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/ \
