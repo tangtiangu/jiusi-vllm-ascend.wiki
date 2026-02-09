@@ -1,146 +1,207 @@
 F侧日志：
-Worker_TP0_EP0 pid=447583) start to ffn profile_run  
-(Worker_TP0_EP0 pid=447583) is_ubatch in _dummy_run is True
-(Worker_TP0_EP0 pid=447583) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
-(Worker_TP0_EP0 pid=447583) WARNING 02-06 16:33:39 [vllm.py:1414] Current vLLM config is not set.
-(Worker_TP0_EP0 pid=447583) INFO 02-06 16:33:39 [scheduler.py:230] Chunked prefill is enabled with max_num_batched_tokens=2048.
-(Worker_TP0_EP0 pid=447583) WARNING 02-06 16:33:39 [platform.py:193] Model config is missing. This may indicate that we are running a test case
-(Worker_TP0_EP0 pid=447583) INFO 02-06 16:33:39 [platform.py:256] PIECEWISE compilation enabled on NPU. use_inductor not supported - using only ACL Graph mode
-(Worker_TP0_EP0 pid=447583) WARNING 02-06 16:33:39 [utils.py:507] Got empty model config. This typically occurs when an empty vllm_config is initialized (e.g., in unit tests), where config updates are intentionally skipped.
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830] WorkerProc hit an exception.
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830] Traceback (most recent call last):
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 825, in worker_busy_loop
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     output = func(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 276, in start_ffn_server_loop
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     self.model_runner.profile_run()
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 143, in profile_run
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     self._dummy_run(self.max_num_tokens)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 362, in _dummy_run
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     self._ffn_forward(batch_descriptor=batch_descriptor,
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 440, in _ffn_forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     rank_ffn_output = self._run_ffn_computation(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 495, in _run_ffn_computation
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     rank_ffn_output = self.model.compute_ffn_output(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     hidden_states = self.model.compute_ffn_output(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     hidden_states = self.layers[layer_idx].compute_ffn_output(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1446, in compute_ffn_output
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     hidden_states = self.mlp.afd_forward(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     fused_moe_out = afd_connector.compute_moe(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 201, in compute_moe
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return experts.afd_m2n_ffn_compute(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 645, in afd_m2n_ffn_compute
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     shared_out = self._shared_experts(hidden_states)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return self._call_impl(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return forward_call(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 234, in forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     gate_up, _ = self.gate_up_proj(x)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return self._call_impl(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return forward_call(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/linear.py", line 216, in forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return super().forward(input_)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/layers/linear.py", line 565, in forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     output_parallel = self.quant_method.apply(self, input_, bias)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/quantization/quant_config.py", line 455, in apply
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return self.quant_method.apply(layer, x, bias, tp_rank)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/quantization/w8a8_dynamic.py", line 87, in apply
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     output_dtype = get_current_vllm_config().model_config.dtype
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830] AttributeError: 'NoneType' object has no attribute 'dtype'
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830] Traceback (most recent call last):
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/multiproc_executor.py", line 825, in worker_busy_loop
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     output = func(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]              ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 276, in start_ffn_server_loop
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     self.model_runner.profile_run()
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 143, in profile_run
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     self._dummy_run(self.max_num_tokens)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 362, in _dummy_run
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     self._ffn_forward(batch_descriptor=batch_descriptor,
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 440, in _ffn_forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     rank_ffn_output = self._run_ffn_computation(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py", line 495, in _run_ffn_computation
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     rank_ffn_output = self.model.compute_ffn_output(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1866, in compute_ffn_output
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     hidden_states = self.model.compute_ffn_output(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1694, in compute_ffn_output
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     hidden_states = self.layers[layer_idx].compute_ffn_output(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 1446, in compute_ffn_output
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     hidden_states = self.mlp.afd_forward(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 420, in afd_forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     fused_moe_out = afd_connector.compute_moe(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/distributed/CAMM2NAFDConnector.py", line 201, in compute_moe
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return experts.afd_m2n_ffn_compute(
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py", line 645, in afd_m2n_ffn_compute
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     shared_out = self._shared_experts(hidden_states)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return self._call_impl(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return forward_call(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/models/deepseek_v2.py", line 234, in forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     gate_up, _ = self.gate_up_proj(x)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                  ^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return self._call_impl(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return forward_call(*args, **kwargs)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/ops/linear.py", line 216, in forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return super().forward(input_)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/layers/linear.py", line 565, in forward
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     output_parallel = self.quant_method.apply(self, input_, bias)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/quantization/quant_config.py", line 455, in apply
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     return self.quant_method.apply(layer, x, bias, tp_rank)
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/quantization/w8a8_dynamic.py", line 87, in apply
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]     output_dtype = get_current_vllm_config().model_config.dtype
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830] AttributeError: 'NoneType' object has no attribute 'dtype'
-(Worker_TP0_EP0 pid=447583) ERROR 02-06 16:33:39 [multiproc_executor.py:830] 
-[2026-02-06 16:33:39] ERROR afd_ffn_server.py:65: Server error: Worker failed with error ''NoneType' object has no attribute 'dtype'', please check the stack trace above for the root cause
-[2026-02-06 16:33:39] ERROR afd_ffn_server.py:47: Failed to start AFD FFN server: Worker failed with error ''NoneType' object has no attribute 'dtype'', please check the stack trace above for the root cause
-[2026-02-06 16:33:39] ERROR afd_ffn_server.py:77: Server error: Worker failed with error ''NoneType' object has no attribute 'dtype'', please check the stack trace above for the root cause
-
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 14,ubatch_idx is 0
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m camm2nconnector recv_attn_output success ,layer id is 6, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 15, ubatch_idx is 0
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m cam send_ffn_output success ,layer id is 36,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m camm2nconnector recv_attn_output success ,layer id is 37, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 15,ubatch_idx is 0
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 16, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m cam send_ffn_output success ,layer id is 37,ubatch_idx is 0
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 16,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 17, ubatch_idx is 0
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m camm2nconnector recv_attn_output success ,layer id is 38, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 17,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 18, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m cam send_ffn_output success ,layer id is 38,ubatch_idx is 0
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 18,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 19, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m camm2nconnector recv_attn_output success ,layer id is 39, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 19,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 20, ubatch_idx is 0
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP14_EP14 pid=531190)[0;0m camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 20,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 21, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP14_EP14 pid=531190)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m cam send_ffn_output success ,layer id is 39,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m camm2nconnector recv_attn_output success ,layer id is 40, ubatch_idx is 0
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m cam send_ffn_output success ,layer id is 6,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 21,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 22, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 22,ubatch_idx is 0
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m cam send_ffn_output success ,layer id is 40,ubatch_idx is 0
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m cam send_ffn_output success ,layer id is 3,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 23, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m camm2nconnector recv_attn_output success ,layer id is 41, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m camm2nconnector recv_attn_output success ,layer id is 4, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP14_EP14 pid=531190)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP14_EP14 pid=531190)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP14_EP14 pid=531190)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP14_EP14 pid=531190)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP14_EP14 pid=531190)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m camm2nconnector recv_attn_output success ,layer id is 7, ubatch_idx is 0
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP14_EP14 pid=531190)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 23,ubatch_idx is 0
+[0;36m(Worker_TP15_EP15 pid=531195)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 24, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m cam send_ffn_output success ,layer id is 4,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m camm2nconnector recv_attn_output success ,layer id is 5, ubatch_idx is 0
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP12_EP12 pid=531180)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 24,ubatch_idx is 0
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m camm2nconnector recv_attn_output success ,layer id is 25, ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg afd_m2n_ffn_compute use_int4_w4a8: False, use_int8_w8a8:True
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg type(layer.w13_weight): <class 'torch.nn.parameter.Parameter'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1: type=<class 'list'>, is_list=True, dtype=torch.int8
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg unified_apply_mlp w1_scale: is_none=False, type=<class 'list'>
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp: dynamic_scale is None
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m cam send_ffn_output success ,layer id is 5,ubatch_idx is 0
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m ttg quant_apply_mlp branch C
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m camm2nconnector recv_attn_output success ,layer id is 6, ubatch_idx is 0
+[0;36m(Worker_TP6_EP6 pid=531148)[0;0m ttg afd_m2n_ffn_compute hidden_states.dtype: torch.bfloat16
+[0;36m(Worker_TP13_EP13 pid=531185)[0;0m cam send_ffn_output success ,layer id is 25,ubatch_idx is 0
 
 拉起命令：
 export IF_NAME="enp8s0f4u1"
-export LOCAL_IP="141.61.73.131"
+export LOCAL_IP="141.61.73.133"
 
 export HCCL_IF_IP=${LOCAL_IP}
 export HCCL_SOCKET_IFNAME=${IF_NAME}
@@ -173,10 +234,7 @@ vllm serve /home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/ \
         --trust-remote-code \
         --no-enable-prefix-caching \
         --gpu-memory-utilization 0.9 \
-        --enable-dbo \
-        --dbo-prefill-token-threshold 12 \
-        --dbo-decode-token-threshold 2 \
-        --compilation-config '{"cudagraph_mode": "FULL_DECODE_ONLY","cudagraph_capture_sizes":[20]}' \
+        --enforce-eager \
         --afd-config \
         '{
            "afd_connector": "camm2nconnector",
@@ -188,8 +246,8 @@ vllm serve /home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/ \
            "compute_gate_on_attention": "True",
 	         "afd_host": "141.61.73.132",
            "afd_port": "29455",
-		   "quant_mode": "1"
-         }' 2>&1 | tee /home/ttg/log/v13_attn_graph_cam_mode_1.log
+		   "quant_mode": "0"
+         }' 2>&1 | tee /home/ttg/log/v13_attn_eager_cam_mode_0.log
 
 
 # FFN
@@ -225,10 +283,7 @@ python -m vllm.entrypoints.afd_ffn_server /home/c00945949/weight/DeepSeek-V3.1_w
         --trust-remote-code \
         --no-enable-prefix-caching \
         --gpu-memory-utilization 0.9 \
-        --enable-dbo \
-        --dbo-prefill-token-threshold 12 \
-        --dbo-decode-token-threshold 2 \
-        --compilation-config '{"cudagraph_mode": "FULL_DECODE_ONLY","cudagraph_capture_sizes":[20]}' \
+        --enforce-eager \
         --afd-config \
         '{
            "afd_connector": "camm2nconnector",
@@ -240,5 +295,24 @@ python -m vllm.entrypoints.afd_ffn_server /home/c00945949/weight/DeepSeek-V3.1_w
            "compute_gate_on_attention": "True",
 	         "afd_host": "141.61.73.132",
            "afd_port": "29455",
-		   "quant_mode": "1"
-         }' 2>&1 | tee /home/ttg/log/v13_ffn_graph_cam_model_1.log
+		   "quant_mode": "0"
+         }' 2>&1 | tee /home/ttg/log/v13_ffn_eager_cam_model_0.log
+
+请求结果：
+root@ttg_afd_13:/home/ttg/scripts# cat single.sh 
+curl http://127.0.0.1:8008/v1/chat/completions   -H "Content-Type: application/json"   -d '{
+    "max_tokens": 20,
+    "temperature": 0,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Hi, how are you"
+      }
+    ]
+  }'
+root@ttg_afd_13:/home/ttg/scripts# 
+root@ttg_afd_13:/home/ttg/scripts# unset http_proxy
+unset https_proxy
+root@ttg_afd_13:/home/ttg/scripts# bash single.sh 
+{"id":"chatcmpl-a967d1bed688879c","object":"chat.completion","created":1770603733,"model":"/home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/","choices":[{"index":0,"message":{"role":"assistant","content":"3 \n \n               ","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[],"reasoning":null,"reasoning_content":null},"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null}],"service_tier":null,"system_fingerprint":null,"usage":{"prompt_tokens":9,"total_tokens":29,"completion_tokens":20,"prompt_tokens_details":null},"prompt_logprobs":null,"prompt_token_ids":null,"kv_transfer_params":null}root@ttg_afd_13:/home/ttg/scripts# 
