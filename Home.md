@@ -1,11 +1,55 @@
-    # For W8A8: weight_offset is for dequantization, not scale_bias
-    # For W4A8: weight_offset is used as scale_bias for dequantization
-    w1_scale_bias = getattr(layer, 'w13_weight_scale_second', None) if has_w1_scale_second else None
-    w2_scale_bias = getattr(layer, 'w2_weight_scale_second', None) if has_w2_scale_second else None
-
-    # For W8A8/W8A8_DYNAMIC: weight_offset is the dequantization offset
-    # For W4A16: weight_offset is the dequantization offset
-    w1_offset = getattr(layer, 'w13_weight_offset', None) if \
-        (hasattr(layer, 'w13_weight_offset') and not has_w1_scale_second) else None
-    w2_offset = getattr(layer, 'w2_weight_offset', None) if \
-        (hasattr(layer, 'w2_weight_offset') and not has_w2_scale_second)
+quant_model_description.json
+    "model.layers.3.mlp.experts.0.gate_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.0.gate_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.0.gate_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.0.up_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.0.up_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.0.up_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.0.down_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.0.down_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.0.down_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.1.gate_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.1.gate_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.1.gate_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.1.up_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.1.up_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.1.up_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.1.down_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.1.down_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.1.down_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.2.gate_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.2.gate_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.2.gate_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.2.up_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.2.up_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.2.up_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.2.down_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.2.down_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.2.down_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.3.gate_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.3.gate_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.3.gate_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.3.up_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.3.up_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.3.up_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.3.down_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.3.down_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.3.down_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.4.gate_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.4.gate_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.4.gate_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.4.up_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.4.up_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.4.up_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.4.down_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.4.down_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.4.down_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.5.gate_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.5.gate_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.5.gate_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.5.up_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.5.up_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.5.up_proj.weight_offset": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.5.down_proj.weight": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.5.down_proj.weight_scale": "W8A8_DYNAMIC",
+    "model.layers.3.mlp.experts.5.down_proj.weight_offset": "W8A8_DYNAMIC",
