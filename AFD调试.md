@@ -10,7 +10,7 @@ curl http://127.0.0.1:8008/v1/chat/completions   -H "Content-Type: application/j
       }
     ]
   }'
-{"id":"chatcmpl-86ca8605695d49e7","object":"chat.completion","created":1770630318,"model":"/home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/","choices":[{"index":0,"message":{"role":"assistant","content":"3 \n \n     ","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[],"reasoning":null,"reasoning_content":null},"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null}],"service_tier":null,"system_fingerprint":null,"usage":{"prompt_tokens":9,"total_tokens":19,"completion_tokens":10,"prompt_tokens_details":null},"prompt_logprobs":null,"prompt_token_ids":null,"kv_transfer_params":null}root@ttg_afd_13:/home/ttg/scripts# 
+{"id":"chatcmpl-8596879049b33196","object":"chat.completion","created":1770703405,"model":"/home/c00945949/weight/DeepSeek-V3.1_w8a8mix_mtp/","choices":[{"index":0,"message":{"role":"assistant","content":"          ","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[],"reasoning":null,"reasoning_content":null},"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null}],"service_tier":null,"system_fingerprint":null,"usage":{"prompt_tokens":9,"total_tokens":19,"completion_tokens":10,"prompt_tokens_details":null},"prompt_logprobs":null,"prompt_token_ids":null,"kv_transfer_params":null}root@ttg_afd_13:/home/ttg/scripts# 
 
 拉起命令：
 export IF_NAME="enp8s0f4u1"
