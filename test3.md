@@ -1,77 +1,261 @@
 A侧处理请求时DP0的部分日志：
-行 48114: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:45 [model_runner_v1.py:748] Running batch with cudagraph_mode: NONE, batch_descriptor: BatchDescriptor(num_tokens=1, num_reqs=None, uniform=False, has_lora=False), should_ubatch: False, num_tokens_across_dp: tensor([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], dtype=torch.int32)
-	行 48129: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:45 [model_runner_v1.py:777] afd_connector.rank in prepare input is 16, should_ubatch: False, ubatch_slices: None
-	行 48307: [0;36m(EngineCore_DP0 pid=266762)[0;0m ubatch_slices is None
-	行 48308: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:45 [model_runner_v1.py:1606] execute_model ubatch_slices is None
-	行 48318: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 0, hidden_states_0: tensor([[ 2.2411e-05,  1.5411e-03, -2.0752e-03,  ..., -7.7209e-03,
-	行 48319: [0;36m(EngineCore_DP0 pid=266762)[0;0m           7.3242e-03,  3.5477e-04]], device='npu:0', dtype=torch.bfloat16)
-	行 48320: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 1, hidden_states_0: tensor([[-0.0003,  0.0011, -0.0018,  ..., -0.0056,  0.0022,  0.0020]],
-	行 48321: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48322: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 2, hidden_states_0: tensor([[-0.0001,  0.0002, -0.0011,  ..., -0.0006,  0.0011,  0.0005]],
-	行 48323: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48324: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:45 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:3 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 48325: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 3, hidden_states_2: tensor([[-0.0003,  0.0002, -0.0010,  ..., -0.0005,  0.0023,  0.0013]],
-	行 48326: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48327: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg send_attn_output layer_idx: 3, hidden_states: tensor([[-0.0003,  0.0002, -0.0010,  ..., -0.0005,  0.0023,  0.0013]],
-	行 48328: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([1, 7168])
-	行 48329: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:45 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:4 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 48354: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 4, hidden_states_1: tensor([[ 0.0003,  0.0005,  0.0008,  ..., -0.0004,  0.0006,  0.0005]],
-	行 48355: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48425: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 4, hidden_states_2: tensor([[-0.0010,  0.0004, -0.0007,  ..., -0.0005,  0.0041,  0.0016]],
-	行 48426: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48439: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg send_attn_output layer_idx: 4, hidden_states: tensor([[-0.0010,  0.0004, -0.0007,  ..., -0.0005,  0.0041,  0.0016]],
-	行 48440: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([1, 7168])
-	行 48441: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:45 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:5 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 48470: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 5, hidden_states_1: tensor([[-0.0008,  0.0016,  0.0003,  ...,  0.0006, -0.0006,  0.0005]],
-	行 48471: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48548: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 5, hidden_states_2: tensor([[-0.0015,  0.0003, -0.0007,  ..., -0.0004,  0.0041,  0.0023]],
-	行 48549: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48551: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg send_attn_output layer_idx: 5, hidden_states: tensor([[-0.0015,  0.0003, -0.0007,  ..., -0.0004,  0.0041,  0.0023]],
-	行 48552: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([1, 7168])
-	行 48553: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:46 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:6 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 48582: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 6, hidden_states_1: tensor([[-9.6512e-04,  5.4550e-04, -1.9989e-03,  ..., -5.9843e-05,
-	行 48583: [0;36m(EngineCore_DP0 pid=266762)[0;0m          -8.5068e-04, -3.2806e-04]], device='npu:0', dtype=torch.bfloat16)
-	行 48653: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 6, hidden_states_2: tensor([[-0.0022,  0.0009, -0.0007,  ..., -0.0004,  0.0084,  0.0026]],
-	行 48654: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48663: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg send_attn_output layer_idx: 6, hidden_states: tensor([[-0.0022,  0.0009, -0.0007,  ..., -0.0004,  0.0084,  0.0026]],
-	行 48664: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([1, 7168])
-	行 48665: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:46 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:7 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 48696: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 7, hidden_states_1: tensor([[-0.0006,  0.0017,  0.0024,  ...,  0.0031,  0.0021, -0.0028]],
-	行 48697: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48772: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 7, hidden_states_2: tensor([[-0.0049, -0.0008,  0.0009,  ..., -0.0003,  0.0110,  0.0022]],
-	行 48773: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48775: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg send_attn_output layer_idx: 7, hidden_states: tensor([[-0.0049, -0.0008,  0.0009,  ..., -0.0003,  0.0110,  0.0022]],
-	行 48776: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([1, 7168])
-	行 48777: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:46 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:8 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 48806: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 8, hidden_states_1: tensor([[-2.6321e-04, -2.3193e-03,  2.2430e-03,  ..., -3.6478e-05,
-	行 48807: [0;36m(EngineCore_DP0 pid=266762)[0;0m           2.4261e-03,  1.4801e-03]], device='npu:0', dtype=torch.bfloat16)
-	行 48879: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 8, hidden_states_2: tensor([[-0.0108, -0.0013,  0.0024,  ...,  0.0014,  0.0175,  0.0059]],
-	行 48880: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48887: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg send_attn_output layer_idx: 8, hidden_states: tensor([[-0.0108, -0.0013,  0.0024,  ...,  0.0014,  0.0175,  0.0059]],
-	行 48888: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([1, 7168])
-	行 48889: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:46 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:9 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 48908: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 9, hidden_states_1: tensor([[ 0.0070, -0.0010, -0.0004,  ..., -0.0025, -0.0020, -0.0050]],
-	行 48909: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48990: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 9, hidden_states_2: tensor([[-0.0035, -0.0117, -0.0123,  ...,  0.0022,  0.0325,  0.0011]],
-	行 48991: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 48999: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg send_attn_output layer_idx: 9, hidden_states: tensor([[-0.0035, -0.0117, -0.0123,  ...,  0.0022,  0.0325,  0.0011]],
-	行 49000: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([1, 7168])
-	行 49001: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:46 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:10 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 49028: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 10, hidden_states_1: tensor([[-0.0084, -0.0058, -0.0006,  ...,  0.0009, -0.0018, -0.0015]],
-	行 49029: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 49103: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 10, hidden_states_2: tensor([[-0.0066, -0.0128, -0.0107,  ...,  0.0051,  0.0356,  0.0043]],
-	行 49104: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 49111: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg send_attn_output layer_idx: 10, hidden_states: tensor([[-0.0066, -0.0128, -0.0107,  ...,  0.0051,  0.0356,  0.0043]],
-	行 49112: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([1, 7168])
-	行 49113: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:47 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:11 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 49142: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 11, hidden_states_1: tensor([[-0.0049, -0.0011, -0.0031,  ...,  0.0038, -0.0058, -0.0005]],
-	行 49143: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 49215: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 11, hidden_states_2: tensor([[ 0.0032, -0.0195, -0.0195,  ...,  0.0142,  0.0469,  0.0013]],
-	行 49216: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 49223: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg send_attn_output layer_idx: 11, hidden_states: tensor([[ 0.0032, -0.0195, -0.0195,  ...,  0.0142,  0.0469,  0.0013]],
-	行 49224: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([1, 7168])
-	行 49225: [0;36m(EngineCore_DP0 pid=266762)[0;0m INFO 02-10 19:29:47 [deepseek_v2.py:1574] forward_m2n deepseek_v2 layer_idx:12 start_loc:[0] stage_idx:0, hidden_states:torch.Size([1, 7168])
-	行 49254: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 12, hidden_states_1: tensor([[-0.0093, -0.0081, -0.0007,  ...,  0.0025, -0.0061, -0.0023]],
-	行 49255: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
-	行 49330: [0;36m(EngineCore_DP0 pid=266762)[0;0m ttg m2n_forward layer.layer_idx: 12, hidden_states_2: tensor([[ 0.0012, -0.0187, -0.0195,  ...,  0.0189,  0.0552,  0.0088]],
-	行 49331: [0;36m(EngineCore_DP0 pid=266762)[0;0m        device='npu:0', dtype=torch.bfloat16)
+行 25408: [1;36m(EngineCore_DP0 pid=51927)[0;0m ubatch_slices is None
+	行 25409: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [model_runner_v1.py:2007] jcz execute_model ubatch_slices is None
+	行 26150: [1;36m(EngineCore_DP0 pid=51927)[0;0m /home/t00791201/sources/jiusi-vllm-ascend/vllm_ascend/attention/mla_v1.py:746: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+	行 26151: [1;36m(EngineCore_DP0 pid=51927)[0;0m   seqlen=torch.tensor(
+	行 26162: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 0, hidden_states_0: tensor([[-1.4343e-03, -2.3499e-03,  3.4637e-03,  ..., -3.9482e-04,
+	行 26163: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -2.5330e-03,  2.0599e-03],
+	行 26164: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-1.9379e-03,  1.4231e-06,  1.0147e-03,  ..., -1.5259e-05,
+	行 26165: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -6.1035e-04,  4.2534e-04],
+	行 26166: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-3.2997e-04, -6.8283e-04,  2.3499e-03,  ..., -3.2043e-03,
+	行 26167: [1;36m(EngineCore_DP0 pid=51927)[0;0m           1.4210e-04,  4.5166e-03],
+	行 26168: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 26169: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-6.8665e-05,  4.0588e-03,  2.3346e-03,  ..., -6.8665e-03,
+	行 26170: [1;36m(EngineCore_DP0 pid=51927)[0;0m           5.8746e-04,  3.1128e-03],
+	行 26171: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-1.3657e-03, -3.1471e-04,  5.3024e-04,  ...,  7.1716e-04,
+	行 26172: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -1.0452e-03,  1.5736e-04],
+	行 26173: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-3.8385e-05,  1.3428e-03,  2.3346e-03,  ..., -2.4719e-03,
+	行 26174: [1;36m(EngineCore_DP0 pid=51927)[0;0m           5.3787e-04,  3.4332e-03]], device='npu:0', dtype=torch.bfloat16)
+	行 26175: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 1, hidden_states_0: tensor([[ 2.7161e-03,  3.6926e-03,  5.5542e-03,  ..., -8.0585e-05,
+	行 26176: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -1.9379e-03,  1.3123e-03],
+	行 26177: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 1.6479e-03,  2.1515e-03, -5.4169e-04,  ..., -5.1117e-04,
+	行 26178: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -8.0490e-04,  2.8076e-03],
+	行 26179: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-5.1498e-04, -5.0354e-03, -3.8338e-04,  ..., -1.3504e-03,
+	行 26180: [1;36m(EngineCore_DP0 pid=51927)[0;0m           4.0531e-05,  1.9073e-03],
+	行 26181: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 26182: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 4.2343e-04, -5.1880e-04, -2.0294e-03,  ...,  6.1417e-04,
+	行 26183: [1;36m(EngineCore_DP0 pid=51927)[0;0m           8.8501e-04,  2.8801e-04],
+	行 26184: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 1.5488e-03,  3.2425e-04,  1.1921e-04,  ...,  3.3569e-04,
+	行 26185: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -1.1749e-03,  2.3804e-03],
+	行 26186: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 2.9144e-03,  3.2425e-04, -3.1738e-03,  ...,  9.0408e-04,
+	行 26187: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -1.2512e-03,  3.2806e-03]], device='npu:0', dtype=torch.bfloat16)
+	行 26188: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 2, hidden_states_0: tensor([[ 4.9438e-03, -1.1673e-03, -1.1139e-03,  ...,  2.2278e-03,
+	行 26189: [1;36m(EngineCore_DP0 pid=51927)[0;0m           4.4861e-03,  2.8839e-03],
+	行 26190: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 2.1362e-03,  1.0147e-03,  1.6937e-03,  ...,  2.4567e-03,
+	行 26191: [1;36m(EngineCore_DP0 pid=51927)[0;0m           4.5776e-03,  4.2419e-03],
+	行 26192: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 1.8387e-03, -6.8970e-03, -6.5613e-03,  ...,  3.2043e-04,
+	行 26193: [1;36m(EngineCore_DP0 pid=51927)[0;0m           5.7068e-03,  3.7994e-03],
+	行 26194: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 26195: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 1.1673e-03,  1.6327e-03, -1.0376e-03,  ...,  5.4932e-04,
+	行 26196: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -1.2398e-05,  4.2114e-03],
+	行 26197: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 1.7395e-03, -2.7847e-04,  1.4114e-03,  ...,  2.4414e-03,
+	行 26198: [1;36m(EngineCore_DP0 pid=51927)[0;0m           1.4496e-03,  2.7771e-03],
+	行 26199: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 1.4496e-03, -2.8610e-04,  3.2196e-03,  ...,  1.0757e-03,
+	行 26200: [1;36m(EngineCore_DP0 pid=51927)[0;0m           2.9755e-03,  4.3640e-03]], device='npu:0', dtype=torch.bfloat16)
+	行 26201: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1012] jcz deepseekv2 layer_idx:3 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0x7f59d8b00750>, afd_tokens_lens=[9], num_of_stages=1) hidden_states:torch.Size([9, 7168])
+	行 26202: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1014] jcz deepseekv2 layer_idx:3 start_loc:[0] start_idx:0 end_idx:9 stage_idx:0
+	行 26203: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 3, hidden_states_2: tensor([[ 0.0087,  0.0219,  0.0874,  ..., -0.0098, -0.0193,  0.0669],
+	行 26204: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0535,  0.0327,  0.0111,  ..., -0.0074,  0.1157, -0.0884],
+	行 26205: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0513,  0.0120, -0.0635,  ...,  0.0075,  0.1040, -0.1787],
+	行 26206: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 26207: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0442, -0.0082,  0.0596,  ..., -0.0028,  0.0801,  0.0840],
+	行 26208: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0058, -0.0254,  0.0136,  ..., -0.0034,  0.0732,  0.0713],
+	行 26209: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0342, -0.0479,  0.0325,  ...,  0.0056, -0.0586, -0.0459]],
+	行 26210: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 26211: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg send_attn_output layer_idx: 3, hidden_states: tensor([[ 0.0087,  0.0219,  0.0874,  ..., -0.0098, -0.0193,  0.0669],
+	行 26212: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0535,  0.0327,  0.0111,  ..., -0.0074,  0.1157, -0.0884],
+	行 26213: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0513,  0.0120, -0.0635,  ...,  0.0075,  0.1040, -0.1787],
+	行 26214: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 26215: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0442, -0.0082,  0.0596,  ..., -0.0028,  0.0801,  0.0840],
+	行 26216: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0058, -0.0254,  0.0136,  ..., -0.0034,  0.0732,  0.0713],
+	行 26217: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0342, -0.0479,  0.0325,  ...,  0.0056, -0.0586, -0.0459]],
+	行 26218: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([9, 7168])
+	行 26219: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1012] jcz deepseekv2 layer_idx:4 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0x7f59d8b00750>, afd_tokens_lens=[9], num_of_stages=1) hidden_states:torch.Size([9, 7168])
+	行 26220: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1014] jcz deepseekv2 layer_idx:4 start_loc:[0] start_idx:0 end_idx:9 stage_idx:0
+	行 26333: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 4, hidden_states_1: tensor([[-0.0007, -0.0132, -0.0334,  ..., -0.0149, -0.0122,  0.0033],
+	行 26334: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0055,  0.0033, -0.0031,  ...,  0.0023, -0.0082,  0.0019],
+	行 26335: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0045, -0.0070,  0.0037,  ...,  0.0019,  0.0059, -0.0049],
+	行 26336: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 26337: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0142, -0.0093, -0.0027,  ...,  0.0029,  0.0039, -0.0011],
+	行 26338: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0020,  0.0032, -0.0019,  ...,  0.0004, -0.0021, -0.0007],
+	行 26339: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0029,  0.0021,  0.0061,  ...,  0.0023,  0.0003, -0.0091]],
+	行 26340: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 26607: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 4, hidden_states_2: tensor([[ 1.1963e-02,  1.1587e-04,  1.9897e-02,  ..., -3.4424e-02,
+	行 26608: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -6.3477e-02,  1.0071e-02],
+	行 26609: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 5.8594e-02,  6.1768e-02,  1.3794e-02,  ..., -7.4463e-03,
+	行 26610: [1;36m(EngineCore_DP0 pid=51927)[0;0m           5.4443e-02, -1.7480e-01],
+	行 26611: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 2.5146e-02,  9.3460e-04, -3.8574e-02,  ...,  2.3071e-02,
+	行 26612: [1;36m(EngineCore_DP0 pid=51927)[0;0m           1.0205e-01, -2.4707e-01],
+	行 26613: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 26614: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-2.4048e-02, -2.5513e-02,  5.8350e-02,  ...,  3.5553e-03,
+	行 26615: [1;36m(EngineCore_DP0 pid=51927)[0;0m           8.2031e-02,  4.1260e-02],
+	行 26616: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-2.1362e-02,  4.6539e-04, -7.5989e-03,  ...,  2.4872e-03,
+	行 26617: [1;36m(EngineCore_DP0 pid=51927)[0;0m           3.6621e-02,  3.0884e-02],
+	行 26618: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 1.5259e-02, -4.4922e-02,  3.9795e-02,  ...,  2.6245e-02,
+	行 26619: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -4.4922e-02, -1.0352e-01]], device='npu:0', dtype=torch.bfloat16)
+	行 26632: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg send_attn_output layer_idx: 4, hidden_states: tensor([[ 1.1963e-02,  1.1587e-04,  1.9897e-02,  ..., -3.4424e-02,
+	行 26633: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -6.3477e-02,  1.0071e-02],
+	行 26634: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 5.8594e-02,  6.1768e-02,  1.3794e-02,  ..., -7.4463e-03,
+	行 26635: [1;36m(EngineCore_DP0 pid=51927)[0;0m           5.4443e-02, -1.7480e-01],
+	行 26636: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 2.5146e-02,  9.3460e-04, -3.8574e-02,  ...,  2.3071e-02,
+	行 26637: [1;36m(EngineCore_DP0 pid=51927)[0;0m           1.0205e-01, -2.4707e-01],
+	行 26638: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 26639: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-2.4048e-02, -2.5513e-02,  5.8350e-02,  ...,  3.5553e-03,
+	行 26640: [1;36m(EngineCore_DP0 pid=51927)[0;0m           8.2031e-02,  4.1260e-02],
+	行 26641: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-2.1362e-02,  4.6539e-04, -7.5989e-03,  ...,  2.4872e-03,
+	行 26642: [1;36m(EngineCore_DP0 pid=51927)[0;0m           3.6621e-02,  3.0884e-02],
+	行 26643: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 1.5259e-02, -4.4922e-02,  3.9795e-02,  ...,  2.6245e-02,
+	行 26644: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -4.4922e-02, -1.0352e-01]], device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([9, 7168])
+	行 26645: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1012] jcz deepseekv2 layer_idx:5 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0x7f59d8b00750>, afd_tokens_lens=[9], num_of_stages=1) hidden_states:torch.Size([9, 7168])
+	行 26646: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1014] jcz deepseekv2 layer_idx:5 start_loc:[0] start_idx:0 end_idx:9 stage_idx:0
+	行 26767: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 5, hidden_states_1: tensor([[ 8.0872e-04, -8.5449e-03,  5.1270e-03,  ...,  3.6774e-03,
+	行 26768: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -3.3417e-03,  3.9978e-03],
+	行 26769: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-5.6839e-04, -4.6692e-03,  9.3079e-04,  ..., -1.1841e-02,
+	行 26770: [1;36m(EngineCore_DP0 pid=51927)[0;0m           4.9744e-03, -9.0027e-04],
+	行 26771: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-1.2040e-05, -9.9945e-04,  9.4604e-03,  ..., -2.6978e-02,
+	行 26772: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -5.0964e-03, -1.7212e-02],
+	行 26773: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 26774: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-1.3962e-03, -4.1389e-04, -1.1597e-03,  ..., -4.9591e-04,
+	行 26775: [1;36m(EngineCore_DP0 pid=51927)[0;0m           6.6376e-04, -2.5177e-04],
+	行 26776: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-6.0120e-03, -6.5308e-03,  1.0071e-02,  ..., -5.0659e-03,
+	行 26777: [1;36m(EngineCore_DP0 pid=51927)[0;0m           4.3945e-03,  8.5354e-05],
+	行 26778: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 9.2773e-03, -4.6997e-03,  3.9062e-03,  ..., -7.7515e-03,
+	行 26779: [1;36m(EngineCore_DP0 pid=51927)[0;0m           9.0942e-03, -8.9111e-03]], device='npu:0', dtype=torch.bfloat16)
+	行 27040: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 5, hidden_states_2: tensor([[ 0.0304, -0.0294,  0.0354,  ..., -0.0265, -0.0476,  0.0659],
+	行 27041: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0552,  0.0596,  0.0006,  ..., -0.0157,  0.0771, -0.1377],
+	行 27042: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0339, -0.0040, -0.0366,  ...,  0.0102,  0.0879, -0.2559],
+	行 27043: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 27044: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0170, -0.0513,  0.0757,  ...,  0.0068,  0.0850,  0.1226],
+	行 27045: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0430, -0.0786,  0.0317,  ..., -0.0018,  0.0498,  0.0742],
+	行 27046: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0461, -0.0957,  0.0391,  ...,  0.0187, -0.0254, -0.0923]],
+	行 27047: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 27058: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg send_attn_output layer_idx: 5, hidden_states: tensor([[ 0.0304, -0.0294,  0.0354,  ..., -0.0265, -0.0476,  0.0659],
+	行 27059: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0552,  0.0596,  0.0006,  ..., -0.0157,  0.0771, -0.1377],
+	行 27060: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0339, -0.0040, -0.0366,  ...,  0.0102,  0.0879, -0.2559],
+	行 27061: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 27062: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0170, -0.0513,  0.0757,  ...,  0.0068,  0.0850,  0.1226],
+	行 27063: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0430, -0.0786,  0.0317,  ..., -0.0018,  0.0498,  0.0742],
+	行 27064: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0461, -0.0957,  0.0391,  ...,  0.0187, -0.0254, -0.0923]],
+	行 27065: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([9, 7168])
+	行 27066: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1012] jcz deepseekv2 layer_idx:6 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0x7f59d8b00750>, afd_tokens_lens=[9], num_of_stages=1) hidden_states:torch.Size([9, 7168])
+	行 27067: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1014] jcz deepseekv2 layer_idx:6 start_loc:[0] start_idx:0 end_idx:9 stage_idx:0
+	行 27188: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 6, hidden_states_1: tensor([[-4.5471e-03, -2.0905e-03,  1.3885e-03,  ..., -8.4839e-03,
+	行 27189: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -2.8839e-03, -4.1199e-03],
+	行 27190: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-3.3722e-03, -2.5482e-03, -1.5411e-03,  ...,  4.0283e-03,
+	行 27191: [1;36m(EngineCore_DP0 pid=51927)[0;0m           6.2866e-03, -7.8201e-04],
+	行 27192: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 1.0376e-02,  1.2817e-02,  1.2451e-02,  ...,  3.1738e-02,
+	行 27193: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -3.7354e-02, -1.7334e-02],
+	行 27194: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 27195: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 4.6082e-03,  1.5030e-03, -6.2256e-03,  ..., -7.9956e-03,
+	行 27196: [1;36m(EngineCore_DP0 pid=51927)[0;0m           9.2163e-03, -1.1902e-02],
+	行 27197: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 4.1485e-05, -6.6528e-03, -5.7068e-03,  ...,  1.4877e-04,
+	行 27198: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -6.4392e-03, -6.4392e-03],
+	行 27199: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 6.9275e-03,  4.2725e-03,  1.0986e-02,  ..., -1.7334e-02,
+	行 27200: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -8.7891e-03, -9.7656e-03]], device='npu:0', dtype=torch.bfloat16)
+	行 27461: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 6, hidden_states_2: tensor([[ 0.0664, -0.0938,  0.0299,  ..., -0.0430, -0.1206,  0.0356],
+	行 27462: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0693, -0.0055, -0.0352,  ..., -0.0115,  0.1104, -0.1582],
+	行 27463: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0776,  0.0171, -0.0630,  ...,  0.0288,  0.0203, -0.2793],
+	行 27464: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 27465: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0688, -0.0732,  0.0933,  ...,  0.0028,  0.0771,  0.1147],
+	行 27466: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0747, -0.1748, -0.0317,  ...,  0.0084, -0.0947,  0.0425],
+	行 27467: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0962, -0.1377,  0.0723,  ...,  0.0190, -0.1406, -0.1689]],
+	行 27468: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 27479: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg send_attn_output layer_idx: 6, hidden_states: tensor([[ 0.0664, -0.0938,  0.0299,  ..., -0.0430, -0.1206,  0.0356],
+	行 27480: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0693, -0.0055, -0.0352,  ..., -0.0115,  0.1104, -0.1582],
+	行 27481: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0776,  0.0171, -0.0630,  ...,  0.0288,  0.0203, -0.2793],
+	行 27482: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 27483: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0688, -0.0732,  0.0933,  ...,  0.0028,  0.0771,  0.1147],
+	行 27484: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0747, -0.1748, -0.0317,  ...,  0.0084, -0.0947,  0.0425],
+	行 27485: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0962, -0.1377,  0.0723,  ...,  0.0190, -0.1406, -0.1689]],
+	行 27486: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([9, 7168])
+	行 27487: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1012] jcz deepseekv2 layer_idx:7 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0x7f59d8b00750>, afd_tokens_lens=[9], num_of_stages=1) hidden_states:torch.Size([9, 7168])
+	行 27488: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1014] jcz deepseekv2 layer_idx:7 start_loc:[0] start_idx:0 end_idx:9 stage_idx:0
+	行 27601: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 7, hidden_states_1: tensor([[ 0.0432, -0.1230,  0.1021,  ...,  0.1621,  0.0542, -0.0046],
+	行 27602: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0074,  0.0054,  0.0247,  ..., -0.0067, -0.0067,  0.0022],
+	行 27603: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0052, -0.0097,  0.0309,  ..., -0.0219, -0.0060, -0.0090],
+	行 27604: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 27605: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0004, -0.0046,  0.0050,  ...,  0.0192,  0.0155,  0.0132],
+	行 27606: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0107,  0.0126, -0.0188,  ..., -0.0200, -0.0150, -0.0101],
+	行 27607: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0121,  0.0157,  0.0074,  ..., -0.0267,  0.0118,  0.0148]],
+	行 27608: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 27877: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 7, hidden_states_2: tensor([[ 0.0503, -0.1250,  0.0796,  ...,  0.0243,  0.0239,  0.0011],
+	行 27878: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0033,  0.0040,  0.0125,  ..., -0.0210,  0.0850, -0.1191],
+	行 27879: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0334, -0.0040, -0.0126,  ...,  0.0347,  0.0474, -0.2656],
+	行 27880: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 27881: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1094, -0.1250,  0.0923,  ...,  0.0266,  0.1147,  0.2539],
+	行 27882: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1621, -0.1206, -0.1260,  ..., -0.0076, -0.1465, -0.0074],
+	行 27883: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0737, -0.1011,  0.0962,  ...,  0.0159, -0.0771, -0.0923]],
+	行 27884: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 27895: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg send_attn_output layer_idx: 7, hidden_states: tensor([[ 0.0503, -0.1250,  0.0796,  ...,  0.0243,  0.0239,  0.0011],
+	行 27896: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0033,  0.0040,  0.0125,  ..., -0.0210,  0.0850, -0.1191],
+	行 27897: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0334, -0.0040, -0.0126,  ...,  0.0347,  0.0474, -0.2656],
+	行 27898: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 27899: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1094, -0.1250,  0.0923,  ...,  0.0266,  0.1147,  0.2539],
+	行 27900: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1621, -0.1206, -0.1260,  ..., -0.0076, -0.1465, -0.0074],
+	行 27901: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0737, -0.1011,  0.0962,  ...,  0.0159, -0.0771, -0.0923]],
+	行 27902: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([9, 7168])
+	行 27903: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1012] jcz deepseekv2 layer_idx:8 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0x7f59d8b00750>, afd_tokens_lens=[9], num_of_stages=1) hidden_states:torch.Size([9, 7168])
+	行 27904: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1014] jcz deepseekv2 layer_idx:8 start_loc:[0] start_idx:0 end_idx:9 stage_idx:0
+	行 28025: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 8, hidden_states_1: tensor([[ 0.0078, -0.0131,  0.0033,  ..., -0.0046, -0.0093, -0.0237],
+	行 28026: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0068,  0.0175,  0.0176,  ..., -0.0146,  0.0137, -0.0114],
+	行 28027: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0192,  0.0291,  0.0513,  ...,  0.0510, -0.0101, -0.0129],
+	行 28028: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 28029: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0120,  0.0142,  0.0209,  ...,  0.0247,  0.0121, -0.0067],
+	行 28030: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0057, -0.0148,  0.0082,  ...,  0.0068, -0.0133, -0.0195],
+	行 28031: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0054,  0.0029, -0.0120,  ...,  0.0027, -0.0200, -0.0075]],
+	行 28032: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 28292: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 8, hidden_states_2: tensor([[ 0.0654, -0.1484,  0.0977,  ...,  0.0312,  0.0170, -0.0249],
+	行 28293: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0206,  0.0312,  0.0544,  ..., -0.0349,  0.1465, -0.1357],
+	行 28294: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0957,  0.0349,  0.0625,  ...,  0.0791,  0.0038, -0.2539],
+	行 28295: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 28296: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1797, -0.0532,  0.1582,  ...,  0.0703,  0.1128,  0.2852],
+	行 28297: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1108, -0.2100, -0.0835,  ...,  0.0085, -0.2236, -0.0757],
+	行 28298: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0806, -0.0747,  0.0437,  ...,  0.0469, -0.1494, -0.0757]],
+	行 28299: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 28311: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg send_attn_output layer_idx: 8, hidden_states: tensor([[ 0.0654, -0.1484,  0.0977,  ...,  0.0312,  0.0170, -0.0249],
+	行 28312: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0206,  0.0312,  0.0544,  ..., -0.0349,  0.1465, -0.1357],
+	行 28313: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0957,  0.0349,  0.0625,  ...,  0.0791,  0.0038, -0.2539],
+	行 28314: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 28315: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1797, -0.0532,  0.1582,  ...,  0.0703,  0.1128,  0.2852],
+	行 28316: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1108, -0.2100, -0.0835,  ...,  0.0085, -0.2236, -0.0757],
+	行 28317: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0806, -0.0747,  0.0437,  ...,  0.0469, -0.1494, -0.0757]],
+	行 28318: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([9, 7168])
+	行 28319: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1012] jcz deepseekv2 layer_idx:9 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0x7f59d8b00750>, afd_tokens_lens=[9], num_of_stages=1) hidden_states:torch.Size([9, 7168])
+	行 28320: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1014] jcz deepseekv2 layer_idx:9 start_loc:[0] start_idx:0 end_idx:9 stage_idx:0
+	行 28441: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 9, hidden_states_1: tensor([[-6.8359e-01, -4.9316e-02, -8.4766e-01,  ..., -8.0078e-01,
+	行 28442: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -8.3984e-01, -9.4727e-02],
+	行 28443: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-1.4954e-02,  1.4954e-03, -1.7090e-02,  ..., -2.9663e-02,
+	行 28444: [1;36m(EngineCore_DP0 pid=51927)[0;0m           3.7354e-02,  2.8198e-02],
+	行 28445: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 3.6621e-02, -6.3782e-03,  5.1575e-03,  ..., -3.5400e-03,
+	行 28446: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -1.2817e-02, -1.3916e-02],
+	行 28447: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 28448: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-1.7700e-02,  8.5449e-03,  3.2227e-02,  ...,  2.3315e-02,
+	行 28449: [1;36m(EngineCore_DP0 pid=51927)[0;0m           2.1484e-02, -2.4872e-03],
+	行 28450: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-1.5354e-04,  6.7444e-03,  3.3936e-02,  ...,  5.1880e-03,
+	行 28451: [1;36m(EngineCore_DP0 pid=51927)[0;0m          -1.8311e-02, -4.7607e-03],
+	行 28452: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 7.7820e-04,  6.3782e-03,  2.2705e-02,  ..., -1.8799e-02,
+	行 28453: [1;36m(EngineCore_DP0 pid=51927)[0;0m           8.2397e-03,  1.6113e-02]], device='npu:0', dtype=torch.bfloat16)
+	行 28714: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 9, hidden_states_2: tensor([[-0.0327, -0.0103, -0.0334,  ..., -0.0140, -0.0413, -0.0069],
+	行 28715: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0835,  0.0288, -0.0342,  ..., -0.0459,  0.2559, -0.0713],
+	行 28716: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.2061,  0.0098,  0.0133,  ...,  0.1328,  0.0044, -0.3438],
+	行 28717: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 28718: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.3125,  0.0066,  0.2295,  ...,  0.1533,  0.2109,  0.3125],
+	行 28719: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1436, -0.1157,  0.0527,  ...,  0.0381, -0.3281, -0.0708],
+	行 28720: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0417, -0.0037,  0.0347,  ...,  0.0398, -0.1836, -0.0518]],
+	行 28721: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 28732: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg send_attn_output layer_idx: 9, hidden_states: tensor([[-0.0327, -0.0103, -0.0334,  ..., -0.0140, -0.0413, -0.0069],
+	行 28733: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0835,  0.0288, -0.0342,  ..., -0.0459,  0.2559, -0.0713],
+	行 28734: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.2061,  0.0098,  0.0133,  ...,  0.1328,  0.0044, -0.3438],
+	行 28735: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 28736: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.3125,  0.0066,  0.2295,  ...,  0.1533,  0.2109,  0.3125],
+	行 28737: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.1436, -0.1157,  0.0527,  ...,  0.0381, -0.3281, -0.0708],
+	行 28738: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0417, -0.0037,  0.0347,  ...,  0.0398, -0.1836, -0.0518]],
+	行 28739: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16), hidden_states.shape : torch.Size([9, 7168])
+	行 28740: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1012] jcz deepseekv2 layer_idx:10 metadata:AFDMetadata(afd_tokens_start_loc=[0], afd_reqs_start_loc=[0], afd_stage_idx=0, afd_connector=<vllm_ascend.distributed.CAMM2NAFDConnector.CAMM2NAFDConnector object at 0x7f59d8b00750>, afd_tokens_lens=[9], num_of_stages=1) hidden_states:torch.Size([9, 7168])
+	行 28741: [1;36m(EngineCore_DP0 pid=51927)[0;0m INFO 02-11 16:09:06 [deepseek_v2.py:1014] jcz deepseekv2 layer_idx:10 start_loc:[0] start_idx:0 end_idx:9 stage_idx:0
+	行 28854: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 10, hidden_states_1: tensor([[-0.0082, -0.0183,  0.0032,  ..., -0.0013, -0.0095,  0.0044],
+	行 28855: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0066,  0.0359,  0.0070,  ..., -0.0229, -0.0031,  0.0211],
+	行 28856: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0028, -0.0272,  0.0120,  ...,  0.0091, -0.0094, -0.0156],
+	行 28857: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 28858: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0099, -0.0140,  0.0277,  ..., -0.0057,  0.0170,  0.0088],
+	行 28859: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0106,  0.0065, -0.0199,  ...,  0.0157, -0.0101, -0.0131],
+	行 28860: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0311, -0.0175,  0.0176,  ..., -0.0126, -0.0299, -0.0121]],
+	行 28861: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
+	行 29130: [1;36m(EngineCore_DP0 pid=51927)[0;0m ttg m2n_forward layer.layer_idx: 10, hidden_states_2: tensor([[-0.0349, -0.0116, -0.0369,  ..., -0.0166, -0.0447, -0.0069],
+	行 29131: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.0737,  0.1357, -0.0386,  ..., -0.0718,  0.1895, -0.0349],
+	行 29132: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.2285, -0.0049,  0.0334,  ...,  0.1738, -0.0303, -0.3535],
+	行 29133: [1;36m(EngineCore_DP0 pid=51927)[0;0m         ...,
+	行 29134: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.2930, -0.0011,  0.2393,  ...,  0.1895,  0.3145,  0.2891],
+	行 29135: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [-0.2168, -0.0625, -0.0420,  ...,  0.0840, -0.4141, -0.2041],
+	行 29136: [1;36m(EngineCore_DP0 pid=51927)[0;0m         [ 0.0889, -0.0698,  0.0767,  ...,  0.0312, -0.2793, -0.1270]],
+	行 29137: [1;36m(EngineCore_DP0 pid=51927)[0;0m        device='npu:0', dtype=torch.bfloat16)
