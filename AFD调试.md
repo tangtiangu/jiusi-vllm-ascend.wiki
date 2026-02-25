@@ -1,361 +1,99 @@
-09:22:10.688: [jiusi-vllm-ascend] git -c credential.helper= -c core.quotepath=false -c log.showSignature=false fetch origin --recurse-submodules=no --progress --prune
-09:22:10.689: [jiusi-vllm-ascend] git -c credential.helper= -c core.quotepath=false -c log.showSignature=false fetch afd --recurse-submodules=no --progress --prune
-09:22:10.690: [jiusi-vllm-ascend] git -c credential.helper= -c core.quotepath=false -c log.showSignature=false fetch vllm-ascend --recurse-submodules=no --progress --prune
-remote: Enumerating objects: 27, done.        
-remote: Counting objects:   3% (1/26)        
-remote: Counting objects:   7% (2/26)        
-remote: Counting objects:  11% (3/26)        
-remote: Counting objects:  15% (4/26)        
-remote: Counting objects:  19% (5/26)        
-remote: Counting objects:  23% (6/26)        
-remote: Counting objects:  26% (7/26)        
-remote: Counting objects:  30% (8/26)        
-remote: Counting objects:  34% (9/26)        
-remote: Counting objects:  38% (10/26)        
-remote: Counting objects:  42% (11/26)        
-remote: Counting objects:  46% (12/26)        
-remote: Counting objects:  50% (13/26)        
-remote: Counting objects:  53% (14/26)        
-remote: Counting objects:  57% (15/26)        
-remote: Counting objects:  61% (16/26)        
-remote: Counting objects:  65% (17/26)        
-remote: Counting objects:  69% (18/26)        
-remote: Counting objects:  73% (19/26)        
-remote: Counting objects:  76% (20/26)        
-remote: Counting objects:  80% (21/26)        
-remote: Counting objects:  84% (22/26)        
-remote: Counting objects:  88% (23/26)        
-remote: Counting objects:  92% (24/26)        
-remote: Counting objects:  96% (25/26)        
-remote: Counting objects: 100% (26/26)        
-remote: Counting objects: 100% (26/26), done.        
-remote: Compressing objects:   7% (1/13)        
-remote: Compressing objects:  15% (2/13)        
-remote: Compressing objects:  23% (3/13)        
-remote: Compressing objects:  30% (4/13)        
-remote: Compressing objects:  38% (5/13)        
-remote: Compressing objects:  46% (6/13)        
-remote: Compressing objects:  53% (7/13)        
-remote: Compressing objects:  61% (8/13)        
-remote: Compressing objects:  69% (9/13)        
-remote: Compressing objects:  76% (10/13)        
-remote: Compressing objects:  84% (11/13)        
-remote: Compressing objects:  92% (12/13)        
-remote: Compressing objects: 100% (13/13)        
-remote: Compressing objects: 100% (13/13), done.        
-remote: Total 27 (delta 13), reused 17 (delta 13), pack-reused 1 (from 1)        
-From https://github.com/vllm-project/vllm-ascend
-   0331f16a..ee594290  main       -> vllm-ascend/main
-09:23:20.654: [jiusi-vllm-ascend] git -c credential.helper= -c core.quotepath=false -c log.showSignature=false push --progress --porcelain origin refs/heads/afd_v0.13.0_base_22_rebase_2.14:afd_v0.13.0_base_22_rebase_2.14
-Enumerating objects: 1632, done.
-Counting objects:   0% (1/1393)
-Counting objects:   1% (14/1393)
-Counting objects:   2% (28/1393)
-Counting objects:   3% (42/1393)
-Counting objects:   4% (56/1393)
-Counting objects:   5% (70/1393)
-Counting objects:   6% (84/1393)
-Counting objects:   7% (98/1393)
-Counting objects:   8% (112/1393)
-Counting objects:   9% (126/1393)
-Counting objects:  10% (140/1393)
-Counting objects:  11% (154/1393)
-Counting objects:  12% (168/1393)
-Counting objects:  13% (182/1393)
-Counting objects:  14% (196/1393)
-Counting objects:  15% (209/1393)
-Counting objects:  16% (223/1393)
-Counting objects:  17% (237/1393)
-Counting objects:  18% (251/1393)
-Counting objects:  19% (265/1393)
-Counting objects:  20% (279/1393)
-Counting objects:  21% (293/1393)
-Counting objects:  22% (307/1393)
-Counting objects:  23% (321/1393)
-Counting objects:  24% (335/1393)
-Counting objects:  25% (349/1393)
-Counting objects:  26% (363/1393)
-Counting objects:  27% (377/1393)
-Counting objects:  28% (391/1393)
-Counting objects:  29% (404/1393)
-Counting objects:  30% (418/1393)
-Counting objects:  31% (432/1393)
-Counting objects:  32% (446/1393)
-Counting objects:  33% (460/1393)
-Counting objects:  34% (474/1393)
-Counting objects:  35% (488/1393)
-Counting objects:  36% (502/1393)
-Counting objects:  37% (516/1393)
-Counting objects:  38% (530/1393)
-Counting objects:  39% (544/1393)
-Counting objects:  40% (558/1393)
-Counting objects:  41% (572/1393)
-Counting objects:  42% (586/1393)
-Counting objects:  43% (599/1393)
-Counting objects:  44% (613/1393)
-Counting objects:  45% (627/1393)
-Counting objects:  46% (641/1393)
-Counting objects:  47% (655/1393)
-Counting objects:  48% (669/1393)
-Counting objects:  49% (683/1393)
-Counting objects:  50% (697/1393)
-Counting objects:  51% (711/1393)
-Counting objects:  52% (725/1393)
-Counting objects:  53% (739/1393)
-Counting objects:  54% (753/1393)
-Counting objects:  55% (767/1393)
-Counting objects:  56% (781/1393)
-Counting objects:  57% (795/1393)
-Counting objects:  58% (808/1393)
-Counting objects:  59% (822/1393)
-Counting objects:  60% (836/1393)
-Counting objects:  61% (850/1393)
-Counting objects:  62% (864/1393)
-Counting objects:  63% (878/1393)
-Counting objects:  64% (892/1393)
-Counting objects:  65% (906/1393)
-Counting objects:  66% (920/1393)
-Counting objects:  67% (934/1393)
-Counting objects:  68% (948/1393)
-Counting objects:  69% (962/1393)
-Counting objects:  70% (976/1393)
-Counting objects:  71% (990/1393)
-Counting objects:  72% (1003/1393)
-Counting objects:  73% (1017/1393)
-Counting objects:  74% (1031/1393)
-Counting objects:  75% (1045/1393)
-Counting objects:  76% (1059/1393)
-Counting objects:  77% (1073/1393)
-Counting objects:  78% (1087/1393)
-Counting objects:  79% (1101/1393)
-Counting objects:  80% (1115/1393)
-Counting objects:  81% (1129/1393)
-Counting objects:  82% (1143/1393)
-Counting objects:  83% (1157/1393)
-Counting objects:  84% (1171/1393)
-Counting objects:  85% (1185/1393)
-Counting objects:  86% (1198/1393)
-Counting objects:  87% (1212/1393)
-Counting objects:  88% (1226/1393)
-Counting objects:  89% (1240/1393)
-Counting objects:  90% (1254/1393)
-Counting objects:  91% (1268/1393)
-Counting objects:  92% (1282/1393)
-Counting objects:  93% (1296/1393)
-Counting objects:  94% (1310/1393)
-Counting objects:  95% (1324/1393)
-Counting objects:  96% (1338/1393)
-Counting objects:  97% (1352/1393)
-Counting objects:  98% (1366/1393)
-Counting objects:  99% (1380/1393)
-Counting objects: 100% (1393/1393)
-Counting objects: 100% (1393/1393), done.
-Delta compression using up to 16 threads
-Compressing objects:   0% (1/1031)
-Compressing objects:   1% (11/1031)
-Compressing objects:   2% (21/1031)
-Compressing objects:   3% (31/1031)
-Compressing objects:   4% (42/1031)
-Compressing objects:   5% (52/1031)
-Compressing objects:   6% (62/1031)
-Compressing objects:   7% (73/1031)
-Compressing objects:   8% (83/1031)
-Compressing objects:   9% (93/1031)
-Compressing objects:  10% (104/1031)
-Compressing objects:  11% (114/1031)
-Compressing objects:  12% (124/1031)
-Compressing objects:  13% (135/1031)
-Compressing objects:  14% (145/1031)
-Compressing objects:  15% (155/1031)
-Compressing objects:  16% (165/1031)
-Compressing objects:  17% (176/1031)
-Compressing objects:  18% (186/1031)
-Compressing objects:  19% (196/1031)
-Compressing objects:  20% (207/1031)
-Compressing objects:  21% (217/1031)
-Compressing objects:  22% (227/1031)
-Compressing objects:  23% (238/1031)
-Compressing objects:  24% (248/1031)
-Compressing objects:  25% (258/1031)
-Compressing objects:  26% (269/1031)
-Compressing objects:  27% (279/1031)
-Compressing objects:  28% (289/1031)
-Compressing objects:  29% (299/1031)
-Compressing objects:  30% (310/1031)
-Compressing objects:  31% (320/1031)
-Compressing objects:  32% (330/1031)
-Compressing objects:  33% (341/1031)
-Compressing objects:  34% (351/1031)
-Compressing objects:  35% (361/1031)
-Compressing objects:  36% (372/1031)
-Compressing objects:  37% (382/1031)
-Compressing objects:  38% (392/1031)
-Compressing objects:  39% (403/1031)
-Compressing objects:  40% (413/1031)
-Compressing objects:  41% (423/1031)
-Compressing objects:  42% (434/1031)
-Compressing objects:  43% (444/1031)
-Compressing objects:  44% (454/1031)
-Compressing objects:  45% (464/1031)
-Compressing objects:  46% (475/1031)
-Compressing objects:  47% (485/1031)
-Compressing objects:  48% (495/1031)
-Compressing objects:  49% (506/1031)
-Compressing objects:  50% (516/1031)
-Compressing objects:  51% (526/1031)
-Compressing objects:  52% (537/1031)
-Compressing objects:  53% (547/1031)
-Compressing objects:  54% (557/1031)
-Compressing objects:  55% (568/1031)
-Compressing objects:  56% (578/1031)
-Compressing objects:  57% (588/1031)
-Compressing objects:  58% (598/1031)
-Compressing objects:  59% (609/1031)
-Compressing objects:  60% (619/1031)
-Compressing objects:  61% (629/1031)
-Compressing objects:  62% (640/1031)
-Compressing objects:  63% (650/1031)
-Compressing objects:  64% (660/1031)
-Compressing objects:  65% (671/1031)
-Compressing objects:  66% (681/1031)
-Compressing objects:  67% (691/1031)
-Compressing objects:  68% (702/1031)
-Compressing objects:  69% (712/1031)
-Compressing objects:  70% (722/1031)
-Compressing objects:  71% (733/1031)
-Compressing objects:  72% (743/1031)
-Compressing objects:  73% (753/1031)
-Compressing objects:  74% (763/1031)
-Compressing objects:  75% (774/1031)
-Compressing objects:  76% (784/1031)
-Compressing objects:  77% (794/1031)
-Compressing objects:  78% (805/1031)
-Compressing objects:  79% (815/1031)
-Compressing objects:  80% (825/1031)
-Compressing objects:  81% (836/1031)
-Compressing objects:  82% (846/1031)
-Compressing objects:  83% (856/1031)
-Compressing objects:  84% (867/1031)
-Compressing objects:  85% (877/1031)
-Compressing objects:  86% (887/1031)
-Compressing objects:  87% (897/1031)
-Compressing objects:  88% (908/1031)
-Compressing objects:  89% (918/1031)
-Compressing objects:  90% (928/1031)
-Compressing objects:  91% (939/1031)
-Compressing objects:  92% (949/1031)
-Compressing objects:  93% (959/1031)
-Compressing objects:  94% (970/1031)
-Compressing objects:  95% (980/1031)
-Compressing objects:  96% (990/1031)
-Compressing objects:  97% (1001/1031)
-Compressing objects:  98% (1011/1031)
-Compressing objects:  99% (1021/1031)
-Compressing objects: 100% (1031/1031)
-Compressing objects: 100% (1031/1031), done.
-Writing objects:   0% (1/1112)
-Writing objects:   1% (12/1112)
-Writing objects:   2% (23/1112)
-Writing objects:   3% (34/1112)
-Writing objects:   4% (45/1112)
-Writing objects:   5% (56/1112)
-Writing objects:   6% (67/1112)
-Writing objects:   7% (78/1112)
-Writing objects:   8% (89/1112)
-Writing objects:   9% (101/1112)
-Writing objects:  10% (112/1112)
-Writing objects:  11% (123/1112)
-Writing objects:  12% (134/1112)
-Writing objects:  13% (145/1112)
-Writing objects:  14% (156/1112)
-Writing objects:  15% (167/1112)
-Writing objects:  16% (178/1112)
-Writing objects:  17% (190/1112)
-Writing objects:  18% (201/1112)
-Writing objects:  19% (212/1112)
-Writing objects:  20% (223/1112)
-Writing objects:  21% (234/1112)
-Writing objects:  22% (245/1112)
-Writing objects:  23% (256/1112)
-Writing objects:  24% (267/1112)
-Writing objects:  25% (278/1112)
-Writing objects:  26% (290/1112)
-Writing objects:  27% (301/1112)
-Writing objects:  28% (312/1112)
-Writing objects:  29% (323/1112)
-Writing objects:  30% (334/1112)
-Writing objects:  31% (345/1112)
-Writing objects:  32% (356/1112)
-Writing objects:  33% (367/1112)
-Writing objects:  34% (379/1112)
-Writing objects:  35% (390/1112)
-Writing objects:  36% (401/1112)
-Writing objects:  37% (412/1112)
-Writing objects:  38% (423/1112)
-Writing objects:  39% (434/1112)
-Writing objects:  40% (445/1112)
-Writing objects:  41% (456/1112)
-Writing objects:  42% (468/1112)
-Writing objects:  43% (479/1112)
-Writing objects:  44% (490/1112)
-Writing objects:  45% (501/1112)
-Writing objects:  46% (512/1112)
-Writing objects:  47% (523/1112)
-Writing objects:  48% (534/1112)
-Writing objects:  49% (545/1112)
-Writing objects:  50% (556/1112)
-Writing objects:  51% (568/1112)
-Writing objects:  52% (579/1112)
-Writing objects:  53% (590/1112)
-Writing objects:  54% (601/1112)
-Writing objects:  55% (612/1112)
-Writing objects:  56% (623/1112)
-Writing objects:  57% (634/1112)
-Writing objects:  58% (645/1112)
-Writing objects:  59% (657/1112)
-Writing objects:  60% (668/1112)
-Writing objects:  61% (679/1112)
-Writing objects:  62% (690/1112)
-Writing objects:  63% (701/1112)
-Writing objects:  64% (712/1112)
-Writing objects:  65% (723/1112)
-Writing objects:  66% (734/1112)
-Writing objects:  67% (746/1112)
-Writing objects:  68% (757/1112)
-Writing objects:  69% (768/1112)
-Writing objects:  70% (779/1112)
-Writing objects:  71% (790/1112)
-Writing objects:  72% (801/1112)
-Writing objects:  73% (812/1112)
-Writing objects:  74% (823/1112)
-Writing objects:  75% (834/1112)
-Writing objects:  76% (846/1112)
-Writing objects:  77% (857/1112)
-Writing objects:  78% (868/1112)
-Writing objects:  79% (879/1112)
-Writing objects:  80% (890/1112)
-Writing objects:  81% (901/1112)
-Writing objects:  82% (912/1112)
-Writing objects:  83% (923/1112)
-Writing objects:  84% (935/1112)
-Writing objects:  85% (946/1112)
-Writing objects:  86% (957/1112)
-Writing objects:  87% (968/1112)
-Writing objects:  88% (979/1112)
-Writing objects:  89% (990/1112)
-Writing objects:  90% (1001/1112)
-Writing objects:  91% (1012/1112)
-Writing objects:  92% (1024/1112)
-Writing objects:  93% (1035/1112)
-Writing objects:  94% (1046/1112)
-Writing objects:  95% (1057/1112)
-Writing objects:  96% (1068/1112)
-Writing objects:  97% (1079/1112)
-Writing objects:  98% (1090/1112)
-Writing objects:  99% (1101/1112)
-Writing objects: 100% (1112/1112)
-Writing objects: 100% (1112/1112), 685.76 KiB | 7.00 MiB/s, done.
-Total 1112 (delta 827), reused 168 (delta 75), pack-reused 0
-error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403
-send-pack: unexpected disconnect while reading sideband packet
-fatal: the remote end hung up unexpectedly
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68] EngineCore failed to start.
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68] Traceback (most recent call last):
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     super().__init__(
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 102, in __init__
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     self._init_executor()
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     self.driver_worker.load_model()
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     self.model_runner.load_model()
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2636, in load_model
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     self.model = get_model(vllm_config=self.vllm_config)
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     self.load_weights(model, model_config)
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/default_loader.py", line 305, in load_weights
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/patch/worker/patch_deepseekv3.py", line 183, in load_weights
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     num_redundant_experts=self.num_redundant_experts,
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1962, in __getattr__
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68]     raise AttributeError(
+(EngineCore_DP0 pid=1281) ERROR 02-25 14:55:16 [patch_core.py:68] AttributeError: 'DeepseekV2ForCausalLM' object has no attribute 'num_redundant_experts'
+(EngineCore_DP0 pid=1281) Process EngineCore_DP0:
+(EngineCore_DP0 pid=1281) Traceback (most recent call last):
+(EngineCore_DP0 pid=1281)   File "/usr/local/python3.11.13/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP0 pid=1281)     self.run()
+(EngineCore_DP0 pid=1281)   File "/usr/local/python3.11.13/lib/python3.11/multiprocessing/process.py", line 108, in run
+(EngineCore_DP0 pid=1281)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
+(EngineCore_DP0 pid=1281)     raise e
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 55, in run_engine_core
+(EngineCore_DP0 pid=1281)     engine_core = DPEngineCoreProc(*args, **kwargs)
+(EngineCore_DP0 pid=1281)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 1181, in __init__
+(EngineCore_DP0 pid=1281)     super().__init__(
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 642, in __init__
+(EngineCore_DP0 pid=1281)     super().__init__(
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/engine/core.py", line 102, in __init__
+(EngineCore_DP0 pid=1281)     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP0 pid=1281)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/abstract.py", line 101, in __init__
+(EngineCore_DP0 pid=1281)     self._init_executor()
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP0 pid=1281)     self.driver_worker.load_model()
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 459, in load_model
+(EngineCore_DP0 pid=1281)     self.model_runner.load_model()
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 2636, in load_model
+(EngineCore_DP0 pid=1281)     self.model = get_model(vllm_config=self.vllm_config)
+(EngineCore_DP0 pid=1281)                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
+(EngineCore_DP0 pid=1281)     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
+(EngineCore_DP0 pid=1281)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore_DP0 pid=1281)     self.load_weights(model, model_config)
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm/vllm/model_executor/model_loader/default_loader.py", line 305, in load_weights
+(EngineCore_DP0 pid=1281)     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))
+(EngineCore_DP0 pid=1281)                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281)   File "/home/ttg/sources/jiusi-vllm-ascend/vllm_ascend/patch/worker/patch_deepseekv3.py", line 183, in load_weights
+(EngineCore_DP0 pid=1281)     num_redundant_experts=self.num_redundant_experts,
+(EngineCore_DP0 pid=1281)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=1281)   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1962, in __getattr__
+(EngineCore_DP0 pid=1281)     raise AttributeError(
+(EngineCore_DP0 pid=1281) AttributeError: 'DeepseekV2ForCausalLM' object has no attribute 'num_redundant_experts'
+
+启动命令：
+ASCEND_RT_VISIBLE_DEVICES=12,13 vllm serve /home/ttg/DeepSeek-V2-Lite \
+	--data-parallel-size 2 \
+    --enable_expert_parallel \
+    --max_num_batched_tokens 20 \
+    --max_num_seqs 20 \
+	--port 8008 \
+    --enforce-eager \
+    --max-model-len 4096 \
+    --afd-config '{"afd_connector":"camm2nconnector", "afd_role": "attention", "num_afd_stages":"1","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/ttg/log/v13_attn_eager_cam.log
+
+
+
+$ FFN
+ASCEND_RT_VISIBLE_DEVICES=14,15 python -m vllm.entrypoints.afd_ffn_server /home/ttg/DeepSeek-V2-Lite \
+	--tensor-parallel-size 2 \
+    --enable_expert_parallel \
+    --max_num_batched_tokens 20 \
+    --max_num_seqs 20 \
+    --max-model-len 4096 \
+    --enforce-eager \
+    --afd-config '{"afd_connector":"camm2nconnector", "num_afd_stages":"1", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/ttg/log/v13_ffn_eager_cam.log
