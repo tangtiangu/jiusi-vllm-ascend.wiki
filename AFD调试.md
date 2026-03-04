@@ -274,3 +274,27 @@ handler:0x5598dcd4e040
 (Worker_TP1_EP1 pid=2931) ttg send_ffn_output k: 10, totalExpertNum: 66
 (Worker_TP1_EP1 pid=2931) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
 
+拉起命令：
+ASCEND_RT_VISIBLE_DEVICES=4,5 vllm serve /home/ttg/DeepSeek-V2-Lite \
+	--data-parallel-size 2 \
+    --enable_expert_parallel \
+    --max_num_batched_tokens 20 \
+    --max_num_seqs 20 \
+	--port 8008 \
+    --enforce-eager \
+    --max-model-len 4096 \
+	--additional-config '{"mix_placement": "True", "expert_map_path": "/home/ttg/scripts/expert_map2_mix_dsv2_lite.json"}' \
+    --afd-config '{"afd_connector":"camm2nconnector", "afd_role": "attention", "num_afd_stages":"1","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/ttg/log/v13_attn_eager_cam.log
+
+
+
+$ FFN
+ASCEND_RT_VISIBLE_DEVICES=6,7 python -m vllm.entrypoints.afd_ffn_server /home/ttg/DeepSeek-V2-Lite \
+	--tensor-parallel-size 2 \
+    --enable_expert_parallel \
+    --max_num_batched_tokens 20 \
+    --max_num_seqs 20 \
+    --max-model-len 4096 \
+    --enforce-eager \
+	--additional-config '{"mix_placement": "True", "expert_map_path": "/home/ttg/scripts/expert_map2_mix_dsv2_lite.json"}' \
+    --afd-config '{"afd_connector":"camm2nconnector", "num_afd_stages":"1", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/ttg/log/v13_ffn_eager_cam.log
