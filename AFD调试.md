@@ -1,90 +1,276 @@
-def generate_expert_map(global_expert_num, world_size, num_moe_layers, num_of_redundant_expert=0):
-    """
-    Generate expert mapping table for MoE layers with redundant experts support.
+A侧日志：
+(EngineCore_DP1 pid=2723) INFO 03-04 16:52:52 [model_runner_v1.py:2650] Loading model weights took 1.7700 GB
+(EngineCore_DP0 pid=2722) INFO 03-04 16:52:52 [model_runner_v1.py:2650] Loading model weights took 1.7700 GB
+(EngineCore_DP0 pid=2722) INFO 03-04 16:52:53 [model_runner_v1.py:2408] dummy_run: should_ubatch is False, ubatch_slices: None
+(EngineCore_DP0 pid=2722) INFO 03-04 16:52:53 [model_runner_v1.py:2411] afd_connector.rank in dummy_run is 2
+(EngineCore_DP1 pid=2723) INFO 03-04 16:52:53 [model_runner_v1.py:2408] dummy_run: should_ubatch is False, ubatch_slices: None
+(EngineCore_DP1 pid=2723) INFO 03-04 16:52:53 [model_runner_v1.py:2411] afd_connector.rank in dummy_run is 3
+(EngineCore_DP0 pid=2722) INFO 03-04 16:52:54 [model_runner_v1.py:2413] afd_connector.rank in dummy_run is 2, should_ubatch in dummy_run  i
+s False
+(EngineCore_DP0 pid=2722) INFO 03-04 16:52:54 [model_runner_v1.py:2537] num_tokens is 20,num_tokens_across_dp is tensor([20, 20], dtype=tor
+ch.int32)
+(EngineCore_DP1 pid=2723) INFO 03-04 16:52:54 [model_runner_v1.py:2413] afd_connector.rank in dummy_run is 3, should_ubatch in dummy_run  i
+s False
+(EngineCore_DP1 pid=2723) INFO 03-04 16:52:54 [model_runner_v1.py:2537] num_tokens is 20,num_tokens_across_dp is tensor([20, 20], dtype=tor
+ch.int32)
+(EngineCore_DP0 pid=2722) INFO 03-04 16:52:55 [deepseek_v2.py:1583] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0] stage_idx:0, hidden_s
+tates:torch.Size([20, 2048])
+(EngineCore_DP0 pid=2722) ttg select_experts mix_placement: True, num_logical_experts: 64, num_shared_experts: 2, global_num_experts: 66
+(EngineCore_DP0 pid=2722) ttg start select_experts, mix_placement:  True， num_shared_experts: 2, global_num_experts: 66
+(EngineCore_DP0 pid=2722) ttg finish select_experts
+(EngineCore_DP0 pid=2722) ttg A finish select_experts
+(EngineCore_DP0 pid=2722) ttg A finish compute_attn_output
+(EngineCore_DP0 pid=2722) ttg compute_attn_output topk_weights.shape: torch.Size([20, 10]), topk_ids.shape: torch.Size([20, 10]), topk_ids:
+ tensor([[ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP0 pid=2722)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65]], device='npu:0',
+(EngineCore_DP0 pid=2722)        dtype=torch.int32)
+(EngineCore_DP0 pid=2722) ttg finish create_attention_metadata
+(EngineCore_DP0 pid=2722) ttg finish configure_metadata
+****************GetOpApiLibHandler****************
+name:libcust_opapi.so
+handler:0x555e690e56b0
+(EngineCore_DP0 pid=2722) ttg send_attn_output k: 10, totalExpertNum: 66
+(EngineCore_DP0 pid=2722) ttg finish send_attn_output
+(EngineCore_DP0 pid=2722) INFO 03-04 16:52:55 [deepseek_v2.py:1583] forward_m2n deepseek_v2 layer_idx:2 start_loc:[0] stage_idx:0, hidden_s
+tates:torch.Size([20, 2048])
+(EngineCore_DP0 pid=2722) ttg select_experts mix_placement: True, num_logical_experts: 64, num_shared_experts: 2, global_num_experts: 66
+(EngineCore_DP0 pid=2722) ttg start select_experts, mix_placement:  True， num_shared_experts: 2, global_num_experts: 66
+(EngineCore_DP0 pid=2722) ttg finish select_experts
+(EngineCore_DP0 pid=2722) ttg A finish select_experts
+(EngineCore_DP0 pid=2722) ttg A finish compute_attn_output
+(EngineCore_DP1 pid=2723) INFO 03-04 16:52:55 [deepseek_v2.py:1583] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0] stage_idx:0, hidden_s
+tates:torch.Size([20, 2048])
+(EngineCore_DP1 pid=2723) ttg select_experts mix_placement: True, num_logical_experts: 64, num_shared_experts: 2, global_num_experts: 66
+(EngineCore_DP1 pid=2723) ttg start select_experts, mix_placement:  True， num_shared_experts: 2, global_num_experts: 66
+(EngineCore_DP1 pid=2723) ttg finish select_experts
+(EngineCore_DP1 pid=2723) ttg A finish select_experts
+(EngineCore_DP1 pid=2723) ttg A finish compute_attn_output
+(EngineCore_DP1 pid=2723) ttg compute_attn_output topk_weights.shape: torch.Size([20, 10]), topk_ids.shape: torch.Size([20, 10]), topk_ids:
+ tensor([[ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65],
+(EngineCore_DP1 pid=2723)         [ 4, 26, 25, 56, 55, 57, 24, 13, 64, 65]], device='npu:0',
+(EngineCore_DP1 pid=2723)        dtype=torch.int32)
+(EngineCore_DP1 pid=2723) ttg finish create_attention_metadata
+(EngineCore_DP1 pid=2723) ttg finish configure_metadata
+****************GetOpApiLibHandler****************
+name:libcust_opapi.so
+handler:0x55a408715d70
+(EngineCore_DP1 pid=2723) ttg send_attn_output k: 10, totalExpertNum: 66
+(EngineCore_DP1 pid=2723) ttg finish send_attn_output
+(EngineCore_DP1 pid=2723) INFO 03-04 16:52:55 [deepseek_v2.py:1583] forward_m2n deepseek_v2 layer_idx:2 start_loc:[0] stage_idx:0, hidden_s
+tates:torch.Size([20, 2048])
+(EngineCore_DP1 pid=2723) ttg select_experts mix_placement: True, num_logical_experts: 64, num_shared_experts: 2, global_num_experts: 66
+(EngineCore_DP1 pid=2723) ttg start select_experts, mix_placement:  True， num_shared_experts: 2, global_num_experts: 66
+(EngineCore_DP1 pid=2723) ttg finish select_experts
+(EngineCore_DP1 pid=2723) ttg A finish select_experts
+(EngineCore_DP1 pid=2723) ttg A finish compute_attn_output
 
-    Args:
-        global_expert_num (int): Total global experts count
-        world_size (int): Number of devices/processes
-        num_moe_layers (int): Number of MoE layers
-        num_of_redundant_expert (int, optional): Total redundant experts count. Defaults to 0.
+F侧日志：
+(Worker_TP0_EP0 pid=2928) INFO 03-04 16:52:54 [worker.py:311] FFN worker loop started
+(Worker_TP1_EP1 pid=2931) INFO 03-04 16:52:54 [worker.py:326] FFN server loop started in worker
+(Worker_TP0_EP0 pid=2928) INFO 03-04 16:52:54 [worker.py:326] FFN server loop started in worker
+(Worker_TP0_EP0 pid=2928) ffn_forward,is_ubatch is False
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+****************GetOpApiLibHandler****************
+name:libcust_opapi.so
+handler:0x5598dcd46cc0
+(Worker_TP1_EP1 pid=2931) ffn_forward,is_ubatch is False
+(Worker_TP1_EP1 pid=2931) ttg create_recv_metadata k: 10
+(Worker_TP1_EP1 pid=2931) ttg recv_attn_output k: 10, totalExpertNum: 66
+****************GetOpApiLibHandler****************
+name:libcust_opapi.so
+handler:0x5598dcd4e040
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 1, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 1,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 2, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 2,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 3, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 3,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 4, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 4,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 5, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 5,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 6, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 6,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 7, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 7,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 8, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 8,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 9, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+省略。。。。
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 24,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 25, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 25,ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg create_recv_metadata k: 10
+(Worker_TP0_EP0 pid=2928) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0
+(Worker_TP0_EP0 pid=2928) ttg finish recv hidden_states
+(Worker_TP0_EP0 pid=2928) ttg finish recv dynamic_scales
+(Worker_TP0_EP0 pid=2928) ttg finish recv x_active_mask
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg finish create afd_metadata
+(Worker_TP0_EP0 pid=2928) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP0_EP0 pid=2928) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP0_EP0 pid=2928) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
+(Worker_TP1_EP1 pid=2931) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP1_EP1 pid=2931) cam send_ffn_output success ,layer id is 24,ubatch_idx is 0
+(Worker_TP1_EP1 pid=2931) ttg create_recv_metadata k: 10
+(Worker_TP1_EP1 pid=2931) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP1_EP1 pid=2931) camm2nconnector recv_attn_output success ,layer id is 25, ubatch_idx is 0
+(Worker_TP1_EP1 pid=2931) ttg finish recv hidden_states
+(Worker_TP1_EP1 pid=2931) ttg finish recv dynamic_scales
+(Worker_TP1_EP1 pid=2931) ttg finish recv x_active_mask
+(Worker_TP1_EP1 pid=2931) ttg finish create afd_metadata
+(Worker_TP1_EP1 pid=2931) ttg finish create afd_metadata
+(Worker_TP1_EP1 pid=2931) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP1_EP1 pid=2931) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP1_EP1 pid=2931) cam send_ffn_output success ,layer id is 25,ubatch_idx is 0
+(Worker_TP1_EP1 pid=2931) ttg create_recv_metadata k: 10
+(Worker_TP1_EP1 pid=2931) ttg recv_attn_output k: 10, totalExpertNum: 66
+(Worker_TP1_EP1 pid=2931) camm2nconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0
+(Worker_TP1_EP1 pid=2931) ttg finish recv hidden_states
+(Worker_TP1_EP1 pid=2931) ttg finish recv dynamic_scales
+(Worker_TP1_EP1 pid=2931) ttg finish recv x_active_mask
+(Worker_TP1_EP1 pid=2931) ttg finish create afd_metadata
+(Worker_TP1_EP1 pid=2931) ttg finish create afd_metadata
+(Worker_TP1_EP1 pid=2931) ttg afd_m2n_ffn_compute w1.shape: torch.Size([33, 2048, 2816]), w2.shape: torch.Size([33
+, 1408, 2048])
+(Worker_TP1_EP1 pid=2931) ttg send_ffn_output k: 10, totalExpertNum: 66
+(Worker_TP1_EP1 pid=2931) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
 
-    Returns:
-        dict: Structured expert mapping table, including layer/device/expert mapping relations
-    """
-    base_experts = global_expert_num // world_size
-    redundant_experts = num_of_redundant_expert // world_size
-    remainder = global_expert_num % world_size
-    local_num_experts = base_experts + remainder + redundant_experts
-
-    expert_map_tensor = torch.full(
-        (num_moe_layers, world_size, global_expert_num),
-        -1,
-        dtype=torch.int32
-    )
-
-    for device_id in range(world_size):
-        local_ids = torch.arange(base_experts + redundant_experts, dtype=torch.int32)
-        expand_ids = torch.arange(
-            base_experts + redundant_experts,
-            local_num_experts,
-            dtype=torch.int32
-        )
-
-        if device_id < world_size - 1:
-            start = device_id * base_experts
-            end = start + base_experts + redundant_experts
-            expert_map_tensor[:, device_id, start:end] = local_ids.unsqueeze(0).expand(num_moe_layers, -1)
-        else:
-            if remainder > 0:
-                slice_end = -remainder
-                slice_start = slice_end - (base_experts + redundant_experts)
-            else:
-                slice_start = -(base_experts + redundant_experts)
-                slice_end = None
-            expert_map_tensor[:, device_id, slice_start:slice_end] = local_ids.unsqueeze(0).expand(num_moe_layers, -1)
-        if remainder > 0:
-            expert_map_tensor[:, device_id, -remainder:] = expand_ids.unsqueeze(0).expand(num_moe_layers, -1)
-
-    expert_map = {
-        "moe_layer_count": num_moe_layers,
-        "layer_list": []
-    }
-
-    for layer_id in range(num_moe_layers):
-        layer = {
-            "layer_id": layer_id,
-            "device_count": world_size,
-            "device_list": []
-        }
-        for device_id in range(world_size):
-            global_expert_indices = torch.where(expert_map_tensor[layer_id, device_id] != -1)[0]
-            device_expert = global_expert_indices.tolist()
-            layer["device_list"].append({
-                "device_id": device_id,
-                "device_expert": device_expert
-            })
-
-        expert_map["layer_list"].append(layer)
-    return expert_map
-
-def save_expert_map_to_json(expert_map, file_path):
-    with open(file_path, 'w', encoding='utf-8') as f:
-        json.dump(expert_map, f, indent=2, ensure_ascii=False)
-    print(f"Expert map saved to: {file_path}")
-
-if __name__ == '__main__':
-    #global_expert_num设为257，num_of_redundant_expert设为0是混置
-    #global_expert_num设为256，num_of_redundant_expert设为16是冗余专家（不加混置）
-    #global_expert_num设为256，num_of_redundant_expert设为0是 无冗余专家（无混置）
-
-    # 生成与示例类似的配置（可根据需要调整参数）
-    expert_map = generate_expert_map(
-        global_expert_num=257,  # 全局专家总数
-        world_size=16,  # 设备数量
-        num_moe_layers=59,  # MoE层数量
-        num_of_redundant_expert=0  # 冗余专家总数
-    )
-
-    # 打印部分结果验证
-    import json
-    save_expert_map_to_json(expert_map, "expert_map16_mix.json")
