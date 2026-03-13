@@ -1,372 +1,224 @@
-A侧服务日志：
-(EngineCore_DP1 pid=120193) INFO 03-12 10:12:08 [model_runner_v1.py:774] Running batch with cudagraph_mode: NONE, batch_descriptor: BatchDescriptor(num_tokens=2, num_reqs=None, uniform=False, has_lora=False), should_ubatch: True, num_tokens_across_dp: tensor([2, 2], dtype=torch.int32)
-(EngineCore_DP0 pid=120192) INFO 03-12 10:12:08 [model_runner_v1.py:774] Running batch with cudagraph_mode: NONE, batch_descriptor: BatchDescriptor(num_tokens=2, num_reqs=None, uniform=False, has_lora=False), should_ubatch: True, num_tokens_across_dp: tensor([2, 2], dtype=torch.int32)
-(EngineCore_DP1 pid=120193) INFO 03-12 10:12:08 [model_runner_v1.py:803] afd_connector.rank in prepare input is 3, should_ubatch: True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)), UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)), UBatchSlice(request_slice=slice(0, 2, None), token_slice=slice(0, 2, None))]
-(EngineCore_DP0 pid=120192) INFO 03-12 10:12:08 [model_runner_v1.py:803] afd_connector.rank in prepare input is 2, should_ubatch: True, ubatch_slices: [UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)), UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)), UBatchSlice(request_slice=slice(0, 2, None), token_slice=slice(0, 2, None))]
-(EngineCore_DP1 pid=120193) ubatch_slices: [UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)), UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)), UBatchSlice(request_slice=slice(0, 2, None), token_slice=slice(0, 2, None))]
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [dump_input.py:72] Dumping input data for V1 LLM engine (vv0.13.0) with config: model='/home/ttg/DeepSeek-V2-Lite', speculative_config=None, tokenizer='/home/ttg/DeepSeek-V2-Lite', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=2, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=0, served_model_name=/home/ttg/DeepSeek-V2-Lite, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [20], 'inductor_compile_config': {'enable_auto_functionalized_v2': False}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}, 
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [dump_input.py:79] Dumping scheduler output for model execution: SchedulerOutput(scheduled_new_reqs=[], scheduled_cached_reqs=CachedRequestData(req_ids=['cmpl-bench-146bdc4d-97-0', 'cmpl-bench-146bdc4d-99-0'], resumed_req_ids=[], new_token_ids=[], all_token_ids={}, new_block_ids=[null, null], num_computed_tokens=[38, 37], num_output_tokens=[19, 18]), num_scheduled_tokens={cmpl-bench-146bdc4d-97-0: 1, cmpl-bench-146bdc4d-99-0: 1}, total_num_scheduled_tokens=2, scheduled_spec_decode_tokens={}, scheduled_encoder_inputs={}, num_common_prefix_blocks=[0], finished_req_ids=['cmpl-bench-146bdc4d-95-0'], free_encoder_mm_hashes=[], preempted_req_ids=[], pending_structured_output_tokens=false, kv_connector_metadata=null, ec_connector_metadata=null)
-(EngineCore_DP0 pid=120192) ubatch_slices: [UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)), UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)), UBatchSlice(request_slice=slice(0, 2, None), token_slice=slice(0, 2, None))]
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [dump_input.py:72] Dumping input data for V1 LLM engine (vv0.13.0) with config: model='/home/ttg/DeepSeek-V2-Lite', speculative_config=None, tokenizer='/home/ttg/DeepSeek-V2-Lite', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=2, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=0, served_model_name=/home/ttg/DeepSeek-V2-Lite, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [20], 'inductor_compile_config': {'enable_auto_functionalized_v2': False}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}, 
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [dump_input.py:79] Dumping scheduler output for model execution: SchedulerOutput(scheduled_new_reqs=[], scheduled_cached_reqs=CachedRequestData(req_ids=['cmpl-bench-146bdc4d-96-0', 'cmpl-bench-146bdc4d-98-0'], resumed_req_ids=[], new_token_ids=[], all_token_ids={}, new_block_ids=[null, null], num_computed_tokens=[38, 37], num_output_tokens=[19, 18]), num_scheduled_tokens={cmpl-bench-146bdc4d-98-0: 1, cmpl-bench-146bdc4d-96-0: 1}, total_num_scheduled_tokens=2, scheduled_spec_decode_tokens={}, scheduled_encoder_inputs={}, num_common_prefix_blocks=[0], finished_req_ids=['cmpl-bench-146bdc4d-94-0'], free_encoder_mm_hashes=[], preempted_req_ids=[], pending_structured_output_tokens=false, kv_connector_metadata=null, ec_connector_metadata=null)
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [dump_input.py:81] Dumping scheduler stats: SchedulerStats(num_running_reqs=2, num_waiting_reqs=0, step_counter=0, current_wave=0, kv_cache_usage=0.00018219914366401913, prefix_cache_stats=PrefixCacheStats(reset=False, requests=0, queries=0, hits=0, preempted_requests=0, preempted_queries=0, preempted_hits=0), connector_prefix_cache_stats=None, kv_cache_eviction_events=[], spec_decoding_stats=None, kv_connector_stats=None, waiting_lora_adapters={}, running_lora_adapters={}, cudagraph_stats=None)
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [dump_input.py:81] Dumping scheduler stats: SchedulerStats(num_running_reqs=2, num_waiting_reqs=0, step_counter=0, current_wave=0, kv_cache_usage=0.00018336847895850106, prefix_cache_stats=PrefixCacheStats(reset=False, requests=0, queries=0, hits=0, preempted_requests=0, preempted_queries=0, preempted_hits=0), connector_prefix_cache_stats=None, kv_cache_eviction_events=[], spec_decoding_stats=None, kv_connector_stats=None, waiting_lora_adapters={}, running_lora_adapters={}, cudagraph_stats=None)
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70] EngineCore encountered a fatal error.
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70] Traceback (most recent call last):
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 61, in run_engine_core
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     engine_core.run_busy_loop()
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 1286, in run_busy_loop
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     executed = self._process_engine_step()
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 940, in _process_engine_step
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     outputs, model_executed = self.step_fn()
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]                               ^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 355, in step
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     model_output = future.result()
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]                    ^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/usr/local/python3.11.13/lib/python3.11/concurrent/futures/_base.py", line 449, in result
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     return self.__get_result()
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/usr/local/python3.11.13/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     raise self._exception
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/executor/uniproc_executor.py", line 79, in collective_rpc
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     result = run_method(self.driver_worker, method, args, kwargs)
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/serial_utils.py", line 461, in run_method
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     return func(*args, **kwargs)
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/worker/worker_base.py", line 369, in execute_model
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     return self.worker.execute_model(scheduler_output, *args, **kwargs)
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 410, in execute_model
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     output = self.model_runner.execute_model(scheduler_output,
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     return func(*args, **kwargs)
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 1624, in execute_model
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     ubatch_slices) = (self._prepare_inputs(scheduler_output,
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 1183, in _prepare_inputs
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     common_attn_metadata_list = split_attn_metadata(
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]                                 ^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/attention/utils.py", line 417, in split_attn_metadata
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     _make_metadata_with_slice(ubatch_slice, common_attn_metadata, max_num_tokens))
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/attention/utils.py", line 298, in _make_metadata_with_slice
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]     assert not ubatch_slice.is_empty(), (
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) ERROR 03-12 10:12:08 [patch_core.py:70] AssertionError: Ubatch slice UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)) is empty
-(EngineCore_DP1 pid=120193) Process EngineCore_DP1:
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70] EngineCore encountered a fatal error.
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70] Traceback (most recent call last):
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 61, in run_engine_core
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     engine_core.run_busy_loop()
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 1286, in run_busy_loop
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     executed = self._process_engine_step()
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 940, in _process_engine_step
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     outputs, model_executed = self.step_fn()
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]                               ^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 355, in step
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     model_output = future.result()
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]                    ^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/usr/local/python3.11.13/lib/python3.11/concurrent/futures/_base.py", line 449, in result
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     return self.__get_result()
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/usr/local/python3.11.13/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     raise self._exception
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/executor/uniproc_executor.py", line 79, in collective_rpc
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     result = run_method(self.driver_worker, method, args, kwargs)
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/serial_utils.py", line 461, in run_method
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     return func(*args, **kwargs)
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/worker/worker_base.py", line 369, in execute_model
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     return self.worker.execute_model(scheduler_output, *args, **kwargs)
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 410, in execute_model
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     output = self.model_runner.execute_model(scheduler_output,
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     return func(*args, **kwargs)
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 1624, in execute_model
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     ubatch_slices) = (self._prepare_inputs(scheduler_output,
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 1183, in _prepare_inputs
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     common_attn_metadata_list = split_attn_metadata(
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]                                 ^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/attention/utils.py", line 417, in split_attn_metadata
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     _make_metadata_with_slice(ubatch_slice, common_attn_metadata, max_num_tokens))
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/attention/utils.py", line 298, in _make_metadata_with_slice
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]     assert not ubatch_slice.is_empty(), (
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) ERROR 03-12 10:12:08 [patch_core.py:70] AssertionError: Ubatch slice UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)) is empty
-(APIServer pid=119919) ERROR 03-12 10:12:08 [async_llm.py:538] AsyncLLM output_handler failed.
-(APIServer pid=119919) ERROR 03-12 10:12:08 [async_llm.py:538] Traceback (most recent call last):
-(APIServer pid=119919) ERROR 03-12 10:12:08 [async_llm.py:538]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 490, in output_handler
-(APIServer pid=119919) ERROR 03-12 10:12:08 [async_llm.py:538]     outputs = await engine_core.get_output_async()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [async_llm.py:538]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [async_llm.py:538]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core_client.py", line 895, in get_output_async
-(APIServer pid=119919) ERROR 03-12 10:12:08 [async_llm.py:538]     raise self._format_exception(outputs) from None
-(APIServer pid=119919) ERROR 03-12 10:12:08 [async_llm.py:538] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
-(EngineCore_DP1 pid=120193) Traceback (most recent call last):
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] Error in completion stream generator.
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] Traceback (most recent call last):
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 490, in output_handler
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     outputs = await engine_core.get_output_async()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core_client.py", line 895, in get_output_async
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise self._format_exception(outputs) from None
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
-(EngineCore_DP0 pid=120192) Process EngineCore_DP0:
-(EngineCore_DP1 pid=120193)   File "/usr/local/python3.11.13/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
-(EngineCore_DP1 pid=120193)     self.run()
-(EngineCore_DP1 pid=120193)   File "/usr/local/python3.11.13/lib/python3.11/multiprocessing/process.py", line 108, in run
-(EngineCore_DP1 pid=120193)     self._target(*self._args, **self._kwargs)
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
-(EngineCore_DP1 pid=120193)     raise e
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 61, in run_engine_core
-(EngineCore_DP1 pid=120193)     engine_core.run_busy_loop()
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 1286, in run_busy_loop
-(EngineCore_DP1 pid=120193)     executed = self._process_engine_step()
-(EngineCore_DP1 pid=120193)                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 940, in _process_engine_step
-(EngineCore_DP1 pid=120193)     outputs, model_executed = self.step_fn()
-(EngineCore_DP1 pid=120193)                               ^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 355, in step
-(EngineCore_DP1 pid=120193)     model_output = future.result()
-(EngineCore_DP1 pid=120193)                    ^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/usr/local/python3.11.13/lib/python3.11/concurrent/futures/_base.py", line 449, in result
-(EngineCore_DP1 pid=120193)     return self.__get_result()
-(EngineCore_DP1 pid=120193)            ^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/usr/local/python3.11.13/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
-(EngineCore_DP1 pid=120193)     raise self._exception
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/executor/uniproc_executor.py", line 79, in collective_rpc
-(EngineCore_DP1 pid=120193)     result = run_method(self.driver_worker, method, args, kwargs)
-(EngineCore_DP1 pid=120193)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/serial_utils.py", line 461, in run_method
-(EngineCore_DP1 pid=120193)     return func(*args, **kwargs)
-(EngineCore_DP1 pid=120193)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/worker/worker_base.py", line 369, in execute_model
-(EngineCore_DP1 pid=120193)     return self.worker.execute_model(scheduler_output, *args, **kwargs)
-(EngineCore_DP1 pid=120193)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 410, in execute_model
-(EngineCore_DP1 pid=120193)     output = self.model_runner.execute_model(scheduler_output,
-(EngineCore_DP1 pid=120193)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP1 pid=120193)     return func(*args, **kwargs)
-(EngineCore_DP1 pid=120193)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 1624, in execute_model
-(EngineCore_DP1 pid=120193)     ubatch_slices) = (self._prepare_inputs(scheduler_output,
-(EngineCore_DP1 pid=120193)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 1183, in _prepare_inputs
-(EngineCore_DP1 pid=120193)     common_attn_metadata_list = split_attn_metadata(
-(EngineCore_DP1 pid=120193)                                 ^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/attention/utils.py", line 417, in split_attn_metadata
-(EngineCore_DP1 pid=120193)     _make_metadata_with_slice(ubatch_slice, common_attn_metadata, max_num_tokens))
-(EngineCore_DP1 pid=120193)     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/attention/utils.py", line 298, in _make_metadata_with_slice
-(EngineCore_DP1 pid=120193)     assert not ubatch_slice.is_empty(), (
-(EngineCore_DP1 pid=120193)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=120193) AssertionError: Ubatch slice UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)) is empty
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] Error in completion stream generator.
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] Traceback (most recent call last):
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 490, in output_handler
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     outputs = await engine_core.get_output_async()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core_client.py", line 895, in get_output_async
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise self._format_exception(outputs) from None
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
-(EngineCore_DP0 pid=120192) Traceback (most recent call last):
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] Error in completion stream generator.
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] Traceback (most recent call last):
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 490, in output_handler
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     outputs = await engine_core.get_output_async()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core_client.py", line 895, in get_output_async
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise self._format_exception(outputs) from None
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
-(EngineCore_DP0 pid=120192)   File "/usr/local/python3.11.13/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
-(EngineCore_DP0 pid=120192)     self.run()
-(EngineCore_DP0 pid=120192)   File "/usr/local/python3.11.13/lib/python3.11/multiprocessing/process.py", line 108, in run
-(EngineCore_DP0 pid=120192)     self._target(*self._args, **self._kwargs)
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 72, in run_engine_core
-(EngineCore_DP0 pid=120192)     raise e
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/patch/platform/patch_core.py", line 61, in run_engine_core
-(EngineCore_DP0 pid=120192)     engine_core.run_busy_loop()
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 1286, in run_busy_loop
-(EngineCore_DP0 pid=120192)     executed = self._process_engine_step()
-(EngineCore_DP0 pid=120192)                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 940, in _process_engine_step
-(EngineCore_DP0 pid=120192)     outputs, model_executed = self.step_fn()
-(EngineCore_DP0 pid=120192)                               ^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core.py", line 355, in step
-(EngineCore_DP0 pid=120192)     model_output = future.result()
-(EngineCore_DP0 pid=120192)                    ^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/usr/local/python3.11.13/lib/python3.11/concurrent/futures/_base.py", line 449, in result
-(EngineCore_DP0 pid=120192)     return self.__get_result()
-(EngineCore_DP0 pid=120192)            ^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/usr/local/python3.11.13/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
-(EngineCore_DP0 pid=120192)     raise self._exception
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/executor/uniproc_executor.py", line 79, in collective_rpc
-(EngineCore_DP0 pid=120192)     result = run_method(self.driver_worker, method, args, kwargs)
-(EngineCore_DP0 pid=120192)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/serial_utils.py", line 461, in run_method
-(EngineCore_DP0 pid=120192)     return func(*args, **kwargs)
-(EngineCore_DP0 pid=120192)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/worker/worker_base.py", line 369, in execute_model
-(EngineCore_DP0 pid=120192)     return self.worker.execute_model(scheduler_output, *args, **kwargs)
-(EngineCore_DP0 pid=120192)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 410, in execute_model
-(EngineCore_DP0 pid=120192)     output = self.model_runner.execute_model(scheduler_output,
-(EngineCore_DP0 pid=120192)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
-(EngineCore_DP0 pid=120192)     return func(*args, **kwargs)
-(EngineCore_DP0 pid=120192)            ^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 1624, in execute_model
-(EngineCore_DP0 pid=120192)     ubatch_slices) = (self._prepare_inputs(scheduler_output,
-(EngineCore_DP0 pid=120192)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/model_runner_v1.py", line 1183, in _prepare_inputs
-(EngineCore_DP0 pid=120192)     common_attn_metadata_list = split_attn_metadata(
-(EngineCore_DP0 pid=120192)                                 ^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/attention/utils.py", line 417, in split_attn_metadata
-(EngineCore_DP0 pid=120192)     _make_metadata_with_slice(ubatch_slice, common_attn_metadata, max_num_tokens))
-(EngineCore_DP0 pid=120192)     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/attention/utils.py", line 298, in _make_metadata_with_slice
-(EngineCore_DP0 pid=120192)     assert not ubatch_slice.is_empty(), (
-(EngineCore_DP0 pid=120192)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP0 pid=120192) AssertionError: Ubatch slice UBatchSlice(request_slice=slice(0, 0, None), token_slice=slice(0, 0, None)) is empty
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] Error in completion stream generator.
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] Traceback (most recent call last):
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/entrypoints/openai/serving_completion.py", line 352, in completion_stream_generator
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for prompt_idx, res in result_generator:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/utils/async_utils.py", line 278, in merge_async_iterators
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     async for item in iterators[0]:
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 436, in generate
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     out = q.get_nowait() or await q.get()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]                             ^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/output_processor.py", line 70, in get
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise output
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/async_llm.py", line 490, in output_handler
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     outputs = await engine_core.get_output_async()
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/v1/engine/core_client.py", line 895, in get_output_async
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513]     raise self._format_exception(outputs) from None
-(APIServer pid=119919) ERROR 03-12 10:12:08 [serving_completion.py:513] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
-(APIServer pid=119919) INFO:     Shutting down
-(APIServer pid=119919) INFO:     Waiting for application shutdown.
-(APIServer pid=119919) INFO:     Application shutdown complete.
-(APIServer pid=119919) INFO:     Finished server process [119919]
-(APIServer pid=119919) sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
-
-
-拉起脚本：
-ASCEND_RT_VISIBLE_DEVICES=4,5 vllm serve /home/ttg/DeepSeek-V2-Lite \
-	--data-parallel-size 2 \
-    --enable_expert_parallel \
-    --max_num_batched_tokens 20 \
-    --max_num_seqs 20 \
-	--port 8008 \
-	--ubatch-size 3 \
-	--dbo-prefill-token-threshold 12 \
-	--dbo-decode-token-threshold 2 \
-    --enforce-eager \
-    --max-model-len 4096 \
-    --afd-config '{"afd_connector":"camp2pconnector", "afd_role": "attention", "num_afd_stages":"3","afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/ttg/log/v13_attn_eager_cam.log
-
-
-
-$ FFN
-ASCEND_RT_VISIBLE_DEVICES=6,7 python -m vllm.entrypoints.afd_ffn_server /home/ttg/DeepSeek-V2-Lite \
-	--tensor-parallel-size 2 \
-    --enable_expert_parallel \
-    --max_num_batched_tokens 20 \
-    --max_num_seqs 20 \
-	--ubatch-size 3 \
-    --max-model-len 4096 \
-    --enforce-eager \
-    --afd-config '{"afd_connector":"camp2pconnector", "num_afd_stages":"3", "afd_role": "ffn", "afd_extra_config":{"afd_size":"2A2F"}, "compute_gate_on_attention": "True", "attn_use_multistream": "False", "ffn_use_multistream": "False", "afd_port": "29455"}' |& tee /home/ttg/log/v13_ffn_eager_cam.log
+(scripts) root@ttg:/home/t00791201/scripts# CUDA_VISIBLE_DEVICES=7 vllm serve /home/models/Qwen/Qwen2.5-Omni-7B --omni --port 8090 
+/home/t00791201/scripts/.venv/lib/python3.12/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+(APIServer pid=31227) INFO 03-13 00:58:08 [utils.py:325] 
+(APIServer pid=31227) INFO 03-13 00:58:08 [utils.py:325]        █     █     █▄   ▄█
+(APIServer pid=31227) INFO 03-13 00:58:08 [utils.py:325]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.15.0
+(APIServer pid=31227) INFO 03-13 00:58:08 [utils.py:325]   █▄█▀ █     █     █     █  model   /home/models/Qwen/Qwen2.5-Omni-7B
+(APIServer pid=31227) INFO 03-13 00:58:08 [utils.py:325]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=31227) INFO 03-13 00:58:08 [utils.py:325] 
+(APIServer pid=31227) INFO 03-13 00:58:08 [utils.py:261] non-default args: {'model_tag': '/home/models/Qwen/Qwen2.5-Omni-7B', 'port': 8090, 'model': '/home/models/Qwen/Qwen2.5-Omni-7B'}
+(APIServer pid=31227) INFO 03-13 00:58:08 [omni.py:119] Initializing stages for model: /home/models/Qwen/Qwen2.5-Omni-7B
+(APIServer pid=31227) The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+(APIServer pid=31227) Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+(APIServer pid=31227) The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+(APIServer pid=31227) Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+(APIServer pid=31227) INFO 03-13 00:58:08 [initialization.py:197] Auto-configuring SharedMemoryConnector for edge ('0', '1')
+(APIServer pid=31227) INFO 03-13 00:58:08 [initialization.py:197] Auto-configuring SharedMemoryConnector for edge ('1', '2')
+(APIServer pid=31227) INFO 03-13 00:58:08 [initialization.py:234] Loaded OmniTransferConfig with 2 connector configurations
+(APIServer pid=31227) INFO 03-13 00:58:08 [factory.py:46] Created connector: SharedMemoryConnector
+(APIServer pid=31227) INFO 03-13 00:58:08 [initialization.py:60] Created connector for 0 -> 1: SharedMemoryConnector
+(APIServer pid=31227) INFO 03-13 00:58:08 [factory.py:46] Created connector: SharedMemoryConnector
+(APIServer pid=31227) INFO 03-13 00:58:08 [initialization.py:60] Created connector for 1 -> 2: SharedMemoryConnector
+(APIServer pid=31227) INFO 03-13 00:58:08 [omni_stage.py:100] [OmniStage] stage_config: {'stage_id': 0, 'stage_type': 'llm', 'runtime': {'process': True, 'devices': '0', 'max_batch_size': 1}, 'engine_args': {'model_stage': 'thinker', 'model_arch': 'Qwen2_5OmniForConditionalGeneration', 'worker_type': 'ar', 'scheduler_cls': 'vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler', 'gpu_memory_utilization': 0.8, 'enforce_eager': True, 'trust_remote_code': True, 'engine_output_type': 'latent', 'enable_prefix_caching': False, 'max_num_batched_tokens': 32768, 'max_num_seqs': 1, 'async_chunk': False}, 'is_comprehension': True, 'final_output': True, 'final_output_type': 'text', 'default_sampling_params': {'temperature': 0.0, 'top_p': 1.0, 'top_k': -1, 'max_tokens': 2048, 'seed': 42, 'detokenize': True, 'repetition_penalty': 1.1}}
+(APIServer pid=31227) INFO 03-13 00:58:08 [omni_stage.py:100] [OmniStage] stage_config: {'stage_id': 1, 'stage_type': 'llm', 'runtime': {'process': True, 'devices': '1', 'max_batch_size': 1}, 'engine_args': {'model_stage': 'talker', 'model_arch': 'Qwen2_5OmniForConditionalGeneration', 'worker_type': 'ar', 'scheduler_cls': 'vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler', 'gpu_memory_utilization': 0.8, 'enforce_eager': True, 'trust_remote_code': True, 'enable_prefix_caching': False, 'max_num_batched_tokens': 32768, 'engine_output_type': 'latent', 'max_num_seqs': 1, 'async_chunk': False}, 'engine_input_source': [0], 'custom_process_input_func': 'vllm_omni.model_executor.stage_input_processors.qwen2_5_omni.thinker2talker', 'default_sampling_params': {'temperature': 0.9, 'top_p': 0.8, 'top_k': 40, 'max_tokens': 2048, 'seed': 42, 'detokenize': True, 'repetition_penalty': 1.05, 'stop_token_ids': [8294]}}
+(APIServer pid=31227) INFO 03-13 00:58:08 [omni_stage.py:100] [OmniStage] stage_config: {'stage_id': 2, 'stage_type': 'llm', 'runtime': {'process': True, 'devices': '0', 'max_batch_size': 1}, 'engine_args': {'model_stage': 'code2wav', 'model_arch': 'Qwen2_5OmniForConditionalGeneration', 'worker_type': 'generation', 'scheduler_cls': 'vllm_omni.core.sched.omni_generation_scheduler.OmniGenerationScheduler', 'gpu_memory_utilization': 0.15, 'enforce_eager': True, 'trust_remote_code': True, 'enable_prefix_caching': False, 'max_num_batched_tokens': 32768, 'async_scheduling': False, 'engine_output_type': 'audio', 'max_num_seqs': 1, 'async_chunk': False}, 'engine_input_source': [1], 'final_output': True, 'final_output_type': 'audio', 'default_sampling_params': {'temperature': 0.0, 'top_p': 1.0, 'top_k': -1, 'max_tokens': 2048, 'seed': 42, 'detokenize': True, 'repetition_penalty': 1.1}}
+(APIServer pid=31227) INFO 03-13 00:58:08 [omni.py:338] [AsyncOrchestrator] Waiting for 3 stages to initialize (timeout: 600s)
+/home/t00791201/scripts/.venv/lib/python3.12/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+/home/t00791201/scripts/.venv/lib/python3.12/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+/home/t00791201/scripts/.venv/lib/python3.12/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+[Stage-0] INFO 03-13 00:58:33 [initialization.py:288] [Stage-0] Initializing OmniConnectors with config keys: ['to_stage_1']
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+[Stage-1] INFO 03-13 00:58:33 [initialization.py:288] [Stage-1] Initializing OmniConnectors with config keys: ['from_stage_0']
+[Stage-1] INFO 03-13 00:58:33 [factory.py:46] Created connector: SharedMemoryConnector
+[Stage-1] INFO 03-13 00:58:33 [initialization.py:60] Created connector for 0 -> 1: SharedMemoryConnector
+[Stage-0] INFO 03-13 00:58:33 [model.py:541] Resolved architecture: Qwen2_5OmniModel
+[Stage-0] INFO 03-13 00:58:33 [model.py:1561] Using max model len 32768
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+[Stage-1] INFO 03-13 00:58:33 [model.py:541] Resolved architecture: Qwen2_5OmniModel
+[Stage-1] INFO 03-13 00:58:33 [model.py:1561] Using max model len 32768
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+[Stage-2] INFO 03-13 00:58:33 [initialization.py:288] [Stage-2] Initializing OmniConnectors with config keys: ['from_stage_1']
+[Stage-2] INFO 03-13 00:58:33 [factory.py:46] Created connector: SharedMemoryConnector
+[Stage-2] INFO 03-13 00:58:33 [initialization.py:60] Created connector for 1 -> 2: SharedMemoryConnector
+[Stage-0] INFO 03-13 00:59:01 [model.py:222] Resolved architecture: Qwen2_5OmniForConditionalGeneration
+[Stage-0] INFO 03-13 00:59:01 [model.py:1561] Using max model len 32768
+[Stage-0] INFO 03-13 00:59:01 [scheduler.py:226] Chunked prefill is enabled with max_num_batched_tokens=32768.
+[Stage-0] INFO 03-13 00:59:01 [vllm.py:624] Asynchronous scheduling is enabled.
+[Stage-0] WARNING 03-13 00:59:01 [vllm.py:662] Enforce eager set, overriding optimization level to -O0
+[Stage-0] INFO 03-13 00:59:01 [vllm.py:762] Cudagraph is disabled under eager mode
+[Stage-1] INFO 03-13 00:59:03 [model.py:222] Resolved architecture: Qwen2_5OmniForConditionalGeneration
+[Stage-1] INFO 03-13 00:59:03 [model.py:1561] Using max model len 32768
+[Stage-1] INFO 03-13 00:59:03 [scheduler.py:226] Chunked prefill is enabled with max_num_batched_tokens=32768.
+[Stage-1] INFO 03-13 00:59:03 [vllm.py:624] Asynchronous scheduling is enabled.
+[Stage-1] WARNING 03-13 00:59:03 [vllm.py:662] Enforce eager set, overriding optimization level to -O0
+[Stage-1] INFO 03-13 00:59:03 [vllm.py:762] Cudagraph is disabled under eager mode
+/home/t00791201/scripts/.venv/lib/python3.12/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 00:59:29 [core.py:96] Initializing a V1 LLM engine (v0.15.0) with config: model='/home/models/Qwen/Qwen2.5-Omni-7B', speculative_config=None, tokenizer='/home/models/Qwen/Qwen2.5-Omni-7B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/home/models/Qwen/Qwen2.5-Omni-7B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [32768], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': True}, 'local_cache_dir': None}
+/home/t00791201/scripts/.venv/lib/python3.12/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 00:59:34 [core.py:96] Initializing a V1 LLM engine (v0.15.0) with config: model='/home/models/Qwen/Qwen2.5-Omni-7B', speculative_config=None, tokenizer='/home/models/Qwen/Qwen2.5-Omni-7B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/home/models/Qwen/Qwen2.5-Omni-7B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [32768], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': True}, 'local_cache_dir': None}
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 00:59:37 [parallel_state.py:1212] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://10.90.67.80:37391 backend=nccl
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 00:59:39 [parallel_state.py:1212] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://10.90.67.80:32837 backend=nccl
+[rank0]:[W313 00:59:47.140968904 ProcessGroupGloo.cpp:516] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+[rank0]:[W313 00:59:49.307443681 ProcessGroupGloo.cpp:516] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:00:37 [parallel_state.py:1423] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:00:39 [parallel_state.py:1423] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A
+(EngineCore_DP0 pid=32882) The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+(EngineCore_DP0 pid=32948) The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:00:44 [gpu_model_runner.py:4021] Starting to load model /home/models/Qwen/Qwen2.5-Omni-7B...
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:00:45 [vllm.py:624] Asynchronous scheduling is enabled.
+(EngineCore_DP0 pid=32882) [Stage-0] WARNING 03-13 01:00:45 [vllm.py:669] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:00:45 [vllm.py:762] Cudagraph is disabled under eager mode
+(EngineCore_DP0 pid=32882) [Stage-0] WARNING 03-13 01:00:45 [qwen2_5_omni_thinker.py:272] flash_attn is not available, the model may not yield the exactly same result as the transformers implementation in the audio tower part.
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:00:45 [gpu_model_runner.py:4021] Starting to load model /home/models/Qwen/Qwen2.5-Omni-7B...
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:00:46 [vllm.py:624] Asynchronous scheduling is enabled.
+(EngineCore_DP0 pid=32948) [Stage-1] WARNING 03-13 01:00:46 [vllm.py:669] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:00:46 [vllm.py:762] Cudagraph is disabled under eager mode
+(EngineCore_DP0 pid=32948) [Stage-1] WARNING 03-13 01:00:46 [vllm.py:669] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:00:46 [vllm.py:762] Cudagraph is disabled under eager mode
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:00:49 [cuda.py:364] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:00:50 [mm_encoder_attention.py:77] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore_DP0 pid=32882) [Stage-0] WARNING 03-13 01:00:54 [vllm.py:669] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:00:54 [vllm.py:762] Cudagraph is disabled under eager mode
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:00:54 [cuda.py:364] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:00:54 [mm_encoder_attention.py:77] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:00<00:00, 85.50it/s]
+(EngineCore_DP0 pid=32882) 
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:00:58 [default_loader.py:291] Loading weights took 2.12 seconds
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:00<00:00, 90.67it/s]
+(EngineCore_DP0 pid=32948) 
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:00:59 [gpu_model_runner.py:4118] Model loading took 16.74 GiB memory and 13.802825 seconds
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:01:00 [gpu_model_runner.py:4946] Encoder cache will be initialized with a budget of 32768 tokens, and profiled with 1 video items of the maximum feature size.
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:01:11 [gpu_worker.py:356] Available KV cache memory: 42.42 GiB
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:01:11 [kv_cache_utils.py:1307] GPU KV cache size: 794,304 tokens
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:01:11 [kv_cache_utils.py:1312] Maximum concurrency for 32,768 tokens per request: 24.24x
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:01:13 [core.py:272] init engine (profile, create kv cache, warmup model) took 13.44 seconds
+(EngineCore_DP0 pid=32882) [Stage-0] WARNING 03-13 01:01:13 [scheduler.py:168] Using custom scheduler class vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler. This scheduler interface is not public and compatibility may not be maintained.
+(EngineCore_DP0 pid=32882) [Stage-0] WARNING 03-13 01:01:13 [vllm.py:669] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=32882) [Stage-0] INFO 03-13 01:01:13 [vllm.py:762] Cudagraph is disabled under eager mode
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+[Stage-2] INFO 03-13 01:01:13 [model.py:541] Resolved architecture: Qwen2_5OmniModel
+[Stage-2] INFO 03-13 01:01:13 [model.py:1561] Using max model len 32768
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:01:13 [qwen2_5_omni_talker.py:196] [Model Loaded] name=Qwen2_5OmniTalkerForConditionalGeneration, success=True, size=5087.96 MB, device=cuda:0
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:01:13 [default_loader.py:291] Loading weights took 14.46 seconds
+(APIServer pid=31227) INFO 03-13 01:01:14 [omni.py:331] [AsyncOrchestrator] Stage-0 reported ready
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:01:14 [gpu_model_runner.py:4118] Model loading took 6.03 GiB memory and 27.591746 seconds
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:01:14 [gpu_model_runner.py:4946] Encoder cache will be initialized with a budget of 32768 tokens, and profiled with 1 video items of the maximum feature size.
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:01:24 [gpu_worker.py:356] Available KV cache memory: 53.56 GiB
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:01:24 [kv_cache_utils.py:1307] GPU KV cache size: 1,170,096 tokens
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:01:24 [kv_cache_utils.py:1312] Maximum concurrency for 32,768 tokens per request: 35.71x
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:01:24 [core.py:272] init engine (profile, create kv cache, warmup model) took 9.79 seconds
+(EngineCore_DP0 pid=32948) [Stage-1] WARNING 03-13 01:01:24 [scheduler.py:168] Using custom scheduler class vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler. This scheduler interface is not public and compatibility may not be maintained.
+(EngineCore_DP0 pid=32948) [Stage-1] WARNING 03-13 01:01:24 [vllm.py:669] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=32948) [Stage-1] INFO 03-13 01:01:24 [vllm.py:762] Cudagraph is disabled under eager mode
+(APIServer pid=31227) INFO 03-13 01:01:25 [omni.py:331] [AsyncOrchestrator] Stage-1 reported ready
+[Stage-2] INFO 03-13 01:01:37 [model.py:222] Resolved architecture: Qwen2_5OmniForConditionalGeneration
+[Stage-2] INFO 03-13 01:01:37 [model.py:1561] Using max model len 32768
+[Stage-2] INFO 03-13 01:01:37 [scheduler.py:226] Chunked prefill is enabled with max_num_batched_tokens=32768.
+[Stage-2] INFO 03-13 01:01:37 [vllm.py:624] Asynchronous scheduling is disabled.
+[Stage-2] WARNING 03-13 01:01:37 [vllm.py:662] Enforce eager set, overriding optimization level to -O0
+[Stage-2] INFO 03-13 01:01:37 [vllm.py:762] Cudagraph is disabled under eager mode
+/home/t00791201/scripts/.venv/lib/python3.12/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:02:00 [core.py:96] Initializing a V1 LLM engine (v0.15.0) with config: model='/home/models/Qwen/Qwen2.5-Omni-7B', speculative_config=None, tokenizer='/home/models/Qwen/Qwen2.5-Omni-7B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/home/models/Qwen/Qwen2.5-Omni-7B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [32768], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': True}, 'local_cache_dir': None}
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:02:06 [parallel_state.py:1212] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://10.90.67.80:58599 backend=nccl
+[rank0]:[W313 01:02:16.174149434 ProcessGroupGloo.cpp:516] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:06 [parallel_state.py:1423] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A
+(EngineCore_DP0 pid=34441) The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:12 [gpu_model_runner.py:4021] Starting to load model /home/models/Qwen/Qwen2.5-Omni-7B...
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:12 [vllm.py:624] Asynchronous scheduling is disabled.
+(EngineCore_DP0 pid=34441) [Stage-2] WARNING 03-13 01:03:12 [vllm.py:669] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:12 [vllm.py:762] Cudagraph is disabled under eager mode
+(EngineCore_DP0 pid=34441) [Stage-2] WARNING 03-13 01:03:12 [vllm.py:669] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:12 [vllm.py:762] Cudagraph is disabled under eager mode
+(EngineCore_DP0 pid=34441) [Stage-2] WARNING 03-13 01:03:12 [utils.py:59] Trying to guess the arguments for old-style model class <class 'vllm_omni.model_executor.models.qwen2_5_omni.qwen2_5_omni_token2wav.Qwen2_5OmniToken2WavModel'>
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:00<00:00, 95.32it/s]
+(EngineCore_DP0 pid=34441) 
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:21 [qwen2_5_omni_token2wav.py:1759] [Model Loaded] name=Qwen2_5OmniToken2WavForConditionalGenerationVLLM, success=True, size=1492.80 MB, device=cuda:0
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:21 [default_loader.py:291] Loading weights took 1.17 seconds
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:21 [gpu_model_runner.py:4118] Model loading took 1.46 GiB memory and 8.213895 seconds
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:21 [qwen2_5_omni.py:943] Currently, we do not use the chunked process, we only use the token2wav.process_chunk for the whole sequence. The stream mode will be implemented in the future.
+(EngineCore_DP0 pid=34441) [Stage-2] WARNING 03-13 01:03:25 [gpu_generation_model_runner.py:416] Dummy sampler run is not implemented for generation model
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:25 [core.py:272] init engine (profile, create kv cache, warmup model) took 4.03 seconds
+(EngineCore_DP0 pid=34441) [Stage-2] WARNING 03-13 01:03:25 [scheduler.py:168] Using custom scheduler class vllm_omni.core.sched.omni_generation_scheduler.OmniGenerationScheduler. This scheduler interface is not public and compatibility may not be maintained.
+(EngineCore_DP0 pid=34441) [Stage-2] WARNING 03-13 01:03:25 [core.py:129] Disabling chunked prefill for model without KVCache
+(EngineCore_DP0 pid=34441) [Stage-2] WARNING 03-13 01:03:26 [vllm.py:669] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=34441) [Stage-2] INFO 03-13 01:03:26 [vllm.py:762] Cudagraph is disabled under eager mode
+(APIServer pid=31227) INFO 03-13 01:03:26 [omni.py:331] [AsyncOrchestrator] Stage-2 reported ready
+(APIServer pid=31227) INFO 03-13 01:03:26 [omni.py:357] [AsyncOrchestrator] All stages initialized successfully
+(APIServer pid=31227) INFO 03-13 01:03:27 [async_omni.py:210] [AsyncOrchestrator] Initialized input_processor, io_processor, and model_config from stage-0
+(APIServer pid=31227) INFO 03-13 01:03:27 [api_server.py:427] Supported tasks: {'generate'}
+(APIServer pid=31227) INFO 03-13 01:03:27 [api_server.py:489] Initialized io_processor for AsyncOmni
+(APIServer pid=31227) INFO 03-13 01:03:27 [serving.py:177] Warming up chat template processing...
+(APIServer pid=31227) The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+(APIServer pid=31227) INFO 03-13 01:03:28 [hf.py:310] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=31227) INFO 03-13 01:03:28 [serving.py:212] Chat template warmup completed in 918.6ms
+(APIServer pid=31227) WARNING 03-13 01:03:28 [serving_speech.py:59] No speakers found in talker_config (checked spk_id and speaker_id)
+(APIServer pid=31227) INFO 03-13 01:03:28 [serving_speech.py:45] Loaded 0 supported speakers: []
+(APIServer pid=31227) INFO 03-13 01:03:28 [api_server.py:227] Starting vLLM API server 0 on http://0.0.0.0:8090
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:38] Available routes are:
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /docs, Methods: HEAD, GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /tokenize, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /detokenize, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /pause, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /resume, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /is_paused, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /metrics, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /health, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/responses, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/audio/transcriptions, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/audio/translations, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/completions, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/completions/render, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/messages, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /load, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /version, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /ping, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /ping, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /invocations, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /classify, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/embeddings, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /score, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/score, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /rerank, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/rerank, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v2/rerank, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /pooling, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/audio/speech, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/audio/voices, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /health, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/models, Methods: GET
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/images/generations, Methods: POST
+(APIServer pid=31227) INFO 03-13 01:03:28 [launcher.py:46] Route: /v1/images/edits, Methods: POST
+(APIServer pid=31227) INFO:     Started server process [31227]
+(APIServer pid=31227) INFO:     Waiting for application startup.
+(APIServer pid=31227) INFO:     Application startup complete.
