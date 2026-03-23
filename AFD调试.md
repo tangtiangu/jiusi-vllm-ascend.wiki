@@ -1,16 +1,352 @@
-(EngineCore_DP1 pid=49141)     self.model = get_model(vllm_config=self.vllm_config)
-(EngineCore_DP1 pid=49141)                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=49141)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/model_executor/model_loader/__init__.py", line 132, in get_model
-(EngineCore_DP1 pid=49141)     return loader.load_model(vllm_config=vllm_config, model_config=model_config)
-(EngineCore_DP1 pid=49141)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=49141)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
-(EngineCore_DP1 pid=49141)     self.load_weights(model, model_config)
-(EngineCore_DP1 pid=49141)   File "/home/ttg_p2p/sources/jiusi-vllm/vllm/model_executor/model_loader/default_loader.py", line 305, in load_weights
-(EngineCore_DP1 pid=49141)     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))
-(EngineCore_DP1 pid=49141)                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=49141)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/patch/worker/patch_deepseekv3.py", line 286, in load_weights
-(EngineCore_DP1 pid=49141)     if self.connector_name == "camp2pconnector":
-(EngineCore_DP1 pid=49141)        ^^^^^^^^^^^^^^^^^^^
-(EngineCore_DP1 pid=49141)   File "/usr/local/python3.11.14/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1962, in __getattr__
-(EngineCore_DP1 pid=49141)     raise AttributeError(
-(EngineCore_DP1 pid=49141) AttributeError: 'DeepseekV2ForCausalLM' object has no attribute 'connector_name'
+F侧报错日志：
+EngineCore_DP0 pid=56461) cam send_ffn_output success ,layer id is 23,ubatch_idx is 0
+(EngineCore_DP0 pid=56461) rank 0 get max_num_tokens 20 from dp_metadata_list with group_size 1
+(EngineCore_DP0 pid=56461) camp2pconnector recv_attn_output success ,layer id is 24, ubatch_idx is 0 recv_output:torch.Size([20, 2048])
+(EngineCore_DP1 pid=56462) cam send_ffn_output success ,layer id is 24,ubatch_idx is 0
+(EngineCore_DP1 pid=56462) rank 1 get max_num_tokens 20 from dp_metadata_list with group_size 1
+(EngineCore_DP1 pid=56462) camp2pconnector recv_attn_output success ,layer id is 25, ubatch_idx is 0 recv_output:torch.Size([20, 2048])
+(EngineCore_DP0 pid=56461) cam send_ffn_output success ,layer id is 24,ubatch_idx is 0
+(EngineCore_DP0 pid=56461) rank 0 get max_num_tokens 20 from dp_metadata_list with group_size 1
+(EngineCore_DP0 pid=56461) camp2pconnector recv_attn_output success ,layer id is 25, ubatch_idx is 0 recv_output:torch.Size([20, 2048])
+(EngineCore_DP1 pid=56462) cam send_ffn_output success ,layer id is 25,ubatch_idx is 0
+(EngineCore_DP1 pid=56462) rank 1 get max_num_tokens 20 from dp_metadata_list with group_size 1
+(EngineCore_DP1 pid=56462) camp2pconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0 recv_output:torch.Size([20, 2048])
+(EngineCore_DP0 pid=56461) cam send_ffn_output success ,layer id is 25,ubatch_idx is 0
+(EngineCore_DP0 pid=56461) rank 0 get max_num_tokens 20 from dp_metadata_list with group_size 1
+(EngineCore_DP0 pid=56461) camp2pconnector recv_attn_output success ,layer id is 26, ubatch_idx is 0 recv_output:torch.Size([20, 2048])
+(EngineCore_DP1 pid=56462) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
+(EngineCore_DP0 pid=56461) cam send_ffn_output success ,layer id is 26,ubatch_idx is 0
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314] FFN worker loop error: npuSynchronizeDevice:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:575 NPU function error: AclrtSynchronizeDeviceWithTimeout, error code is 507015
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314] [ERROR] 2026-03-23-20:33:07 (PID:56462, Device:0, RankID:-1) ERR00100 PTA call acl api failed
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314] [Error]: The aicore execution is abnormal. 
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314]         Rectify the fault based on the error information in the ascend log.
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314] EZ9999: Inner Error!
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314] EZ9999[PID: 56462] 2026-03-23-20:33:07.731.996 (EZ9999):  The error from device(chipId:3, dieId:1), serial number is 6, there is an exception of fftsplus aivector error, core id is 5, error code = 0, dump info: pc start: 0x12c08124d000, current: 0x12c08124fa6c, vec error info: 0xf0111520dc, mte error info: 0x7d030bfcc7, ifu error info: 0x200016ab29cc0, ccu error info: 0x821888e000000000, cube error info: 0, biu error info: 0, aic error mask: 0x6500020bd00028c, para base: 0x12c10000e080.[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:347]
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314]         TraceBack (most recent call last):
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314]        The extend info: errcode:(0, 0x8000, 0) errorStr: When the D-cache reads and writes data to the UB, the response value returned by the bus is a non-zero value. fixp_error0 info: 0x30bfcc7, fixp_error1 info: 0x7d, fsmId:0, tslot:3, thread:0, ctxid:0, blk:17, sublk:0, subErrType:4.[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:360]
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314]        Kernel task happen error, retCode=0x26, [aicore exception].[FUNC:PreCheckTaskErr][FILE:davinci_kernel_task.cc][LINE:1493]
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314]        rtDeviceSynchronizeWithTimeout execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:61]
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314]        wait for compute device to finish failed, runtime result = 507015.[FUNC:ReportCallError][FILE:log_inner.cpp][LINE:148]
+(EngineCore_DP1 pid=56462) ERROR 03-23 20:33:07 [worker.py:314] 
+(EngineCore_DP1 pid=56462) Exception in thread Thread-4 (ffn_worker_loop):
+(EngineCore_DP1 pid=56462) Traceback (most recent call last):
+(EngineCore_DP1 pid=56462)   File "/usr/local/python3.11.14/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+(EngineCore_DP1 pid=56462)     self.run()
+(EngineCore_DP1 pid=56462)   File "/usr/local/python3.11.14/lib/python3.11/threading.py", line 982, in run
+(EngineCore_DP1 pid=56462)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP1 pid=56462)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 312, in ffn_worker_loop
+(EngineCore_DP1 pid=56462)     torch.npu.synchronize()
+(EngineCore_DP1 pid=56462)   File "/usr/local/python3.11.14/lib/python3.11/site-packages/torch_npu/npu/utils.py", line 72, in synchronize
+(EngineCore_DP1 pid=56462)     return torch_npu._C._npu_synchronize()
+(EngineCore_DP1 pid=56462)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP1 pid=56462) RuntimeError: npuSynchronizeDevice:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:575 NPU function error: AclrtSynchronizeDeviceWithTimeout, error code is 507015
+(EngineCore_DP1 pid=56462) [ERROR] 2026-03-23-20:33:07 (PID:56462, Device:0, RankID:-1) ERR00100 PTA call acl api failed
+(EngineCore_DP1 pid=56462) [Error]: The aicore execution is abnormal. 
+(EngineCore_DP1 pid=56462)         Rectify the fault based on the error information in the ascend log.
+(EngineCore_DP1 pid=56462) EZ9999: Inner Error!
+(EngineCore_DP1 pid=56462) EZ9999[PID: 56462] 2026-03-23-20:33:07.731.996 (EZ9999):  The error from device(chipId:3, dieId:1), serial number is 6, there is an exception of fftsplus aivector error, core id is 5, error code = 0, dump info: pc start: 0x12c08124d000, current: 0x12c08124fa6c, vec error info: 0xf0111520dc, mte error info: 0x7d030bfcc7, ifu error info: 0x200016ab29cc0, ccu error info: 0x821888e000000000, cube error info: 0, biu error info: 0, aic error mask: 0x6500020bd00028c, para base: 0x12c10000e080.[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:347]
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314] FFN worker loop error: npuSynchronizeDevice:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:575 NPU function error: AclrtSynchronizeDeviceWithTimeout, error code is 507015
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314] [ERROR] 2026-03-23-20:33:07 (PID:56461, Device:0, RankID:-1) ERR00100 PTA call acl api failed
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314] [Error]: The aicore execution is abnormal. 
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314]         Rectify the fault based on the error information in the ascend log.
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314] EZ9999: Inner Error!
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314] EZ9999[PID: 56461] 2026-03-23-20:33:07.728.956 (EZ9999):  The error from device(chipId:3, dieId:0), serial number is 6, there is an exception of fftsplus aivector error, core id is 0, error code = 0, dump info: pc start: 0x12c08124d000, current: 0x12c08124fa6c, vec error info: 0x221d748613, mte error info: 0x7d030be4c7, ifu error info: 0x200018007f140, ccu error info: 0xda64206200000000, cube error info: 0, biu error info: 0, aic error mask: 0x6500020bd00028c, para base: 0x12c10000e080.[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:347]
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314]         TraceBack (most recent call last):
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314]        The extend info: errcode:(0, 0x8000, 0) errorStr: When the D-cache reads and writes data to the UB, the response value returned by the bus is a non-zero value. fixp_error0 info: 0x30be4c7, fixp_error1 info: 0x7d, fsmId:0, tslot:5, thread:0, ctxid:0, blk:18, sublk:0, subErrType:4.[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:360]
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314]        Kernel task happen error, retCode=0x26, [aicore exception].[FUNC:PreCheckTaskErr][FILE:davinci_kernel_task.cc][LINE:1493]
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314]        rtDeviceSynchronizeWithTimeout execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:61]
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314]        wait for compute device to finish failed, runtime result = 507015.[FUNC:ReportCallError][FILE:log_inner.cpp][LINE:148]
+(EngineCore_DP0 pid=56461) ERROR 03-23 20:33:07 [worker.py:314] 
+(EngineCore_DP1 pid=56462)         TraceBack (most recent call last):
+(EngineCore_DP1 pid=56462)        The extend info: errcode:(0, 0x8000, 0) errorStr: When the D-cache reads and writes data to the UB, the response value returned by the bus is a non-zero value. fixp_error0 info: 0x30bfcc7, fixp_error1 info: 0x7d, fsmId:0, tslot:3, thread:0, ctxid:0, blk:17, sublk:0, subErrType:4.[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:360]
+(EngineCore_DP0 pid=56461) Exception in thread Thread-4 (ffn_worker_loop):
+(EngineCore_DP1 pid=56462)        Kernel task happen error, retCode=0x26, [aicore exception].[FUNC:PreCheckTaskErr][FILE:davinci_kernel_task.cc][LINE:1493]
+(EngineCore_DP0 pid=56461) Traceback (most recent call last):
+(EngineCore_DP1 pid=56462)        rtDeviceSynchronizeWithTimeout execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:61]
+(EngineCore_DP0 pid=56461)   File "/usr/local/python3.11.14/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+(EngineCore_DP1 pid=56462)        wait for compute device to finish failed, runtime result = 507015.[FUNC:ReportCallError][FILE:log_inner.cpp][LINE:148]
+(EngineCore_DP1 pid=56462) 
+(EngineCore_DP0 pid=56461)     self.run()
+(EngineCore_DP0 pid=56461)   File "/usr/local/python3.11.14/lib/python3.11/threading.py", line 982, in run
+(EngineCore_DP0 pid=56461)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=56461)   File "/home/ttg_p2p/sources/jiusi-vllm-ascend/vllm_ascend/worker/worker.py", line 312, in ffn_worker_loop
+(EngineCore_DP0 pid=56461)     torch.npu.synchronize()
+(EngineCore_DP0 pid=56461)   File "/usr/local/python3.11.14/lib/python3.11/site-packages/torch_npu/npu/utils.py", line 72, in synchronize
+(EngineCore_DP0 pid=56461)     return torch_npu._C._npu_synchronize()
+(EngineCore_DP0 pid=56461)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=56461) RuntimeError: npuSynchronizeDevice:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:575 NPU function error: AclrtSynchronizeDeviceWithTimeout, error code is 507015
+(EngineCore_DP0 pid=56461) [ERROR] 2026-03-23-20:33:07 (PID:56461, Device:0, RankID:-1) ERR00100 PTA call acl api failed
+(EngineCore_DP0 pid=56461) [Error]: The aicore execution is abnormal. 
+(EngineCore_DP0 pid=56461)         Rectify the fault based on the error information in the ascend log.
+(EngineCore_DP0 pid=56461) EZ9999: Inner Error!
+(EngineCore_DP0 pid=56461) EZ9999[PID: 56461] 2026-03-23-20:33:07.728.956 (EZ9999):  The error from device(chipId:3, dieId:0), serial number is 6, there is an exception of fftsplus aivector error, core id is 0, error code = 0, dump info: pc start: 0x12c08124d000, current: 0x12c08124fa6c, vec error info: 0x221d748613, mte error info: 0x7d030be4c7, ifu error info: 0x200018007f140, ccu error info: 0xda64206200000000, cube error info: 0, biu error info: 0, aic error mask: 0x6500020bd00028c, para base: 0x12c10000e080.[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:347]
+(EngineCore_DP0 pid=56461)         TraceBack (most recent call last):
+(EngineCore_DP0 pid=56461)        The extend info: errcode:(0, 0x8000, 0) errorStr: When the D-cache reads and writes data to the UB, the response value returned by the bus is a non-zero value. fixp_error0 info: 0x30be4c7, fixp_error1 info: 0x7d, fsmId:0, tslot:5, thread:0, ctxid:0, blk:18, sublk:0, subErrType:4.[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:360]
+(EngineCore_DP0 pid=56461)        Kernel task happen error, retCode=0x26, [aicore exception].[FUNC:PreCheckTaskErr][FILE:davinci_kernel_task.cc][LINE:1493]
+(EngineCore_DP0 pid=56461)        rtDeviceSynchronizeWithTimeout execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:61]
+(EngineCore_DP0 pid=56461)        wait for compute device to finish failed, runtime result = 507015.[FUNC:ReportCallError][FILE:log_inner.cpp][LINE:148]
+(EngineCore_DP0 pid=56461) 
+
+A侧日志：
+(EngineCore_DP0 pid=56442) INFO 03-23 20:33:04 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:0, compute_gate:0
+(EngineCore_DP1 pid=56443) INFO 03-23 20:33:04 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:0, compute_gate:0
+(EngineCore_DP0 pid=56442) [2026-03-23 20:33:04] INFO CAMP2PAFDConnector.py:264: Compute gate for layer_idx: 0, topk_weights: None, topk_idx: None
+(EngineCore_DP1 pid=56443) [2026-03-23 20:33:04] INFO CAMP2PAFDConnector.py:264: Compute gate for layer_idx: 0, topk_weights: None, topk_idx: None
+(EngineCore_DP1 pid=56443) INFO 03-23 20:33:04 [deepseek_v2.py:1643] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP0 pid=56442) INFO 03-23 20:33:04 [deepseek_v2.py:1643] forward_m2n deepseek_v2 layer_idx:1 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP1 pid=56443) INFO 03-23 20:33:04 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:1, compute_gate:1
+(EngineCore_DP0 pid=56442) INFO 03-23 20:33:04 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:1, compute_gate:1
+[rank0]:[W323 20:33:06.472329820 compiler_depend.ts:164] Warning: Device do not support double dtype now, dtype cast replace with float. (function operator())
+[rank1]:[W323 20:33:06.490690470 compiler_depend.ts:164] Warning: Device do not support double dtype now, dtype cast replace with float. (function operator())
+(EngineCore_DP0 pid=56442) [2026-03-23 20:33:06] INFO CAMP2PAFDConnector.py:264: Compute gate for layer_idx: 1, topk_weights: tensor([[0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP0 pid=56442)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206]],
+(EngineCore_DP0 pid=56442)        device='npu:0'), topk_idx: tensor([[ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP0 pid=56442)         [ 4, 25, 57, 55, 26, 56, 24, 60]], device='npu:0', dtype=torch.int32)
+(EngineCore_DP0 pid=56442) INFO 03-23 20:33:06 [deepseek_v2.py:1643] forward_m2n deepseek_v2 layer_idx:2 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP0 pid=56442) INFO 03-23 20:33:06 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:2, compute_gate:1
+(EngineCore_DP1 pid=56443) [2026-03-23 20:33:06] INFO CAMP2PAFDConnector.py:264: Compute gate for layer_idx: 1, topk_weights: tensor([[0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206],
+(EngineCore_DP1 pid=56443)         [0.2324, 0.0564, 0.0479, 0.0364, 0.0300, 0.0273, 0.0208, 0.0206]],
+(EngineCore_DP1 pid=56443)        device='npu:0'), topk_idx: tensor([[ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60],
+(EngineCore_DP1 pid=56443)         [ 4, 25, 57, 55, 26, 56, 24, 60]], device='npu:0', dtype=torch.int32)
+(EngineCore_DP1 pid=56443) INFO 03-23 20:33:06 [deepseek_v2.py:1643] forward_m2n deepseek_v2 layer_idx:2 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP1 pid=56443) INFO 03-23 20:33:06 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:2, compute_gate:1
+(EngineCore_DP1 pid=56443) [2026-03-23 20:33:07] INFO CAMP2PAFDConnector.py:264: Compute gate for layer_idx: 2, topk_weights: tensor([[0.2031, 0.1436, 0.1084, 0.1035, 0.0281, 0.0186, 0.0157, 0.0148],
+(EngineCore_DP1 pid=56443)         [0.2031, 0.1436, 0.1084, 0.1035, 0.0281, 0.0186, 0.0157, 0.0148],
+(EngineCore_DP1 pid=56443)         [0.2031, 0.1436, 0.1084, 0.1035, 0.0281, 0.0186, 0.0157, 0.0148],
+(EngineCore_DP1 pid=56443)         [0.2031, 0.1436, 0.1084, 0.1035, 0.0281, 0.0186, 0.0157, 0.0148],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP1 pid=56443)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110]],
+(EngineCore_DP1 pid=56443)        device='npu:0'), topk_idx: tensor([[46,  8,  0, 19, 38, 51, 60, 31],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 60, 31],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 60, 31],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 60, 31],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP1 pid=56443)         [46,  8,  0, 19, 38, 51, 47, 60]], device='npu:0', dtype=torch.int32)
+(EngineCore_DP1 pid=56443) INFO 03-23 20:33:07 [deepseek_v2.py:1643] forward_m2n deepseek_v2 layer_idx:3 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP1 pid=56443) INFO 03-23 20:33:07 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:3, compute_gate:1
+(EngineCore_DP0 pid=56442) [2026-03-23 20:33:07] INFO CAMP2PAFDConnector.py:264: Compute gate for layer_idx: 2, topk_weights: tensor([[0.2031, 0.1436, 0.1084, 0.1035, 0.0281, 0.0186, 0.0157, 0.0148],
+(EngineCore_DP0 pid=56442)         [0.2031, 0.1436, 0.1084, 0.1035, 0.0281, 0.0186, 0.0157, 0.0148],
+(EngineCore_DP0 pid=56442)         [0.2031, 0.1436, 0.1084, 0.1035, 0.0281, 0.0186, 0.0157, 0.0148],
+(EngineCore_DP0 pid=56442)         [0.2031, 0.1436, 0.1084, 0.1035, 0.0281, 0.0186, 0.0157, 0.0148],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110],
+(EngineCore_DP0 pid=56442)         [0.2695, 0.1738, 0.1377, 0.0942, 0.0203, 0.0173, 0.0116, 0.0110]],
+(EngineCore_DP0 pid=56442)        device='npu:0'), topk_idx: tensor([[46,  8,  0, 19, 38, 51, 60, 31],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 60, 31],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 60, 31],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 60, 31],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60],
+(EngineCore_DP0 pid=56442)         [46,  8,  0, 19, 38, 51, 47, 60]], device='npu:0', dtype=torch.int32)
+(EngineCore_DP0 pid=56442) INFO 03-23 20:33:07 [deepseek_v2.py:1643] forward_m2n deepseek_v2 layer_idx:3 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP0 pid=56442) INFO 03-23 20:33:07 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:3, compute_gate:1
+(EngineCore_DP1 pid=56443) [2026-03-23 20:33:07] INFO CAMP2PAFDConnector.py:264: Compute gate for layer_idx: 3, topk_weights: tensor([[0.1118, 0.0762, 0.0332, 0.0315, 0.0282, 0.0270, 0.0267, 0.0258],
+(EngineCore_DP1 pid=56443)         [0.0732, 0.0630, 0.0522, 0.0457, 0.0410, 0.0400, 0.0334, 0.0298],
+(EngineCore_DP1 pid=56443)         [0.0859, 0.0398, 0.0396, 0.0381, 0.0334, 0.0330, 0.0330, 0.0322],
+(EngineCore_DP1 pid=56443)         [0.0532, 0.0491, 0.0488, 0.0447, 0.0410, 0.0386, 0.0359, 0.0334],
+(EngineCore_DP1 pid=56443)         [0.0952, 0.0854, 0.0645, 0.0557, 0.0530, 0.0417, 0.0304, 0.0276],
+(EngineCore_DP1 pid=56443)         [0.0913, 0.0598, 0.0381, 0.0374, 0.0352, 0.0303, 0.0281, 0.0280],
+(EngineCore_DP1 pid=56443)         [0.0559, 0.0554, 0.0500, 0.0479, 0.0459, 0.0449, 0.0422, 0.0330],
+(EngineCore_DP1 pid=56443)         [0.0674, 0.0613, 0.0571, 0.0544, 0.0500, 0.0471, 0.0403, 0.0359],
+(EngineCore_DP1 pid=56443)         [0.0840, 0.0767, 0.0693, 0.0684, 0.0544, 0.0496, 0.0461, 0.0310],
+(EngineCore_DP1 pid=56443)         [0.1338, 0.0879, 0.0654, 0.0342, 0.0309, 0.0295, 0.0278, 0.0270],
+(EngineCore_DP1 pid=56443)         [0.1328, 0.0884, 0.0693, 0.0337, 0.0327, 0.0308, 0.0273, 0.0270],
+(EngineCore_DP1 pid=56443)         [0.1211, 0.0845, 0.0364, 0.0317, 0.0300, 0.0280, 0.0262, 0.0260],
+(EngineCore_DP1 pid=56443)         [0.0806, 0.0703, 0.0535, 0.0444, 0.0444, 0.0417, 0.0330, 0.0315],
+(EngineCore_DP1 pid=56443)         [0.0957, 0.0435, 0.0408, 0.0366, 0.0364, 0.0332, 0.0325, 0.0322],
+(EngineCore_DP1 pid=56443)         [0.0747, 0.0669, 0.0618, 0.0488, 0.0378, 0.0320, 0.0317, 0.0306],
+(EngineCore_DP1 pid=56443)         [0.0962, 0.0786, 0.0723, 0.0496, 0.0444, 0.0356, 0.0337, 0.0332],
+(EngineCore_DP1 pid=56443)         [0.0894, 0.0640, 0.0525, 0.0356, 0.0339, 0.0286, 0.0275, 0.0253],
+(EngineCore_DP1 pid=56443)         [0.1167, 0.0586, 0.0442, 0.0356, 0.0334, 0.0320, 0.0320, 0.0264],
+(EngineCore_DP1 pid=56443)         [0.0928, 0.0811, 0.0613, 0.0396, 0.0393, 0.0383, 0.0376, 0.0344],
+(EngineCore_DP1 pid=56443)         [0.0820, 0.0554, 0.0493, 0.0330, 0.0315, 0.0315, 0.0310, 0.0308]],
+(EngineCore_DP1 pid=56443)        device='npu:0'), topk_idx: tensor([[22, 55,  9, 45, 54, 28, 51, 23],
+(EngineCore_DP1 pid=56443)         [22, 55, 45,  5, 59,  9, 12, 54],
+(EngineCore_DP1 pid=56443)         [55, 45, 22, 36,  5, 24,  9, 11],
+(EngineCore_DP1 pid=56443)         [ 9, 45,  1, 55, 42,  7, 46, 22],
+(EngineCore_DP1 pid=56443)         [55, 45,  9, 22,  5,  1, 54, 13],
+(EngineCore_DP1 pid=56443)         [22, 55, 63, 34,  9,  7,  5, 35],
+(EngineCore_DP1 pid=56443)         [45, 55, 13,  9, 25,  1,  5, 42],
+(EngineCore_DP1 pid=56443)         [22, 45, 55,  5, 15,  9,  1, 41],
+(EngineCore_DP1 pid=56443)         [22,  9, 55, 45,  5,  1, 18, 48],
+(EngineCore_DP1 pid=56443)         [22, 55, 45, 42,  9, 60, 13,  1],
+(EngineCore_DP1 pid=56443)         [55, 45, 22, 25, 35,  9, 15, 31],
+(EngineCore_DP1 pid=56443)         [22, 55,  9, 45, 54, 28,  1, 51],
+(EngineCore_DP1 pid=56443)         [22, 55, 45,  5,  9, 59, 12, 54],
+(EngineCore_DP1 pid=56443)         [55, 22, 45,  9, 36,  1,  5, 24],
+(EngineCore_DP1 pid=56443)         [ 1,  9, 45, 55, 22, 46,  7,  5],
+(EngineCore_DP1 pid=56443)         [22, 55, 45, 13,  9,  1,  7,  5],
+(EngineCore_DP1 pid=56443)         [55, 45, 22,  9,  5, 46,  1, 48],
+(EngineCore_DP1 pid=56443)         [22, 55,  9, 45,  1, 23, 59, 34],
+(EngineCore_DP1 pid=56443)         [45, 22, 55, 23,  9,  1, 42,  7],
+(EngineCore_DP1 pid=56443)         [55, 45, 22,  2,  9, 57, 60,  1]], device='npu:0', dtype=torch.int32)
+(EngineCore_DP0 pid=56442) [2026-03-23 20:33:07] INFO CAMP2PAFDConnector.py:264: Compute gate for layer_idx: 3, topk_weights: tensor([[0.1118, 0.0762, 0.0332, 0.0315, 0.0282, 0.0270, 0.0267, 0.0258],
+(EngineCore_DP0 pid=56442)         [0.0732, 0.0630, 0.0522, 0.0457, 0.0410, 0.0400, 0.0334, 0.0298],
+(EngineCore_DP0 pid=56442)         [0.0859, 0.0398, 0.0396, 0.0381, 0.0334, 0.0330, 0.0330, 0.0322],
+(EngineCore_DP0 pid=56442)         [0.0532, 0.0491, 0.0488, 0.0447, 0.0410, 0.0386, 0.0359, 0.0334],
+(EngineCore_DP0 pid=56442)         [0.0952, 0.0854, 0.0645, 0.0557, 0.0530, 0.0417, 0.0304, 0.0276],
+(EngineCore_DP1 pid=56443) INFO 03-23 20:33:07 [deepseek_v2.py:1643] forward_m2n deepseek_v2 layer_idx:4 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP0 pid=56442)         [0.0913, 0.0598, 0.0381, 0.0374, 0.0352, 0.0303, 0.0281, 0.0280],
+(EngineCore_DP0 pid=56442)         [0.0559, 0.0554, 0.0500, 0.0479, 0.0459, 0.0449, 0.0422, 0.0330],
+(EngineCore_DP0 pid=56442)         [0.0674, 0.0613, 0.0571, 0.0544, 0.0500, 0.0471, 0.0403, 0.0359],
+(EngineCore_DP0 pid=56442)         [0.0840, 0.0767, 0.0693, 0.0684, 0.0544, 0.0496, 0.0461, 0.0310],
+(EngineCore_DP0 pid=56442)         [0.1338, 0.0879, 0.0654, 0.0342, 0.0309, 0.0295, 0.0278, 0.0270],
+(EngineCore_DP0 pid=56442)         [0.1328, 0.0884, 0.0693, 0.0337, 0.0327, 0.0308, 0.0273, 0.0270],
+(EngineCore_DP0 pid=56442)         [0.1211, 0.0845, 0.0364, 0.0317, 0.0300, 0.0280, 0.0262, 0.0260],
+(EngineCore_DP0 pid=56442)         [0.0806, 0.0703, 0.0535, 0.0444, 0.0444, 0.0417, 0.0330, 0.0315],
+(EngineCore_DP0 pid=56442)         [0.0957, 0.0435, 0.0408, 0.0366, 0.0364, 0.0332, 0.0325, 0.0322],
+(EngineCore_DP0 pid=56442)         [0.0747, 0.0669, 0.0618, 0.0488, 0.0378, 0.0320, 0.0317, 0.0306],
+(EngineCore_DP0 pid=56442)         [0.0962, 0.0786, 0.0723, 0.0496, 0.0444, 0.0356, 0.0337, 0.0332],
+(EngineCore_DP0 pid=56442)         [0.0894, 0.0640, 0.0525, 0.0356, 0.0339, 0.0286, 0.0275, 0.0253],
+(EngineCore_DP0 pid=56442)         [0.1167, 0.0586, 0.0442, 0.0356, 0.0334, 0.0320, 0.0320, 0.0264],
+(EngineCore_DP0 pid=56442)         [0.0928, 0.0811, 0.0613, 0.0396, 0.0393, 0.0383, 0.0376, 0.0344],
+(EngineCore_DP0 pid=56442)         [0.0820, 0.0554, 0.0493, 0.0330, 0.0315, 0.0315, 0.0310, 0.0308]],
+(EngineCore_DP0 pid=56442)        device='npu:0'), topk_idx: tensor([[22, 55,  9, 45, 54, 28, 51, 23],
+(EngineCore_DP0 pid=56442)         [22, 55, 45,  5, 59,  9, 12, 54],
+(EngineCore_DP0 pid=56442)         [55, 45, 22, 36,  5, 24,  9, 11],
+(EngineCore_DP0 pid=56442)         [ 9, 45,  1, 55, 42,  7, 46, 22],
+(EngineCore_DP0 pid=56442)         [55, 45,  9, 22,  5,  1, 54, 13],
+(EngineCore_DP0 pid=56442)         [22, 55, 63, 34,  9,  7,  5, 35],
+(EngineCore_DP0 pid=56442)         [45, 55, 13,  9, 25,  1,  5, 42],
+(EngineCore_DP0 pid=56442)         [22, 45, 55,  5, 15,  9,  1, 41],
+(EngineCore_DP0 pid=56442)         [22,  9, 55, 45,  5,  1, 18, 48],
+(EngineCore_DP0 pid=56442)         [22, 55, 45, 42,  9, 60, 13,  1],
+(EngineCore_DP0 pid=56442)         [55, 45, 22, 25, 35,  9, 15, 31],
+(EngineCore_DP0 pid=56442)         [22, 55,  9, 45, 54, 28,  1, 51],
+(EngineCore_DP0 pid=56442)         [22, 55, 45,  5,  9, 59, 12, 54],
+(EngineCore_DP0 pid=56442)         [55, 22, 45,  9, 36,  1,  5, 24],
+(EngineCore_DP0 pid=56442)         [ 1,  9, 45, 55, 22, 46,  7,  5],
+(EngineCore_DP0 pid=56442)         [22, 55, 45, 13,  9,  1,  7,  5],
+(EngineCore_DP0 pid=56442)         [55, 45, 22,  9,  5, 46,  1, 48],
+(EngineCore_DP0 pid=56442)         [22, 55,  9, 45,  1, 23, 59, 34],
+(EngineCore_DP0 pid=56442)         [45, 22, 55, 23,  9,  1, 42,  7],
+(EngineCore_DP0 pid=56442)         [55, 45, 22,  2,  9, 57, 60,  1]], device='npu:0', dtype=torch.int32)
+(EngineCore_DP0 pid=56442) INFO 03-23 20:33:07 [deepseek_v2.py:1643] forward_m2n deepseek_v2 layer_idx:4 start_loc:[0] stage_idx:0, hidden_states:torch.Size([20, 2048])
+(EngineCore_DP1 pid=56443) INFO 03-23 20:33:07 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:4, compute_gate:1
+(EngineCore_DP0 pid=56442) INFO 03-23 20:33:07 [deepseek_v2.py:1680] ttg forward_m2n layer_idx:4, compute_gate:1
