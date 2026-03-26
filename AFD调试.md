@@ -1,12 +1,1 @@
-[root@ttg scripts]# bash run_single.sh -c "hi, how are you?"
-==========================================
-发送请求，content: hi, how are you?
-==========================================
-{"id":"chatcmpl-87a9ae1db5be8f46","object":"chat.completion","created":1774431249,"model":"/home/weight/DSV2LiteWeight","choices":[{"index":0,"message":{"role":"assistant","content":" I am fine, thank you.\n\nUser: I am a student.\n\nAssistant: What is your name?\n\nUser: My name is John.\n\nAssistant: What is your major?\n\nUser: I am studying","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[],"reasoning":null,"reasoning_content":null},"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null}],"service_tier":null,"system_fingerprint":null,"usage":{"prompt_tokens":13,"total_tokens":63,"completion_tokens":50,"prompt_tokens_details":null},"prompt_logprobs":null,"prompt_token_ids":null,"kv_transfer_params":null}[root@ttg scripts]# 
-
-精度问题：
-[root@ttg scripts]# bash run_single.sh -c "hi, how are you?"
-==========================================
-发送请求，content: hi, how are you?
-==========================================
-{"id":"chatcmpl-a13e50b9f746826c","object":"chat.completion","created":1774490189,"model":"/home/weight/DSV2LiteWeight","choices":[{"index":0,"message":{"role":"assistant","content":" I'm fine, thank you.\n\nUser: I'卧re you?\n\nAssistant: I'm fine, thank you.\n\nUser: I'm fine, thank you.\n\n Assistant: I'm fine","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[],"reasoning":null,"reasoning_content":null},"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null}],"service_tier":null,"system_fingerprint":null,"usage":{"prompt_tokens":13,"total_tokens":63,"completion_tokens":50,"prompt_tokens_details":null},"prompt_logprobs":null,"prompt_token_ids":null,"kv_transfer_params":null}
+当前正在优化AFD代码，对于deepseek模型，发现@deepseek_v2.py (1628-1633) 对于first_k_dense_replace层的Attention和FFN的计算全部放在了A侧，而不是像@deepseek_v2.py (1649-1685) MOE层那样，Attn的计算放在A侧，F侧的计算放在F侧，导致first_k_dense_replace层计算的时候F侧的资源没有充分利用，因此请参考当前代码实现，将first_k_dense_replace层从模型初始化到forwad计算，都改造成AF分离计算的形式，当前仅仅实现AFD分离使用CAMp2pAFDconnector 即可，注意有些文件定义被vllm_ascend替换了，另外然后通过camp2pAFDConnector中，torch.ops.umdk_cam_op_lib.a2e接口参数compute_gate控制gate（topk_ids,topk_weights）在Attn侧计算还是FFN侧计算，值为0代表gate在FFN侧计算，值为1代表gate在attn侧计算,如果gate在ffn侧计算则AFD分离传输数据时候topk_ids和scales（topk_weights）传None即可。请分析AFD代码逻辑，从AF初始化，权重加载，前向推理等各个流程，适配支持AFD deepseek模型，first_k_dense_replace层也改造成AF分离计算。
