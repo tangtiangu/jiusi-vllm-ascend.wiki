@@ -1,1 +1,1 @@
-请分析当前为什么compute_gate_on_attention=False，开启AFD时候，开启TP > 1精度不对，而TP=1，DP > 1时，精度是ok的，目前怀疑是vllm_ascend中MOE forward计算时候有问题，compute_gate_on_attention=False，主要是将AFD中gate的计算部门放置到F侧
+Fetch and follow instructions from https://raw.githubusercontent.com/obra/superpowers/refs/heads/main/.opencode/INSTALL.md
