@@ -1,30 +1,4 @@
-vllm serve "$MODEL_PATH" \
-    --data-parallel-size $NUM_DEVICES \
-    --enable-expert-parallel \
-    --max_num_batched_tokens $BSIZE \
-    --compilation-config "$COMPILATION_CONFIG"  \
-    --dbo-prefill-token-threshold 12 \
-    --dbo-decode-token-threshold 2 \
-    --no-enable-prefix-caching \
-    --trust-remote-code \
-    --gpu-memory-utilization 0.9 \
-    --ubatch-size $UBATCH_SIZE \
-    --max_num_seqs $BSIZE \
-    --max-model-len $MAX_MODEL_LEN \
-    --afd-config "$AFD_CONFIG" \
-    --additional-config '{
+请使用上述D:\AFD\性能测试\AFD\afd-skills\ascend-afd-profile\SKILL.md分析D:\AFD\性能测试\AFD\3_31下面的实验结果BSIZE_24_8A8F_UB2_IN8192_E8_20260331_191941_top9和BSIZE_24_8A8F_UB2_IN8192_E8_20260331_153020。问题1：AFD开启top9之后（配置：--additional-config '{
         "enable_force_load_balance": "True",
-        "mix_placement": "True",
-        "expert_map_path": "/home/ttg_p2p/scripts/afd/vllm-ascend-afd-auto-script/asymmetry/expert_map8_mix_dsv2_lite.json"
-    }' \
-    --kv-transfer-config '{
-        "kv_connector": "DecodeBenchConnector",
-        "kv_role": "kv_both",
-        "kv_connector_extra_config": {
-            "fill_mean": 0.015,
-            "fill_std": 0.0
-        }
-    }' \
-   2>&1  > "$LOG_FILE"
-
-0;36m(EngineCore_DP0 pid=167313)^[[0;0m INFO 03-31 16:51:26 [eplb_utils.py:66] ttg init_eplb_config expert_map_path: None
+        "mix_placement": "True"}
+    }'） ，从 （compute_gate_on_attention=False）profile文件分析看，不开启Top9时候，对于dsv2模型，共享专家数为2，但是并没有看见AscendSharedFusedMoE.forward_impl中关于共享专家计算部分的算子执行shared_out = self._forward_shared_experts @jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py ；问题2，请分析开启Top9之后，在F侧，计算完moeGatingTopK之后，相比不开启top9多了很多额外的算子操作，是否这里带来了性能裂化（比top9融合共享专家计算带来的性能优化裂化更多），请基于开启和不开启top9的profile文件和代码分析上述两个问题 @jiusi-vllm-ascend/vllm_ascend/distributed/CAMP2PAFDConnector.py @jiusi-vllm-ascend/vllm_ascend/worker/npu_ffn_model_runner_v1.py @jiusi-vllm/vllm/model_executor/models/deepseek_v2.py @jiusi-vllm-ascend/vllm_ascend/ops/fused_moe/fused_moe.py @jiusi-vllm-ascend/vllm_ascend/patch/worker/patch_deepseekv3.py 
