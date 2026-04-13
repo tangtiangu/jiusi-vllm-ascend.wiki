@@ -1,4 +1,4 @@
-EP4_8(4_10)																
+# EP4_8(4_10)																
 Timestamp	BSIZE	DP	Total_Batch	Request_Count	OutTokenThru	INPUT_LEN	OUTPUT_LEN	EXPERT_PER_RANK	TPOT_AVG	TPOT_MIN	TPOT_MAX	TPOT_MED	TPOT_P75	TPOT_P90	TPOT_P99	Thru_Per_Die
 2026-04-10_11:33:57	24	4	96	1536	4248.8515	2048	1024	8	21.3	20.1	31.2	20.2	20.4	25.7	31.2	1062.2128
 2026-04-10_11:43:11	24	4	96	1536	4188.6252	2048	1024	4	21.6	20.2	36.4	20.3	20.3	25.6	36.4	1047.1563
@@ -42,3 +42,95 @@ Timestamp	BSIZE	DP	Total_Batch	Request_Count	OutTokenThru	INPUT_LEN	OUTPUT_LEN	E
 2026-04-10_20:40:42	64	4	256	4096	1293.772	32768	1024	8	362.9	0	6181.3	86.1	94.9	888.3	6087	323.443
 2026-04-10_21:07:19	80	4	320	5120	3773.287	16384	1024	8	79.8	72	94.7	78.9	79.1	84.4	94.5	943.3218
 2026-04-10_21:16:15	80	4	320	5120	1357.912	32768	1024	8	53.8	0	585.8	91.2	101.2	101.3	181.7	339.4779
+
+
+# AFD_8A8F																		
+Timestamp	Run_Dir	BSIZE	DP	InputLen	Total_Batch_Size	Request_Count	OutTokenThru(token/s)	ATTN_CNT	FFN_CNT	EXPERT_PER_RANK	TPOT_AVG	TPOT_MIN	TPOT_MAX	TPOT_MED	TPOT_P75	TPOT_P90	TPOT_P99	THROUGHPUT_PER_DIE
+2026-04-09_21:25:29	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A8F_UB2_IN2048_E8_20260409_211638	24	8	2k	192	3072	8478.445	8	8	8	21.4	17.4	51.1	18.7	18.7	31.2	51.1	529.9027
+2026-04-09_21:37:38	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A8F_UB3_IN2048_E8_20260409_212648	24	8	2k	192	3072	6399.214	8	8	8	28.7	17.5	54.2	26.2	26.3	40.6	54.2	399.9508
+2026-04-09_22:16:44	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A8F_UB2_IN4096_E8_20260409_213900	24	8	4k	192	3072	851.0833	8	8	8	965.4	0	21276.4	18.7	18.8	31.4	12114.5	53.1927
+2026-04-09_22:28:58	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A8F_UB3_IN4096_E8_20260409_221804	24	8	4k	192	3072	6352.343	8	8	8	28.8	19.3	55.4	26.2	26.3	40.6	55.3	397.0214
+2026-04-09_22:39:35	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A8F_UB2_IN8192_E8_20260409_223022	24	8	8k	192	3072	7990.658	8	8	8	22.4	19.1	57.3	19.3	19.3	32.1	57.3	499.4161
+2026-04-09_22:52:06	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A8F_UB3_IN8192_E8_20260409_224055	24	8	8k	192	3072	6149.068	8	8	8	29.6	23.3	66	26.3	26.4	40.8	66	384.3167
+2026-04-09_23:05:03	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A8F_UB2_IN16384_E8_20260409_225326	24	8	16k	192	3072	6038.547	8	8	8	29.7	25.8	64.7	26.6	26.6	39.2	64.7	377.4091
+2026-04-09_23:19:05	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A8F_UB3_IN16384_E8_20260409_230622	24	8	16k	192	3072	5327.001	8	8	8	33.9	29.4	71	30.5	30.5	39.6	70.9	332.9375
+2026-04-10_00:01:15	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_8A8F_UB2_IN2048_E8_20260409_235211	32	8	2k	256	4096	10880.83	8	8	8	22.2	18.5	56.9	19.1	19.2	31.8	56.8	680.0518
+2026-04-10_00:14:03	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_8A8F_UB2_IN4096_E8_20260410_000458	32	8	4k	256	4096	10889.83	8	8	8	22	19	51.6	19.2	19.2	31.9	51.6	680.6142
+2026-04-10_00:27:32	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_8A8F_UB2_IN8192_E8_20260410_001748	32	8	8k	256	4096	9880.498	8	8	8	24.2	21.1	53.9	21.4	21.4	28.6	53.8	617.5311
+2026-04-10_00:44:06	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_8A8F_UB2_IN16384_E8_20260410_003118	32	8	16k	256	4096	7072.882	8	8	8	33.8	29.2	68.7	30.8	31	38.1	68.6	442.0551
+2026-04-10_01:28:49	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_8A8F_UB2_IN2048_E8_20260410_011934	40	8	2k	320	5120	13295.63	8	8	8	22.5	19.5	52.1	19.8	19.9	32.4	52.1	830.977
+2026-04-10_01:42:00	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_8A8F_UB2_IN4096_E8_20260410_013234	40	8	4k	320	5120	12930.15	8	8	8	23.1	19.8	57.7	19.9	20	32.7	57.6	808.1341
+2026-04-10_01:56:38	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_8A8F_UB2_IN8192_E8_20260410_014544	40	8	8k	320	5120	10670.45	8	8	8	27.9	24.5	62.7	24.8	25.1	35.7	62.6	666.9031
+2026-04-10_02:14:49	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_8A8F_UB2_IN16384_E8_20260410_020022	40	8	16k	320	5120	7596.231	8	8	8	39.3	34.1	74.3	36.3	36.4	49	74.2	474.7644
+2026-04-10_03:00:18	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_8A8F_UB2_IN2048_E8_20260410_025020	64	8	2k	512	8192	19274.87	8	8	8	23.5	21	43.2	21.3	21.4	34.1	43	1204.68
+2026-04-10_03:14:31	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_8A8F_UB2_IN4096_E8_20260410_030403	64	8	4k	512	8192	18025.31	8	8	8	26.1	22.7	50.9	23.7	23.7	36.4	50.8	1126.582
+2026-04-10_03:31:37	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_8A8F_UB2_IN8192_E8_20260410_031816	64	8	8k	512	8192	13178.81	8	8	8	36.2	31.3	71.1	33.3	33.4	45.8	70.9	823.6756
+2026-04-10_03:54:19	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_8A8F_UB2_IN16384_E8_20260410_033523	64	8	16k	512	8192	8785.804	8	8	8	54.7	44.6	90.7	51.9	52.1	64.3	90.5	549.1127
+2026-04-10_04:41:33	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_8A8F_UB2_IN2048_E8_20260410_042958	80	8	2k	640	10240	19711.76	8	8	8	24.7	22.2	44.5	22.4	22.5	33.6	44.3	1231.985
+2026-04-10_04:58:04	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_8A8F_UB2_IN4096_E8_20260410_044518	80	8	4k	640	10240	17420.59	8	8	8	29.9	26.5	59.8	27.1	28	39.7	59.6	1088.787
+2026-04-10_05:16:55	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_8A8F_UB2_IN8192_E8_20260410_050149	80	8	8k	640	10240	14212.36	8	8	8	41.9	37.9	71.7	39.1	39.3	51.6	71.5	888.2724
+2026-04-10_05:42:44	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_8A8F_UB2_IN16384_E8_20260410_052041	80	8	16k	640	10240	9204.205	8	8	8	65.3	52.9	106.8	62.2	62.5	74.7	106.2	575.2627
+2026-04-10_06:30:37	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_96_8A8F_UB2_IN2048_E8_20260410_061732	96	8	2k	768	12288	20334.95	8	8	8	25.3	23.1	45.7	23.4	23.5	29	45.5	1270.934
+2026-04-10_06:46:43	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_96_8A8F_UB3_IN2048_E8_20260410_063157	96	8	2k	768	12288	17489.81	8	8	8	32.9	28.3	51.3	31.3	31.4	38.2	51.1	1093.113
+2026-04-10_07:02:49	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_96_8A8F_UB2_IN4096_E8_20260410_064804	96	8	4k	768	12288	17585.92	8	8	8	31.3	28.4	51.6	29.2	29.5	40.5	51.2	1099.12
+2026-04-10_07:19:31	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_96_8A8F_UB3_IN4096_E8_20260410_070408	96	8	4k	768	12288	16666.9	8	8	8	36.7	33.5	62.1	34.2	34.7	48.8	61.9	1041.681
+2026-04-10_07:38:24	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_96_8A8F_UB2_IN8192_E8_20260410_072053	96	8	8k	768	12288	14297.68	8	8	8	46.3	41.3	77.1	43.5	43.8	56	76.9	893.6051
+2026-04-10_07:58:11	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_96_8A8F_UB3_IN8192_E8_20260410_073943	96	8	8k	768	12288	13415.03	8	8	8	51.6	46.9	79.1	48.9	49.3	63.5	78.9	838.4395
+																		
+																		
+# AFD_8A4F																		
+Timestamp	Run_Dir	BSIZE	DP	InputLen	Total_Batch_Size	Request_Count	OutTokenThru(token/s)	ATTN_CNT	FFN_CNT	EXPERT_PER_RANK	TPOT_AVG	TPOT_MIN	TPOT_MAX	TPOT_MED	TPOT_P75	TPOT_P90	TPOT_P99	THROUGHPUT_PER_DIE
+2026-04-10_12:03:58	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A4F_UB2_IN2048_E8_20260410_115453	24	8	2k	192	3072	8133.4694	8	4	8	22.3	18.5	47	19.9	19.9	32.2	47	677.7891
+2026-04-10_12:14:09	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A4F_UB2_IN4096_E8_20260410_120448	24	8	4k	192	3072	7849.8327	8	4	8	23.1	19.8	57.8	20	20	32.3	57.7	654.1527
+2026-04-10_12:24:29	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A4F_UB2_IN8192_E8_20260410_121500	24	8	8k	192	3072	7702.9499	8	4	8	23.3	20	57.9	20.2	20.2	32.6	57.9	641.9124
+2026-04-10_12:36:55	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A4F_UB2_IN16384_E8_20260410_122520	24	8	16k	192	3072	6060.6806	8	4	8	29.5	25.6	64.6	26.4	26.5	37.3	64.5	505.0567
+2026-04-10_12:44:32	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_8A4F_UB2_IN2048_E8_20260410_123746	32	8	2k	256	4096	9828.5668	8	4	8	44.9	0	2675.9	20.5	20.6	32.8	322.1	819.0472
+2026-04-10_13:32:47	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_8A4F_UB2_IN8192_E8_20260410_132254	32	8	8k	256	4096	9758.3003	8	4	8	24.5	21.1	59.4	21.3	21.4	28.3	59.2	813.1916
+2026-04-10_13:46:22	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_8A4F_UB2_IN16384_E8_20260410_133337	32	8	16k	256	4096	7071.6931	8	4	8	33.8	29.4	68.6	30.7	30.9	37.7	68.5	589.3077
+2026-04-10_13:56:50	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_8A4F_UB2_IN2048_E8_20260410_134713	40	8	2k	320	5120	12584.0871	8	4	8	23.7	21	48.6	21.4	21.5	33.9	48.6	1048.6739
+2026-04-10_14:07:24	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_8A4F_UB2_IN4096_E8_20260410_135741	40	8	4k	320	5120	12404.7397	8	4	8	24	21.3	48.9	21.6	21.7	34.1	48.9	1033.7283
+2026-04-10_14:38:56	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_48_8A4F_UB2_IN2048_E8_20260410_142908	48	8	2k	384	6144	14803.6655	8	4	8	24.2	21.6	44	22.1	22.2	34.5	43.9	1233.6387
+2026-04-10_14:49:58	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_48_8A4F_UB2_IN4096_E8_20260410_143947	48	8	4k	384	6144	14027.0035	8	4	8	25.5	22.2	60.4	22.3	22.4	34.7	60.3	1168.9169
+2026-04-10_15:02:27	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_48_8A4F_UB2_IN8192_E8_20260410_145049	48	8	8k	384	6144	11771.7045	8	4	8	30.2	26.2	65.2	27.4	27.5	34.6	65.1	980.9753
+2026-04-10_15:19:13	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_48_8A4F_UB2_IN16384_E8_20260410_150318	48	8	16k	384	6144	8096.6376	8	4	8	44.2	37.3	79	41.3	41.6	53.9	78.8	674.7198
+2026-04-10_15:30:29	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_8A4F_UB2_IN2048_E8_20260410_152004	64	8	2k	512	8192	18195.7743	8	4	8	25.4	23	45.4	23.3	23.4	35.9	45.3	1516.3145
+2026-04-10_15:42:02	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_8A4F_UB2_IN4096_E8_20260410_153119	64	8	4k	512	8192	17599.9097	8	4	8	26.2	23.4	51	23.8	23.8	36.1	50.9	1466.6591
+2026-04-10_15:56:11	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_8A4F_UB2_IN8192_E8_20260410_154252	64	8	8k	512	8192	13244.0639	8	4	8	36	31.1	66	33.4	33.5	45.8	65.9	1103.6719
+2026-04-10_16:16:02	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_8A4F_UB2_IN16384_E8_20260410_155702	64	8	16k	512	8192	8764.5424	8	4	8	54.7	45.4	90.1	52	52.3	64.1	89.7	730.3785
+2026-04-10_16:28:46	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_8A4F_UB2_IN2048_E8_20260410_161653	80	8	2k	640	10240	19247.6561	8	4	8	27	24.4	48	24.7	24.7	37.3	47.8	1603.9713
+2026-04-10_16:55:48	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_8A4F_UB2_IN2048_E8_20260410_164337	80	8	2k	640	10240	18635.1363	8	4	8	27	24.2	51.8	24.5	24.6	37	51.6	1552.928
+2026-04-10_17:05:03	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_8A4F_UB2_IN4096_E8_20260410_165639	80	8	4k	640	10240	15575.2579	8	4	8	173.5	0	45791.2	26.9	29.5	39.4	5098.1	1297.9381
+2026-04-10_17:21:22	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_8A4F_UB2_IN8192_E8_20260410_170553	80	8	8k	640	10240	13878.5438	8	4	8	42.3	38.3	76.9	39.2	40	51.5	76.7	1156.5453
+2026-04-10_17:44:22	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_8A4F_UB2_IN16384_E8_20260410_172213	80	8	16k	640	10240	9190.7271	8	4	8	65.1	54	101.3	62.3	62.6	74.5	101	765.8939
+2026-04-13_10:39:38	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_8A4F_UB2_IN32768_E8_20260413_102315	24	8	32k	192	3072	4118.31	8	4	8	43.4	36.9	61.9	40.3	45.5	56.3	61.9	343.1924
+2026-04-13_10:59:19	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_8A4F_UB2_IN32768_E8_20260413_104028	32	8	32k	256	4096	4598.986	8	4	8	52.1	41.9	70.9	49.3	54.3	65.2	70.7	383.2488
+																		
+																		
+																		
+ AFD_12A4F																		
+Timestamp	Run_Dir	BSIZE	DP	InputLen	Total_Batch_Size	Request_Count	OutTokenThru(token/s)	ATTN_CNT	FFN_CNT	EXPERT_PER_RANK	TPOT_AVG	TPOT_MIN	TPOT_MAX	TPOT_MED	TPOT_P75	TPOT_P90	TPOT_P99	THROUGHPUT_PER_DIE
+2026-04-10_17:52:35	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_12A4F_UB2_IN2048_E8_20260410_174544	24	12	2k	288	4608	10804.63	12	4	8	54.3	0	1161.2	21.4	21.4	98.6	751.2	675.2892
+2026-04-10_18:03:26	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_12A4F_UB2_IN4096_E8_20260410_175325	24	12	4k	288	4608	10718.74	12	4	8	25.3	21	69.9	21.5	21.7	33.9	69.8	669.9209
+2026-04-10_18:14:40	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_12A4F_UB2_IN8192_E8_20260410_180416	24	12	8k	288	4608	10252.27	12	4	8	26.3	21.5	81	21.9	21.9	28.9	81	640.7668
+2026-04-10_18:27:37	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_12A4F_UB2_IN16384_E8_20260410_181531	24	12	16k	288	4608	8549.217	12	4	8	31.2	25.9	86.4	26.8	26.9	39.2	86.2	534.326
+2026-04-10_18:45:18	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_24_12A4F_UB2_IN32768_E8_20260410_182828	24	12	32k	288	4608	5985.866	12	4	8	44.8	35.3	78.7	40.8	45.9	56.9	78.4	374.1166
+2026-04-10_18:56:24	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_12A4F_UB2_IN2048_E8_20260410_184609	32	12	2k	384	6144	13894.98	12	4	8	25.9	21.2	65.6	22.5	22.6	34.9	65.5	868.4361
+2026-04-10_19:07:33	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_12A4F_UB2_IN4096_E8_20260410_185714	32	12	4k	384	6144	13768.58	12	4	8	26.1	22.4	65.8	22.7	22.7	35.2	65.7	860.536
+2026-04-10_19:19:09	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_12A4F_UB2_IN8192_E8_20260410_190823	32	12	8k	384	6144	13065	12	4	8	27.3	22.6	82.3	22.9	23	35.4	82.1	816.5626
+2026-04-10_19:33:22	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_12A4F_UB2_IN16384_E8_20260410_192000	32	12	16k	384	6144	10106.88	12	4	8	35.3	29.6	85.3	31.3	31.5	43.8	85	631.6797
+2026-04-10_19:53:38	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_32_12A4F_UB2_IN32768_E8_20260410_193413	32	12	32k	384	6144	6693.053	12	4	8	53.6	41	87.8	49.7	54.7	67	87.3	418.3157
+2026-04-10_20:05:07	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_12A4F_UB2_IN2048_E8_20260410_195428	40	12	2k	480	7680	16516.83	12	4	8	27.1	22.6	71.7	23.3	23.4	35.8	71.6	1032.302
+2026-04-10_20:16:29	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_12A4F_UB2_IN4096_E8_20260410_200558	40	12	4k	480	7680	16777.19	12	4	8	26.6	22.9	66.5	23.2	23.2	35.6	66.3	1048.574
+2026-04-10_20:28:45	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_12A4F_UB2_IN8192_E8_20260410_201720	40	12	8k	480	7680	15133.61	12	4	8	29.4	24.7	79.4	25.3	25.4	37.7	79.2	945.8506
+2026-04-10_20:44:35	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_12A4F_UB2_IN16384_E8_20260410_202936	40	12	16k	480	7680	10916.25	12	4	8	40.9	33.8	96.2	36.6	36.7	48.9	95.8	682.2655
+2026-04-10_21:07:47	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_40_12A4F_UB2_IN32768_E8_20260410_204526	40	12	32k	480	7680	7051.476	12	4	8	63.9	47.4	102.9	60	64.8	80.9	97.4	440.7172
+2026-04-10_22:02:03	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_12A4F_UB2_IN4096_E8_20260410_214745	64	12	4k	768	12288	18332.37	12	4	8	28.7	25.6	64.6	26	26.3	38.5	64.3	1145.773
+2026-04-10_22:19:35	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_12A4F_UB2_IN8192_E8_20260410_220254	64	12	8k	768	12288	15239.47	12	4	8	36.5	30.5	87.5	32.9	33.1	45.4	87.2	952.4668
+2026-04-10_22:41:25	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_64_12A4F_UB2_IN16384_E8_20260410_222025	64	12	16k	768	12288	11772.72	12	4	8	55.7	43.2	106.2	51.9	52.2	64.5	105.8	735.7947
+2026-04-10_23:38:47	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_12A4F_UB2_IN2048_E8_20260410_232137	80	12	2k	960	15360	18402.89	12	4	8	30	27.4	55.2	28.2	28.4	33.2	54.8	1150.181
+2026-04-10_23:56:57	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_12A4F_UB2_IN4096_E8_20260410_233937	80	12	4k	960	15360	18225.51	12	4	8	30.9	27.7	66.6	28.4	28.7	37.4	66.1	1139.094
+2026-04-11_00:18:03	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_12A4F_UB2_IN8192_E8_20260410_235747	80	12	8k	960	15360	15161.25	12	4	8	41.9	33.4	94	38.7	38.9	49.5	93.6	947.5781
+2026-04-11_00:44:29	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_80_12A4F_UB2_IN16384_E8_20260411_001854	80	12	16k	960	15360	11752.35	12	4	8	66	49.9	121.8	61.9	62.3	74.3	121.5	734.522
+2026-04-11_01:46:12	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_96_12A4F_UB2_IN2048_E8_20260411_012537	96	12	2k	1152	18432	17896.4	12	4	8	36.9	34.9	57.7	35.5	35.7	40.9	57.3	1118.525
+2026-04-11_02:08:30	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_96_12A4F_UB2_IN4096_E8_20260411_014702	96	12	4k	1152	18432	17048.77	12	4	8	38.7	35.6	68.8	36.7	37.1	43.4	68.3	1065.548
+2026-04-11_02:34:18	/home/ttg_p2p/scripts/vllm-ascend-afd-auto-script/asymmetry/AFD/benchmark_results/BSIZE_96_12A4F_UB2_IN8192_E8_20260411_020921	96	12	8k	1152	18432	14385.59	12	4	8	47.4	42.1	93.9	43.8	44.9	55.6	93.4	899.0992
