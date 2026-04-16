@@ -1,1 +1,1 @@
-对于vllm+vllm_ascend，deepseekV3模型，在计算moe 路由专家 @jiusi-vllm-ascend/vllm_ascend/patch/worker/patch_deepseekv3.py 时候，是将每卡所有的路由专家权重都加载到HBM，还是只是将topk激活的路由专家权重都加载到HBM呢
+对于vllm+vllm_ascend，deepseekV3模型，在计算moe 路由专家 @jiusi-vllm-ascend/vllm_ascend/patch/worker/patch_deepseekv3.py 时候，纠正，是想问MOE计算时候是将每卡所有的路由专家权重都从HBM加载到L2Cache，还是只是将topk激活的路由专家权重从HBM加载到L2Cache
