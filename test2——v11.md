@@ -1,3 +1,17 @@
+# AFD吞吐量公式
+throughput = attn_bs × micro_batch_num × attn_die / total_die / e2e_time × 1000
+
+# 等价于
+throughput = C × attn_bs / e2e_time  (C为常数)
+
+# MoE层端到端时间（考虑微批次并行）
+e2e_time_per_moe_layer = max(
+    attn_time + moe_time + commu_time,                          # 串行模式
+    max(attn_time, max(moe_time, commu_time)) * micro_batch_num # 并行模式
+)
+
+
+
 # 改进的搜索策略
 def search_optimal_bs(self, attn_die, ffn_die):
     """找到最优吞吐的attn_bs，而不仅仅是满足约束的最大bs"""
