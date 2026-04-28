@@ -1,1 +1,1 @@
-https://github.com/vllm-project/vllm/pull/30120
+[[RFC]: Elastic ](https://github.com/vllm-project/vllm/issues/27584)[Attn](https://github.com/vllm-project/vllm/issues/27584)[-FFN Disaggregation · Issue #27584 · ](https://github.com/vllm-project/vllm/issues/27584)[vllm](https://github.com/vllm-project/vllm/issues/27584)[-project/](https://github.com/vllm-project/vllm/issues/27584)[vllm](https://github.com/vllm-project/vllm/issues/27584)
