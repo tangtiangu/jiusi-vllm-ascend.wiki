@@ -15,3 +15,6 @@ https://github.com/vllm-project/vllm/pull/22179
 1、与同步方案相比，其优势在于：TTFT/TPOT 波动较小。同步方案在重新排序时会阻塞推理过程，导致 TTFT/TPOT 时间增加数百毫秒-数秒。
 2、代码难度实现高，要保证每一层专家权重同步后精度对齐，其中涉及cuda.Stream 异步多流、同一layer all_reduce同步以及异步线程的使用等等。
 3、在社区影响力比较大，应用场景多
+
+
+https://github.com/vllm-project/vllm/pull/34861
