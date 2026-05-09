@@ -8,3 +8,6 @@
 </div><!--EndFragment-->
 </body>
 </html>
+
+
+http://cidownload.openharmony.cn/service/clientV2.zip 
