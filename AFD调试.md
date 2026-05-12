@@ -1,2 +1,4 @@
+<img width="476" height="196" alt="image" src="https://github.com/user-attachments/assets/a867e4b5-8bf4-4df0-9003-dda860be6a39" />
 
-【PC Claw】右侧智能体工作空间，在线预览工作产物、任务todo执行情况展示（jiuwenClaw有数据返回） | 【PC Claw】右侧智能体工作空间，在线预览工作产物、任务todo执行情况展示（jiuwenClaw有数据返回）高：ppt（含html场景）、markdown、html中：word、excel
+
+<img width="962" height="536" alt="image" src="https://github.com/user-attachments/assets/5f030d91-e275-4ba9-8e84-197f41461d03" />
