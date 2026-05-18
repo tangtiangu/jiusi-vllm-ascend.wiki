@@ -1,1 +1,1 @@
-<img width="2476" height="850" alt="image" src="https://github.com/user-attachments/assets/1fd4fce9-4466-44bc-b65a-fec93d810c61" />
+基于一场典型的产品迭代项目推进会，帮我自动生成一篇完整规范的会议纪要，结构清晰，要素齐全，把讨论焦点、达成共识、遗留问题、责任人与时间节点全部写清楚，格式符合企业正式文件要求
