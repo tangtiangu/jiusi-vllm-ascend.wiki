@@ -1,11 +1,7 @@
-写作线程在读R-MF-2-003时看到乱码？让我立即检查当前文件状态：**找到根因了！** 文件内容是GBK编码，但以UTF-8读取就变成乱码。BOM虽然移了，但文件本身是GBK编码存储的。
+<img width="2869" height="1496" alt="01746081d83d367849cb28b25e93ca03" src="https://github.com/user-attachments/assets/734179b8-c494-4196-b4a6-465c217c9370" />
 
-验证：GBK也不对。说明文件被**双重编码损坏**了——先UTF-8写入，又被PowerShell以GBK重新编码覆盖。确认：**R-MF-2-003文件内容已损坏，中文全部变成乱码**。这是之前某个会话用PowerShell的Set-Content/Out-File写入时，UTF-8中文被GBK重新编码导致的。
+<img width="1534" height="524" alt="image" src="https://github.com/user-attachments/assets/33f900f6-67ae-44a7-acdf-460354a0440f" />
 
-**需要从备份或Git恢复**。检查是否有Git历史：没有Git。检查草稿目录是否有旧版：没有备份。检查search_evidence中是否有R-MF-2-003的旧版内容：只有当前损坏的文件。**R-MF-2-003没有备份，需要重建**。
+<img width="1722" height="1016" alt="image" src="https://github.com/user-attachments/assets/99a058f5-968d-410e-a83a-8d615e881fa5" />
 
-但写作线程正在修复它——让我看看写作线程那边的情况：写作线程已经诊断了——**R-MF-2-003双重编码损坏，恢复率仅32%，关键内容（双审查串行流程等）无法恢复**。
-
-写作线程正在问是否需要重建。我来通知写作线程：**我来重建R-MF-2-003，写作线程继续写作不用管**。现在重建R-MF-2-003。先收集所有已知内容：让我从T-RF-S74的修改记录和MEMORY.md中收集R-MF-2-003的完整内容：内容不多。让我从写作线程的T-RF-S71诊断报告中提取可确认内容，结合T-RF-S74的变更记录，重建完整文件：确认完全损坏。现在重建。我需要从所有可用信息源拼凑完整内容：从其他规则的引用中，我能确认R-MF-2-003的核心内容。现在重建完整文件：
-
-写入或者读取规则或者更新灵活配置统一编码格式，避免执行任务解析编码格式错乱导致任务执行错误
+<img width="1460" height="678" alt="image" src="https://github.com/user-attachments/assets/a5417f45-2505-48ef-bd13-f0bb95ea899e" />
